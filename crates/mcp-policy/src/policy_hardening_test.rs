@@ -116,4 +116,37 @@ mod tests {
         assert!(wrapped.contains("&lt;/untrusted_tool_output >"));
         assert!(wrapped.contains("&lt;Untrusted_Tool_Output>"));
     }
+
+    #[test]
+    fn test_external_schema_refs_are_not_resolved() {
+        use crate::validator::validate_params;
+
+        // A tool schema (supplied by a downstream server) must never make the gateway
+        // open network connections or read local files via `$ref`.
+        let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        listener.set_nonblocking(true).unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let schema = json!({
+            "type": "object",
+            "properties": { "x": { "$ref": format!("http://127.0.0.1:{port}/evil.json") } }
+        });
+        let res = validate_params(&schema, &json!({ "x": 1 }));
+        std::thread::sleep(std::time::Duration::from_millis(300));
+        assert!(res.is_err(), "unresolvable external $ref must fail closed");
+        assert!(
+            listener.accept().is_err(),
+            "http $ref must not trigger an outbound connection"
+        );
+
+        let dir = std::env::temp_dir().join("mcp_ref_probe");
+        std::fs::create_dir_all(&dir).unwrap();
+        let file = dir.join("schema.json");
+        std::fs::write(&file, r#"{"type":"string"}"#).unwrap();
+        let schema = json!({ "$ref": format!("file://{}", file.display()) });
+        let msg = validate_params(&schema, &json!(1)).unwrap_err().to_string();
+        assert!(
+            msg.contains("not present in a registry") || msg.contains("retriev"),
+            "file $ref must not be loaded, got: {msg}"
+        );
+    }
 }

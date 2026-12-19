@@ -8,7 +8,7 @@ pub fn validate_params(schema: &Value, params: &Value) -> Result<(), PolicyError
         Ok(validator) => {
             let mut errors = Vec::new();
             for error in validator.iter_errors(params) {
-                let path_str = error.instance_path.to_string();
+                let path_str = error.instance_path().to_string();
                 let field_label = if path_str.is_empty() {
                     "<root>".to_string()
                 } else {

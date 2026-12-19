@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.19] - 2026-12-20
+
+### Security
+- **Fixed: schema `$ref` resolution could make the gateway open outbound connections or read local files.** The JSON Schema validator was built with its default `resolve-http` / `resolve-file` features, so a tool input schema (which comes from a downstream MCP server or manifest) containing `{"$ref": "http://..."}` or `{"$ref": "file://..."}` caused the gateway to issue an HTTP request or read a local file while validating arguments (SSRF / local file read primitive). External `$ref`s are no longer resolved and now fail closed. Affects v0.1.0-v0.1.18. Regression test: `test_external_schema_refs_are_not_resolved`.
+- Upgraded `jsonschema` 0.28 -> 0.61 with `default-features = false` (drops the HTTP client stack, 162 -> 119 locked crates) and `sha2` 0.10 -> 0.11; merged Dependabot patch updates for `tokio`, `tracing`, `tracing-subscriber`.
+
 ## [0.1.18] - 2026-12-19
 
 ### Added

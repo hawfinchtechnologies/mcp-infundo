@@ -12,7 +12,7 @@
 [![Rust 2021](https://img.shields.io/badge/rust-2021_edition-orange.svg?logo=rust)](Cargo.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-blue.svg)](crates/mcp-server/src/handler.rs)
-[![Tests](https://img.shields.io/badge/tests-49_passing-brightgreen.svg)](crates/mcp-server/tests/discovery_test.rs)
+[![Tests](https://img.shields.io/badge/tests-50_passing-brightgreen.svg)](crates/mcp-server/tests/discovery_test.rs)
 [![Search p50](https://img.shields.io/badge/BM25_search_p50-0.36ms-success.svg)](docs/reports/BENCHMARK_REPORT.md)
 [![Warm Dispatch p50](https://img.shields.io/badge/pooled_stdio_p50-0.28ms_(224x)-blueviolet.svg)](docs/reports/BENCHMARK_REPORT.md)
 
@@ -392,7 +392,7 @@ Add `mcp-infundo` to your `claude_desktop_config.json` (or `.cursor/mcp.json`):
 Every claim in this repository is backed by automated tests and a CI verification script:
 
 ```bash
-# 1. Run all 49 unit, security, and stdio integration tests
+# 1. Run all 50 unit, security, and stdio integration tests
 cargo test --workspace --locked
 
 # 2. Run strict Clippy lints across all workspace crates
