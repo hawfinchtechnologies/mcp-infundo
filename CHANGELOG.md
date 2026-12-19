@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.17] - 2026-12-19
+
+### Changed
+- Regenerated `docs/assets/mcp-infundo-social-preview.png` (1280x640): corrected the stale "mcp-funnel" name to `mcp-infundo` and replaced the best-case "94.2% vs 71.2%" accuracy stat with the consistent "-77-81% per-task tokens (5 models)" result, matching the README.
+
 ## [0.1.16] - 2026-12-19
 
 ### Security
