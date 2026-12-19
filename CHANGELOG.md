@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.20] - 2026-12-20
+
+### Added
+- Live animated terminal demo GIF (`docs/assets/mcp-infundo-demo.gif`, 254 KB, captured against v0.1.19) embedded near the top of `README.md`.
+
 ## [0.1.19] - 2026-12-20
 
 ### Security

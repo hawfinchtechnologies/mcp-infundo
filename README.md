@@ -34,6 +34,16 @@
 
 ---
 
+## 🎬 Live Demo
+
+<div align="center">
+  <img src="docs/assets/mcp-infundo-demo.gif" alt="mcp-infundo live terminal demo: tools/list (0.08 ms), BM25 search_tool (0.35 ms), fail-closed risk gate, and warm pooled execute_tool (0.18 ms) with secret redaction" width="100%" />
+</div>
+
+*Captured live against `mcp-infundo` v0.1.19 and the 1,000-tool manifest (`benches/data/1000_tools_manifest.json`).*
+
+---
+
 ## 🔥 Why `mcp-infundo`?
 
 Connecting an LLM agent to dozens of MCP servers breaks down in production for three reasons:
