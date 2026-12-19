@@ -45,8 +45,22 @@ impl Default for PolicyEngine {
 
         let mut blocked_commands = HashSet::new();
         for shell in &[
-            "sh", "bash", "zsh", "dash", "ksh", "csh", "cmd", "powershell", "pwsh", "busybox",
-            "env", "xargs", "nohup", "sudo", "su", "doas",
+            "sh",
+            "bash",
+            "zsh",
+            "dash",
+            "ksh",
+            "csh",
+            "cmd",
+            "powershell",
+            "pwsh",
+            "busybox",
+            "env",
+            "xargs",
+            "nohup",
+            "sudo",
+            "su",
+            "doas",
         ] {
             blocked_commands.insert((*shell).to_string());
         }
@@ -133,10 +147,7 @@ impl PolicyEngine {
                 max_risk = ?max_risk,
                 "Tool risk level exceeds maximum policy threshold"
             );
-            return Err(PolicyError::RiskExceeded(
-                tool.risk_level,
-                max_risk,
-            ));
+            return Err(PolicyError::RiskExceeded(tool.risk_level, max_risk));
         }
 
         self.rate_limiter.check_and_consume(&tool.id)?;
@@ -179,7 +190,9 @@ impl PolicyEngine {
 
         let binary_name = resolved.file_name().and_then(|n| n.to_str()).unwrap_or("");
         let binary_stem = resolved.file_stem().and_then(|n| n.to_str()).unwrap_or("");
-        if self.blocked_commands.contains(binary_name) || self.blocked_commands.contains(binary_stem) {
+        if self.blocked_commands.contains(binary_name)
+            || self.blocked_commands.contains(binary_stem)
+        {
             return Err(blocked(format!(
                 "Execution of '{}' is prohibited by security policy",
                 binary_name
@@ -197,7 +210,10 @@ impl PolicyEngine {
             .unwrap_or(false);
 
         if !in_base && !in_cfg {
-            return Err(blocked(format!("'{}' is not in the allowed commands list", resolved_str)));
+            return Err(blocked(format!(
+                "'{}' is not in the allowed commands list",
+                resolved_str
+            )));
         }
         Ok(())
     }
@@ -278,10 +294,7 @@ impl PolicyEngine {
         RiskLevel::StateChanging
     }
 
-    pub fn shape_output(
-        &self,
-        value: &serde_json::Value,
-    ) -> (serde_json::Value, bool) {
+    pub fn shape_output(&self, value: &serde_json::Value) -> (serde_json::Value, bool) {
         let redacted = redact_secrets(value);
         truncate_json(&redacted, self.max_output_bytes)
     }

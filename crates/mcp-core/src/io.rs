@@ -43,7 +43,7 @@ pub async fn read_bounded_line<R: AsyncBufReadExt + Unpin>(
             buf.pop();
         }
     }
-    String::from_utf8(buf).map(Some).map_err(|e| {
-        std::io::Error::new(std::io::ErrorKind::InvalidData, e)
-    })
+    String::from_utf8(buf)
+        .map(Some)
+        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidData, e))
 }

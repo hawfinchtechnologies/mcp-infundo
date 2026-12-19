@@ -1,6 +1,6 @@
-use std::collections::HashMap;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::collections::HashMap;
 
 use crate::error::CoreError;
 use crate::risk::RiskLevel;
@@ -138,7 +138,10 @@ mod tests {
         assert_eq!(config.servers.len(), 1);
         let s = config.servers.get("sqlite").unwrap();
         assert_eq!(s.command, "uvx");
-        assert_eq!(s.args, vec!["mcp-server-sqlite", "--db-path", "/tmp/test.db"]);
+        assert_eq!(
+            s.args,
+            vec!["mcp-server-sqlite", "--db-path", "/tmp/test.db"]
+        );
         assert_eq!(s.env.get("DEBUG").map(|v| v.as_str()), Some("1"));
         assert!(!s.disabled);
         assert!(!s.trust_annotations);
@@ -168,8 +171,14 @@ mod tests {
         let s = config.servers.get("fs-server").unwrap();
         assert_eq!(s.default_risk_level, Some(RiskLevel::Readonly));
         assert!(s.trust_annotations);
-        assert_eq!(s.risk_overrides.get("delete_file"), Some(&RiskLevel::Destructive));
-        assert_eq!(s.category.as_deref(), Some(&["system".to_string(), "files".to_string()][..]));
+        assert_eq!(
+            s.risk_overrides.get("delete_file"),
+            Some(&RiskLevel::Destructive)
+        );
+        assert_eq!(
+            s.category.as_deref(),
+            Some(&["system".to_string(), "files".to_string()][..])
+        );
     }
 
     #[test]
@@ -220,7 +229,10 @@ mod tests {
         }"#;
         let tool: DiscoveredTool = serde_json::from_str(json).expect("should parse tool");
         assert_eq!(tool.name, "query_db");
-        assert_eq!(tool.description.as_deref(), Some("Execute read-only SQL query"));
+        assert_eq!(
+            tool.description.as_deref(),
+            Some("Execute read-only SQL query")
+        );
         assert!(tool.is_read_only_hint());
         assert_eq!(tool.input_schema["type"], "object");
     }

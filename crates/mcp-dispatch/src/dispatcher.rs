@@ -1,6 +1,6 @@
+use serde_json::Value;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
-use serde_json::Value;
 use tokio::sync::Semaphore;
 use tokio::time::timeout;
 use tracing::{error, info, warn};
@@ -119,7 +119,9 @@ impl Dispatcher {
     fn backend_key(tool: &ToolNode) -> String {
         match &tool.backend_ref {
             BackendRef::InternalStub => "internal_stub".to_string(),
-            BackendRef::Stdio { command, args, .. } => format!("stdio:{}:{}", command, args.join(" ")),
+            BackendRef::Stdio { command, args, .. } => {
+                format!("stdio:{}:{}", command, args.join(" "))
+            }
             other => format!("{:?}", other),
         }
     }
@@ -157,7 +159,11 @@ impl Dispatcher {
         };
 
         let is_idempotent = matches!(tool.risk_level, RiskLevel::Safe | RiskLevel::Readonly);
-        let max_attempts = if is_idempotent { 1 + self.max_idempotent_retries } else { 1 };
+        let max_attempts = if is_idempotent {
+            1 + self.max_idempotent_retries
+        } else {
+            1
+        };
 
         let mut last_err = None;
         let mut raw_result = None;
@@ -166,10 +172,9 @@ impl Dispatcher {
             let adapter_ref = adapter.clone();
             let slots = self.exec_slots.clone();
             let exec_future = async move {
-                let _permit = slots
-                    .acquire_owned()
-                    .await
-                    .map_err(|_| DispatchError::ExecutionFailed(tool.id.clone(), "Dispatcher shut down".into()))?;
+                let _permit = slots.acquire_owned().await.map_err(|_| {
+                    DispatchError::ExecutionFailed(tool.id.clone(), "Dispatcher shut down".into())
+                })?;
                 adapter_ref.execute(tool, params).await
             };
 

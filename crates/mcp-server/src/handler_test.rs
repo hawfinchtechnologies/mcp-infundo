@@ -1,9 +1,9 @@
 #[cfg(test)]
 mod tests {
     use crate::{run_transport, Handler, JsonRpcRequest};
+    use serde_json::json;
     use std::io::Cursor;
     use std::sync::Arc;
-    use serde_json::json;
     use tokio::io::AsyncBufReadExt;
     use tokio::sync::RwLock;
 
@@ -14,27 +14,29 @@ mod tests {
 
     fn setup_handler() -> Handler {
         let mut registry = Registry::new();
-        registry.register(ToolNode {
-            id: "calc_add".to_string(),
-            path: vec!["math".into(), "add".into()],
-            name: "calc_add".to_string(),
-            summary: "Adds two numbers".to_string(),
-            tags: vec!["math".into(), "arithmetic".into()],
-            aliases: vec!["add".into()],
-            backend_ref: BackendRef::InternalStub,
-            risk_level: RiskLevel::Safe,
-            version: "1.0.0".to_string(),
-            schema_hash: "".to_string(),
-            input_schema: json!({
-                "type": "object",
-                "properties": {
-                    "a": { "type": "number" },
-                    "b": { "type": "number" }
-                },
-                "required": ["a", "b"]
-            }),
-            remote_name: None,
-        }).unwrap();
+        registry
+            .register(ToolNode {
+                id: "calc_add".to_string(),
+                path: vec!["math".into(), "add".into()],
+                name: "calc_add".to_string(),
+                summary: "Adds two numbers".to_string(),
+                tags: vec!["math".into(), "arithmetic".into()],
+                aliases: vec!["add".into()],
+                backend_ref: BackendRef::InternalStub,
+                risk_level: RiskLevel::Safe,
+                version: "1.0.0".to_string(),
+                schema_hash: "".to_string(),
+                input_schema: json!({
+                    "type": "object",
+                    "properties": {
+                        "a": { "type": "number" },
+                        "b": { "type": "number" }
+                    },
+                    "required": ["a", "b"]
+                }),
+                remote_name: None,
+            })
+            .unwrap();
 
         let reg_arc = Arc::new(RwLock::new(registry));
         let dispatcher = Arc::new(Dispatcher::new(PolicyEngine::default()));
@@ -92,8 +94,14 @@ mod tests {
         let exec_res = handler.handle_request(exec_req).await;
         assert!(exec_res.error.is_none());
         let exec_result = exec_res.result.expect("execute_tool must return result");
-        let content = exec_result["content"].as_array().expect("content must be array");
-        assert_eq!(content.len(), 1, "execute_tool must emit a single delimited content block");
+        let content = exec_result["content"]
+            .as_array()
+            .expect("content must be array");
+        assert_eq!(
+            content.len(),
+            1,
+            "execute_tool must emit a single delimited content block"
+        );
         let text = content[0]["text"].as_str().unwrap();
         assert!(text.starts_with("<untrusted_tool_output tool_id=\"calc_add\">"));
         assert!(text.ends_with("</untrusted_tool_output>"));
@@ -148,8 +156,14 @@ mod tests {
         let result = fail_res.result.expect("Must return result object");
         assert_eq!(result["isError"], true, "Must have isError: true");
         let text = result["content"][0]["text"].as_str().unwrap();
-        assert!(text.contains("not found in registry"), "Must explain tool missing");
-        assert!(text.contains("calc_add"), "Must suggest closest matching tool ID");
+        assert!(
+            text.contains("not found in registry"),
+            "Must explain tool missing"
+        );
+        assert!(
+            text.contains("calc_add"),
+            "Must suggest closest matching tool ID"
+        );
 
         // 2. Parameter schema violation returns isError: true with field and expected type
         let schema_fail_req = JsonRpcRequest {
@@ -198,7 +212,8 @@ mod tests {
         let mut lines = tokio::io::BufReader::new(reader).lines();
         let mut received_responses = Vec::new();
         while let Ok(Some(line)) = lines.next_line().await {
-            let val: serde_json::Value = serde_json::from_str(&line).expect("Output must be valid JSON");
+            let val: serde_json::Value =
+                serde_json::from_str(&line).expect("Output must be valid JSON");
             received_responses.push(val);
         }
 

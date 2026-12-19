@@ -1,4 +1,3 @@
-use async_trait::async_trait;
 use serde_json::Value;
 use std::collections::HashMap;
 use std::sync::atomic::Ordering;
@@ -7,9 +6,8 @@ use std::time::{Duration, Instant};
 use tokio::sync::Mutex as AsyncMutex;
 use tracing::debug;
 
-use mcp_core::{DiscoveredTool, ToolNode};
+use mcp_core::DiscoveredTool;
 
-use crate::adapter::BackendAdapter;
 use crate::error::DispatchError;
 use crate::worker::PooledWorker;
 
@@ -20,7 +18,7 @@ pub const MAX_LINE_BYTES: usize = 16 * 1024 * 1024; // 16 MB max line size
 pub type BackendKey = (String, Vec<String>, Vec<(String, String)>);
 
 pub struct StdioChildAdapter {
-    pool: AsyncMutex<HashMap<BackendKey, Arc<PooledWorker>>>,
+    pub(crate) pool: AsyncMutex<HashMap<BackendKey, Arc<PooledWorker>>>,
     idle_timeout: Duration,
 }
 
@@ -103,7 +101,11 @@ impl StdioChildAdapter {
         });
     }
 
-    pub(crate) async fn get_or_spawn(&self, id: &str, key: &BackendKey) -> Result<Arc<PooledWorker>, DispatchError> {
+    pub(crate) async fn get_or_spawn(
+        &self,
+        id: &str,
+        key: &BackendKey,
+    ) -> Result<Arc<PooledWorker>, DispatchError> {
         let mut pool = self.pool.lock().await;
         if let Some(existing) = pool.get(key).cloned() {
             let idle = Instant::now()
@@ -162,7 +164,11 @@ impl StdioChildAdapter {
                     Ok(res) => res,
                     Err(e) => {
                         let mut pool = self.pool.lock().await;
-                        if pool.get(&key).map(|w| Arc::ptr_eq(w, &worker)).unwrap_or(false) {
+                        if pool
+                            .get(&key)
+                            .map(|w| Arc::ptr_eq(w, &worker))
+                            .unwrap_or(false)
+                        {
                             pool.remove(&key);
                         }
                         worker.terminate().await;
@@ -286,52 +292,6 @@ impl StdioChildAdapter {
                     format!("Probe timed out after {}ms", timeout_ms),
                 ))
             }
-        }
-    }
-}
-
-#[async_trait]
-impl BackendAdapter for StdioChildAdapter {
-    async fn execute(&self, tool: &ToolNode, params: &Value) -> Result<Value, DispatchError> {
-        let (command, args, envs) = match &tool.backend_ref {
-            mcp_core::BackendRef::Stdio { command, args, env } => (command, args, env),
-            _ => return Err(DispatchError::UnsupportedBackend("Expected Stdio backend ref".into())),
-        };
-        let mut sorted_envs = envs.clone();
-        sorted_envs.sort();
-        let key: BackendKey = (command.clone(), args.clone(), sorted_envs);
-        let worker = self.get_or_spawn(&tool.id, &key).await?;
-
-        let req_id = worker.next_id.fetch_add(1, Ordering::SeqCst);
-        let target_name = tool
-            .remote_name
-            .clone()
-            .unwrap_or_else(|| tool.aliases.first().cloned().unwrap_or_else(|| tool.name.clone()));
-        let call_req = serde_json::json!({
-            "jsonrpc": "2.0",
-            "id": req_id,
-            "method": "tools/call",
-            "params": { "name": target_name, "arguments": params }
-        });
-
-        let rpc_res = match worker.send_request(&tool.id, req_id, &call_req).await {
-            Ok(res) => res,
-            Err(e) => {
-                let mut pool = self.pool.lock().await;
-                if pool.get(&key).map(|w| Arc::ptr_eq(w, &worker)).unwrap_or(false) {
-                    pool.remove(&key);
-                }
-                worker.terminate().await;
-                return Err(e);
-            }
-        };
-
-        if let Some(res) = rpc_res.get("result") {
-            Ok(res.clone())
-        } else if let Some(err) = rpc_res.get("error") {
-            Err(DispatchError::ExecutionFailed(tool.id.clone(), err.to_string()))
-        } else {
-            Ok(rpc_res)
         }
     }
 }

@@ -6,6 +6,8 @@ pub mod redact;
 pub mod validator;
 
 #[cfg(test)]
+mod policy_hardening_test;
+#[cfg(test)]
 mod policy_test;
 
 pub use budget::truncate_json;

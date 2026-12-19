@@ -1,5 +1,5 @@
-use std::sync::Arc;
 use serde_json::{json, Value};
+use std::sync::Arc;
 use tokio::sync::RwLock;
 use tracing::error;
 
@@ -151,7 +151,10 @@ impl Handler {
                 JsonRpcResponse::success(id, json!({ "content": content }))
             }
             "execute_tool" => {
-                let tool_id = arguments.get("tool_id").and_then(Value::as_str).unwrap_or("");
+                let tool_id = arguments
+                    .get("tool_id")
+                    .and_then(Value::as_str)
+                    .unwrap_or("");
                 let tool_params = arguments
                     .get("params")
                     .or_else(|| arguments.get("arguments"))
@@ -171,7 +174,10 @@ impl Handler {
                         let hint = if suggestions.is_empty() {
                             "Call search_tool to discover available tools.".to_string()
                         } else {
-                            format!("Did you mean one of: {:?}? Or call search_tool.", suggestions)
+                            format!(
+                                "Did you mean one of: {:?}? Or call search_tool.",
+                                suggestions
+                            )
                         };
                         return JsonRpcResponse::success(
                             id,
@@ -219,7 +225,8 @@ impl Handler {
                     return JsonRpcResponse::error(
                         id,
                         -32601,
-                        "Unknown tool: refresh_tools (MCP_EXPOSE_REFRESH_TOOL is not enabled)".to_string(),
+                        "Unknown tool: refresh_tools (MCP_EXPOSE_REFRESH_TOOL is not enabled)"
+                            .to_string(),
                     );
                 }
                 match &self.discovery_manager {
@@ -236,31 +243,27 @@ impl Handler {
                                 }),
                             )
                         }
-                        Err(e) => {
-                            JsonRpcResponse::success(
-                                id,
-                                json!({
-                                    "isError": true,
-                                    "content": [{
-                                        "type": "text",
-                                        "text": format!("Refresh failed: {}", e)
-                                    }]
-                                }),
-                            )
-                        }
-                    },
-                    None => {
-                        JsonRpcResponse::success(
+                        Err(e) => JsonRpcResponse::success(
                             id,
                             json!({
                                 "isError": true,
                                 "content": [{
                                     "type": "text",
-                                    "text": "Discovery manager is not configured".to_string()
+                                    "text": format!("Refresh failed: {}", e)
                                 }]
                             }),
-                        )
-                    }
+                        ),
+                    },
+                    None => JsonRpcResponse::success(
+                        id,
+                        json!({
+                            "isError": true,
+                            "content": [{
+                                "type": "text",
+                                "text": "Discovery manager is not configured".to_string()
+                            }]
+                        }),
+                    ),
                 }
             }
             other => JsonRpcResponse::error(id, -32601, format!("Unknown tool: {}", other)),

@@ -4,6 +4,12 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
+description = "Fail-closed policy engine for mcp-infundo: command allowlist, risk gating, rate limiting, schema validation and secret redaction."
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [dependencies]
 mcp-core = { path = "../mcp-core" }

@@ -7,6 +7,8 @@
 **Funnel 1,000+ Model Context Protocol (MCP) tools into 2 meta-tools (`~106 tokens`), cut per-task tokens by ~77–81%, and enforce zero-trust policy in front of your MCP servers.**  
 *A high-performance, zero-trust Rust gateway with in-memory BM25 retrieval, persistent child process pooling, and fail-closed security policy enforcement.*
 
+[![CI](https://github.com/hawfinchtechnologies/mcp-infundo/actions/workflows/ci.yml/badge.svg)](https://github.com/hawfinchtechnologies/mcp-infundo/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hawfinchtechnologies/mcp-infundo?logo=github)](https://github.com/hawfinchtechnologies/mcp-infundo/releases/latest)
 [![Rust 2021](https://img.shields.io/badge/rust-2021_edition-orange.svg?logo=rust)](Cargo.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-blue.svg)](crates/mcp-server/src/handler.rs)
@@ -270,7 +272,15 @@ See [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) and [`docs/reports/PRODUCTION
 
 ## 🚀 Quickstart
 
-### 1. Build the Release Binary
+### 1. Install
+
+**Option A — download a prebuilt binary** from the [latest release](https://github.com/hawfinchtechnologies/mcp-infundo/releases/latest) (Linux x86_64/aarch64, macOS arm64/x86_64, Windows x86_64):
+
+```bash
+tar -xzf mcp-infundo-linux-x86_64.tar.gz && chmod +x mcp-infundo
+```
+
+**Option B — build from source** (Rust stable):
 
 ```bash
 git clone https://github.com/hawfinchtechnologies/mcp-infundo.git
@@ -279,6 +289,9 @@ cargo build --release
 ```
 
 The compiled binary is placed at `./target/release/mcp-infundo`.
+
+> [!TIP]
+> The proxy refuses manifests and configs that are group- or world-writable. If you see "Insecure manifest permissions", run `chmod 644 <manifest>.json`.
 
 ### 2. Run Locally with the Sample Manifest
 
@@ -298,7 +311,7 @@ Add `mcp-infundo` to your `claude_desktop_config.json` (or `.cursor/mcp.json`):
     "mcp-infundo": {
       "command": "/absolute/path/to/mcp-infundo/target/release/mcp-infundo",
       "env": {
-        "MCP_MANIFEST_PATH": "/absolute/path/to/mcp-infundo/benches/data/tools_1000.json",
+        "MCP_MANIFEST_PATH": "/absolute/path/to/mcp-infundo/benches/data/1000_tools_manifest.json",
         "MCP_ALLOWED_COMMANDS": "/usr/bin/node,/usr/local/bin/npx",
         "MCP_MAX_RISK_LEVEL": "readonly",
         "MCP_MAX_CONCURRENCY": "8",

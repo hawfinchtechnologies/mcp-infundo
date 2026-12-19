@@ -4,6 +4,12 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
+description = "In-memory category tree and BM25 retrieval index with schema pruning and manifest loading for mcp-infundo."
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [dependencies]
 mcp-core = { path = "../mcp-core" }

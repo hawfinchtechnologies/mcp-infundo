@@ -33,8 +33,9 @@ cargo test --workspace --locked
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked -- -D warnings
 
-# 4. Run the audit evidence verifier
+# 4. Run the audit evidence verifier and the 350-line file limit
 python3 tools/verify_audit_evidence.py
+python3 tools/check_file_length.py
 ```
 
 ---
@@ -43,11 +44,11 @@ python3 tools/verify_audit_evidence.py
 
 | Crate / Directory | Purpose | Where to Add Tests |
 | :--- | :--- | :--- |
-| [`crates/mcp-core`](crates/mcp-core) | Domain models, JSON-RPC wire types, bounded I/O (`io.rs`) | [`crates/mcp-dispatch/src/stdio_child_test.rs`](crates/mcp-dispatch/src/stdio_child_test.rs) |
+| [`crates/mcp-core`](crates/mcp-core) | Domain models, JSON-RPC wire types, bounded I/O (`io.rs`) | Inline `#[cfg(test)]` in [`crates/mcp-core/src/config.rs`](crates/mcp-core/src/config.rs); bounded-reader tests in [`crates/mcp-dispatch/src/stdio_child_test.rs`](crates/mcp-dispatch/src/stdio_child_test.rs) |
 | [`crates/mcp-registry`](crates/mcp-registry) | Category arena tree, BM25 + synonym index, schema pruning, manifest loader | [`crates/mcp-registry/src/index_test.rs`](crates/mcp-registry/src/index_test.rs) |
 | [`crates/mcp-policy`](crates/mcp-policy) | Command allowlist, risk levels, rate limiter, JSON Schema validation, secret redaction | [`crates/mcp-policy/src/policy_test.rs`](crates/mcp-policy/src/policy_test.rs) |
-| [`crates/mcp-dispatch`](crates/mcp-dispatch) | Dispatcher, semaphore, circuit breaker, `StdioChildAdapter` process pool | [`crates/mcp-dispatch/src/stdio_child_test.rs`](crates/mcp-dispatch/src/stdio_child_test.rs) |
-| [`crates/mcp-server`](crates/mcp-server) | Concurrent `stdio` transport and MCP `search_tool` / `execute_tool` handler | [`crates/mcp-server/src/handler_test.rs`](crates/mcp-server/src/handler_test.rs) |
+| [`crates/mcp-dispatch`](crates/mcp-dispatch) | Dispatcher, semaphore, circuit breaker, `StdioChildAdapter` process pool | [`stdio_child_test.rs`](crates/mcp-dispatch/src/stdio_child_test.rs), [`stdio_probe_test.rs`](crates/mcp-dispatch/src/stdio_probe_test.rs) |
+| [`crates/mcp-server`](crates/mcp-server) | Concurrent `stdio` transport and MCP `search_tool` / `execute_tool` handler | [`handler_test.rs`](crates/mcp-server/src/handler_test.rs); end-to-end in [`crates/mcp-server/tests/`](crates/mcp-server/tests) |
 | [`benchmarks/`](benchmarks) & [`tools/`](tools) | Multi-baseline evaluation harness, statistical analysis, and CI audit verifier | Run `python3 tools/verify_audit_evidence.py` |
 
 ---

@@ -4,6 +4,12 @@ version.workspace = true
 edition.workspace = true
 authors.workspace = true
 license.workspace = true
+description = "Tool dispatcher for mcp-infundo with circuit breaker and a persistent stdio child-process pool."
+repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
 
 [dependencies]
 mcp-core = { path = "../mcp-core" }

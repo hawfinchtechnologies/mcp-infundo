@@ -9,10 +9,15 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.17"
+version = "0.1.18"
 edition = "2021"
 authors = ["MCP Infundo Contributors"]
 license = "Apache-2.0"
+repository = "https://github.com/hawfinchtechnologies/mcp-infundo"
+homepage = "https://github.com/hawfinchtechnologies/mcp-infundo"
+readme = "README.md"
+keywords = ["mcp", "llm", "agents", "gateway", "security"]
+categories = ["command-line-utilities", "development-tools", "network-programming"]
 
 [workspace.dependencies]
 serde = { version = "1.0", features = ["derive"] }

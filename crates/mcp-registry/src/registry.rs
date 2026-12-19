@@ -135,11 +135,8 @@ impl Registry {
 
     /// Returns closest tool IDs for recoverable `isError` hints when a model supplies an unknown ID.
     pub fn suggest_similar_ids(&self, unknown_id: &str, limit: usize) -> Vec<String> {
-        let mut candidates: Vec<(String, f32)> = self
-            .index
-            .search(unknown_id)
-            .into_iter()
-            .collect();
+        let mut candidates: Vec<(String, f32)> =
+            self.index.search(unknown_id).into_iter().collect();
 
         let target = unknown_id.to_lowercase();
         for tool in self.tools.values() {
@@ -166,7 +163,11 @@ impl Registry {
                 .unwrap_or(std::cmp::Ordering::Equal)
                 .then_with(|| a.0.cmp(&b.0))
         });
-        candidates.into_iter().take(limit).map(|(id, _)| id).collect()
+        candidates
+            .into_iter()
+            .take(limit)
+            .map(|(id, _)| id)
+            .collect()
     }
 
     /// Summarizes top-level categories and tool counts for fallback browsing when search returns no hits.

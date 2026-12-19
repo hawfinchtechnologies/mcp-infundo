@@ -60,4 +60,3 @@ pub fn create_config_file(path: &std::path::Path, content: &str) {
         std::fs::set_permissions(path, perms).unwrap();
     }
 }
-

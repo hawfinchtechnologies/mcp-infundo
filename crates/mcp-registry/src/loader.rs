@@ -39,15 +39,18 @@ pub fn load_manifest_into_registry<P: AsRef<Path>>(
 
     let file = File::open(path_ref)?;
     let reader = BufReader::new(file);
-    let tools: Vec<ToolNode> = serde_json::from_reader(reader)
-        .map_err(|e| RegistryError::Parse(e.to_string()))?;
+    let tools: Vec<ToolNode> =
+        serde_json::from_reader(reader).map_err(|e| RegistryError::Parse(e.to_string()))?;
 
     let count = tools.len();
     for tool in tools {
         registry.register(tool)?;
     }
 
-    info!(loaded_count = count, "Successfully populated registry from manifest");
+    info!(
+        loaded_count = count,
+        "Successfully populated registry from manifest"
+    );
     Ok(count)
 }
 
@@ -59,9 +62,12 @@ pub fn load_server_config_from_file<P: AsRef<Path>>(
 
     let file = File::open(path_ref)?;
     let reader = BufReader::new(file);
-    let config: mcp_core::ServerConfigFile = serde_json::from_reader(reader)
-        .map_err(|e| RegistryError::Parse(e.to_string()))?;
+    let config: mcp_core::ServerConfigFile =
+        serde_json::from_reader(reader).map_err(|e| RegistryError::Parse(e.to_string()))?;
 
-    info!(servers_count = config.servers.len(), "Successfully loaded server config file");
+    info!(
+        servers_count = config.servers.len(),
+        "Successfully loaded server config file"
+    );
     Ok(config)
 }

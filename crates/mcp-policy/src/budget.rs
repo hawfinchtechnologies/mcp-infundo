@@ -48,9 +48,8 @@ pub fn truncate_json(value: &Value, max_bytes: usize) -> (Value, bool) {
             let mut partial = serde_json::Map::new();
             let mut current_size = 96; // reserve overhead for metadata wrapper
             for (k, v) in map {
-                let entry_size = k.len()
-                    + serde_json::to_string(v).map(|s| s.len()).unwrap_or(0)
-                    + 4;
+                let entry_size =
+                    k.len() + serde_json::to_string(v).map(|s| s.len()).unwrap_or(0) + 4;
                 if current_size + entry_size <= max_bytes {
                     current_size += entry_size;
                     partial.insert(k.clone(), v.clone());
@@ -59,7 +58,9 @@ pub fn truncate_json(value: &Value, max_bytes: usize) -> (Value, bool) {
                     if remaining >= 64 {
                         let (sub_val, _) = truncate_json(v, remaining);
                         let sub_size = k.len()
-                            + serde_json::to_string(&sub_val).map(|s| s.len()).unwrap_or(0)
+                            + serde_json::to_string(&sub_val)
+                                .map(|s| s.len())
+                                .unwrap_or(0)
                             + 4;
                         if current_size + sub_size <= max_bytes {
                             current_size += sub_size;

@@ -50,7 +50,10 @@ pub fn redact_string_value(input: &str) -> String {
         let rem = &input[i..];
 
         // 1. Bearer <token>
-        if let Some(rest) = rem.strip_prefix("Bearer ").or_else(|| rem.strip_prefix("bearer ")) {
+        if let Some(rest) = rem
+            .strip_prefix("Bearer ")
+            .or_else(|| rem.strip_prefix("bearer "))
+        {
             let tok_len = rest
                 .find(|c: char| c.is_whitespace() || c == '"' || c == '\'')
                 .unwrap_or(rest.len());

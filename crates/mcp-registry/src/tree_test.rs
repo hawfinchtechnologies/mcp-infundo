@@ -9,7 +9,9 @@ mod tests {
         root.insert_path(&["media".into(), "image".into(), "edit".into()], "t2");
         root.insert_path(&["filesystem".into(), "read".into()], "t3");
 
-        let media_node = root.get_node(&["media".into(), "image".into()]).expect("media node found");
+        let media_node = root
+            .get_node(&["media".into(), "image".into()])
+            .expect("media node found");
         let tools = media_node.find_tools_in_subtree();
         assert_eq!(tools.len(), 2);
         assert!(tools.contains(&"t1".to_string()));

@@ -65,10 +65,12 @@ impl CircuitBreaker {
             .states
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
-        let state = guard.entry(backend_key.to_string()).or_insert(BreakerState {
-            consecutive_failures: 0,
-            opened_at: None,
-        });
+        let state = guard
+            .entry(backend_key.to_string())
+            .or_insert(BreakerState {
+                consecutive_failures: 0,
+                opened_at: None,
+            });
         state.consecutive_failures += 1;
         if state.consecutive_failures >= self.failure_threshold {
             state.opened_at = Some(Instant::now());

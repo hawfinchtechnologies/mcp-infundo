@@ -1,14 +1,12 @@
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex as StdMutex};
 use std::time::{Duration, Instant, SystemTime};
-use serde::{Deserialize, Serialize};
 use tokio::sync::{Mutex as AsyncMutex, RwLock};
 use tracing::{error, info, warn};
 
-use mcp_core::{
-    validate_server_id, BackendRef, ChildServerConfig, ToolNode,
-};
+use mcp_core::{validate_server_id, BackendRef, ChildServerConfig, ToolNode};
 use mcp_dispatch::Dispatcher;
 use mcp_registry::{load_server_config_from_file, Registry};
 
@@ -72,8 +70,13 @@ impl DiscoveryManager {
 
         info!(config_path = %config_path.display(), "Starting dynamic child server discovery");
 
-        let config_file = load_server_config_from_file(config_path)
-            .map_err(|e| format!("Failed to load server configuration at {}: {}", config_path.display(), e))?;
+        let config_file = load_server_config_from_file(config_path).map_err(|e| {
+            format!(
+                "Failed to load server configuration at {}: {}",
+                config_path.display(),
+                e
+            )
+        })?;
         self.dispatcher.policy().apply_server_config(&config_file);
 
         // 1. Detect removed or modified servers to evict old workers from dispatch pool
@@ -154,19 +157,24 @@ impl DiscoveryManager {
 
                     for tool in tools {
                         let tool_id = format!("{}:{}", server_id, tool.name);
-                        let risk_level = self.dispatcher.policy().resolve_discovered_tool_risk(&server_cfg, &tool);
+                        let risk_level = self
+                            .dispatcher
+                            .policy()
+                            .resolve_discovered_tool_risk(&server_cfg, &tool);
                         let schema_hash = mcp_registry::compute_schema_hash(&tool.input_schema);
 
                         let node = ToolNode {
                             id: tool_id.clone(),
-                            path: server_cfg
-                                .category
-                                .clone()
-                                .unwrap_or_else(|| vec!["discovered".to_string(), server_id.clone()]),
+                            path: server_cfg.category.clone().unwrap_or_else(|| {
+                                vec!["discovered".to_string(), server_id.clone()]
+                            }),
                             name: tool_id.clone(),
                             summary: tool.description.unwrap_or_default(),
                             tags: vec!["discovered".to_string(), server_id.clone()],
-                            aliases: vec![tool.name.clone(), format!("{}_{}", server_id, tool.name)],
+                            aliases: vec![
+                                tool.name.clone(),
+                                format!("{}_{}", server_id, tool.name),
+                            ],
                             backend_ref: BackendRef::Stdio {
                                 command: server_cfg.command.clone(),
                                 args: server_cfg.args.clone(),
@@ -197,7 +205,8 @@ impl DiscoveryManager {
 
         // 4. Schema change quarantine check against current registry
         let current_tools = self.registry.read().await.tools().clone();
-        let accept_schema_changes = std::env::var("MCP_ACCEPT_SCHEMA_CHANGES").as_deref() == Ok("1");
+        let accept_schema_changes =
+            std::env::var("MCP_ACCEPT_SCHEMA_CHANGES").as_deref() == Ok("1");
         let mut quarantined_count = 0;
         let mut final_tools = Vec::new();
 

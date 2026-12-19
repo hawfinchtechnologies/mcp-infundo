@@ -1,7 +1,7 @@
+use serde_json::json;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
-use serde_json::json;
 use tokio::sync::RwLock;
 use tracing::{info, warn};
 use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
@@ -19,7 +19,12 @@ fn seed_sample_tools(registry: &mut Registry) {
             path: vec!["media".into(), "image".into(), "generate".into()],
             name: "image_generate".to_string(),
             summary: "Generates high quality images from text prompts".to_string(),
-            tags: vec!["image".into(), "art".into(), "diffusion".into(), "visual".into()],
+            tags: vec![
+                "image".into(),
+                "art".into(),
+                "diffusion".into(),
+                "visual".into(),
+            ],
             aliases: vec!["create_image".into(), "text_to_image".into()],
             backend_ref: BackendRef::InternalStub,
             risk_level: RiskLevel::Safe,
@@ -62,7 +67,9 @@ fn seed_sample_tools(registry: &mut Registry) {
         .expect("Failed to seed fs_read_file");
 }
 
-fn resolve_manifest_path(has_config_path: bool) -> Result<Option<PathBuf>, Box<dyn std::error::Error>> {
+fn resolve_manifest_path(
+    has_config_path: bool,
+) -> Result<Option<PathBuf>, Box<dyn std::error::Error>> {
     if let Ok(path_str) = std::env::var("MCP_MANIFEST_PATH") {
         let p = PathBuf::from(&path_str);
         if p.exists() {
@@ -113,7 +120,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .with_target(true);
 
     tracing_subscriber::registry()
-        .with(tracing_subscriber::EnvFilter::from_default_env().add_directive(tracing::Level::INFO.into()))
+        .with(
+            tracing_subscriber::EnvFilter::from_default_env()
+                .add_directive(tracing::Level::INFO.into()),
+        )
         .with(stderr_layer)
         .init();
 
@@ -126,8 +136,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     match manifest_path {
         Some(path) => {
             info!(path = %path.display(), "Loading tools from manifest");
-            mcp_registry::load_manifest_into_registry(&mut registry, path.to_str().unwrap_or_default())
-                .map_err(|e| format!("Failed to load manifest at {}: {}", path.display(), e))?;
+            mcp_registry::load_manifest_into_registry(
+                &mut registry,
+                path.to_str().unwrap_or_default(),
+            )
+            .map_err(|e| format!("Failed to load manifest at {}: {}", path.display(), e))?;
         }
         None => {
             if config_path.is_none() {
@@ -136,9 +149,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             }
         }
     }
-    info!(tool_count = registry.tool_count(), "Initial baseline tools loaded into graph");
+    info!(
+        tool_count = registry.tool_count(),
+        "Initial baseline tools loaded into graph"
+    );
 
-    let static_tools: Vec<ToolNode> = registry.all_tools().into_iter().map(|t| (*t).clone()).collect();
+    let static_tools: Vec<ToolNode> = registry
+        .all_tools()
+        .into_iter()
+        .map(|t| (*t).clone())
+        .collect();
     let registry_arc = Arc::new(RwLock::new(registry));
     let policy = PolicyEngine::default();
     if let Some(ref cfg_path) = config_path {
@@ -165,7 +185,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             .and_then(|v| v.parse::<u64>().ok())
             .unwrap_or(15_000);
 
-        info!(timeout_ms = startup_timeout_ms, "Running initial dynamic child server discovery");
+        info!(
+            timeout_ms = startup_timeout_ms,
+            "Running initial dynamic child server discovery"
+        );
         let mgr = discovery_mgr.clone();
         match tokio::time::timeout(Duration::from_millis(startup_timeout_ms), mgr.refresh()).await {
             Ok(Ok(summary)) => {
@@ -195,7 +218,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         discovery_mgr.clone().spawn_sighup_handler();
     }
 
-    let handler = Arc::new(Handler::new(registry_arc, dispatcher).with_discovery_manager(discovery_mgr));
+    let handler =
+        Arc::new(Handler::new(registry_arc, dispatcher).with_discovery_manager(discovery_mgr));
 
     let res = run_stdio_server(Arc::clone(&handler)).await;
     handler.shutdown().await;

@@ -1,20 +1,29 @@
 #[cfg(test)]
 mod tests {
-    use std::io::Cursor;
     use crate::stdio_child::read_bounded_line;
     use crate::BackendAdapter;
     use crate::StdioChildAdapter;
     use mcp_core::{BackendRef, RiskLevel, ToolNode};
     use serde_json::json;
+    use std::io::Cursor;
 
     #[tokio::test]
     async fn test_read_bounded_line_normal() {
         let data = b"line 1\nline 2\r\nline 3";
         let mut cursor = Cursor::new(data);
 
-        assert_eq!(read_bounded_line(&mut cursor, 1024).await.unwrap(), Some("line 1".into()));
-        assert_eq!(read_bounded_line(&mut cursor, 1024).await.unwrap(), Some("line 2".into()));
-        assert_eq!(read_bounded_line(&mut cursor, 1024).await.unwrap(), Some("line 3".into()));
+        assert_eq!(
+            read_bounded_line(&mut cursor, 1024).await.unwrap(),
+            Some("line 1".into())
+        );
+        assert_eq!(
+            read_bounded_line(&mut cursor, 1024).await.unwrap(),
+            Some("line 2".into())
+        );
+        assert_eq!(
+            read_bounded_line(&mut cursor, 1024).await.unwrap(),
+            Some("line 3".into())
+        );
         assert_eq!(read_bounded_line(&mut cursor, 1024).await.unwrap(), None);
     }
 
@@ -68,18 +77,30 @@ for line in sys.stdin:
         };
 
         let adapter = StdioChildAdapter::default();
-        let res1 = adapter.execute(&tool, &json!({})).await.expect("Call 1 should succeed");
-        let res2 = adapter.execute(&tool, &json!({})).await.expect("Call 2 should reuse pooled child");
+        let res1 = adapter
+            .execute(&tool, &json!({}))
+            .await
+            .expect("Call 1 should succeed");
+        let res2 = adapter
+            .execute(&tool, &json!({}))
+            .await
+            .expect("Call 2 should reuse pooled child");
 
         assert_eq!(res1["content"][0]["text"], "hello from real child");
-        assert_eq!(res1["pid"], res2["pid"], "Pooled adapter must reuse same child PID across calls");
+        assert_eq!(
+            res1["pid"], res2["pid"],
+            "Pooled adapter must reuse same child PID across calls"
+        );
 
         let pid = res1["pid"].as_u64().unwrap() as u32;
         assert!(std::path::Path::new(&format!("/proc/{}", pid)).exists());
 
         adapter.shutdown().await;
         tokio::time::sleep(tokio::time::Duration::from_millis(30)).await;
-        assert!(!std::path::Path::new(&format!("/proc/{}", pid)).exists(), "Shutdown must reap pooled child");
+        assert!(
+            !std::path::Path::new(&format!("/proc/{}", pid)).exists(),
+            "Shutdown must reap pooled child"
+        );
     }
 
     #[tokio::test]
@@ -92,11 +113,17 @@ for line in sys.stdin:
         let pid = child.id().expect("Child must have PID");
 
         let proc_path = format!("/proc/{}", pid);
-        assert!(std::path::Path::new(&proc_path).exists(), "Process should be alive initially");
+        assert!(
+            std::path::Path::new(&proc_path).exists(),
+            "Process should be alive initially"
+        );
 
         drop(child);
         tokio::time::sleep(tokio::time::Duration::from_millis(50)).await;
-        assert!(!std::path::Path::new(&proc_path).exists(), "Process must be terminated upon drop");
+        assert!(
+            !std::path::Path::new(&proc_path).exists(),
+            "Process must be terminated upon drop"
+        );
     }
 }
 
@@ -106,8 +133,8 @@ mod dispatcher_tests {
     use std::sync::Arc;
     use std::time::{Duration, Instant};
 
-    use async_trait::async_trait;
     use crate::{BackendAdapter, CircuitBreaker, DispatchError, Dispatcher, StdioChildAdapter};
+    use async_trait::async_trait;
     use mcp_core::{BackendRef, RiskLevel, ToolNode};
     use mcp_policy::PolicyEngine;
     use serde_json::{json, Value};
@@ -152,10 +179,16 @@ for line in sys.stdin:
 
     #[tokio::test]
     async fn test_dispatch_denied_without_allowlist() {
-        let policy = PolicyEngine { allowed_commands: None, ..Default::default() };
+        let policy = PolicyEngine {
+            allowed_commands: None,
+            ..Default::default()
+        };
         let d = Dispatcher::new(policy);
         let res = d.dispatch(&slow_stdio_tool(), &json!({})).await;
-        assert!(res.is_err(), "stdio backends must be refused without an allowlist");
+        assert!(
+            res.is_err(),
+            "stdio backends must be refused without an allowlist"
+        );
     }
 
     #[tokio::test]
@@ -193,7 +226,10 @@ for line in sys.stdin:
         async fn execute(&self, tool: &ToolNode, _params: &Value) -> Result<Value, DispatchError> {
             let n = self.calls.fetch_add(1, Ordering::SeqCst) + 1;
             if n <= self.fail_until {
-                Err(DispatchError::ExecutionFailed(tool.id.clone(), format!("simulated failure #{}", n)))
+                Err(DispatchError::ExecutionFailed(
+                    tool.id.clone(),
+                    format!("simulated failure #{}", n),
+                ))
             } else {
                 Ok(json!({"ok": true, "attempts": n}))
             }
@@ -209,9 +245,15 @@ for line in sys.stdin:
         ro_tool.risk_level = RiskLevel::Readonly;
 
         // 1. Idempotent tool fails once then succeeds on retry #2
-        let flaky = Arc::new(FlakyAdapter { calls: AtomicUsize::new(0), fail_until: 1 });
+        let flaky = Arc::new(FlakyAdapter {
+            calls: AtomicUsize::new(0),
+            fail_until: 1,
+        });
         let d = Dispatcher::new(policy.clone()).with_stdio_adapter(flaky.clone());
-        let ok_res = d.dispatch(&ro_tool, &json!({})).await.expect("Readonly tool should retry and succeed");
+        let ok_res = d
+            .dispatch(&ro_tool, &json!({}))
+            .await
+            .expect("Readonly tool should retry and succeed");
         assert_eq!(ok_res.data["attempts"], 2);
 
         // 2. StateChanging tool must NEVER auto-retry; 2 consecutive failures open a threshold-2 breaker
@@ -219,12 +261,21 @@ for line in sys.stdin:
         sc_tool.id = "state_changing_op".into();
         sc_tool.risk_level = RiskLevel::StateChanging;
 
-        let always_fail = Arc::new(FlakyAdapter { calls: AtomicUsize::new(0), fail_until: 99 });
+        let always_fail = Arc::new(FlakyAdapter {
+            calls: AtomicUsize::new(0),
+            fail_until: 99,
+        });
         let breaker = CircuitBreaker::new(2, Duration::from_millis(80));
-        let d_sc = Dispatcher::new(policy).with_stdio_adapter(always_fail.clone()).with_breaker(breaker);
+        let d_sc = Dispatcher::new(policy)
+            .with_stdio_adapter(always_fail.clone())
+            .with_breaker(breaker);
 
         assert!(d_sc.dispatch(&sc_tool, &json!({})).await.is_err());
-        assert_eq!(always_fail.calls.load(Ordering::SeqCst), 1, "StateChanging must not retry");
+        assert_eq!(
+            always_fail.calls.load(Ordering::SeqCst),
+            1,
+            "StateChanging must not retry"
+        );
 
         assert!(d_sc.dispatch(&sc_tool, &json!({})).await.is_err());
         assert_eq!(always_fail.calls.load(Ordering::SeqCst), 2);
@@ -285,7 +336,10 @@ for line in sys.stdin:
             input_schema: json!({ "type": "object" }),
             remote_name: None,
         };
-        short_idle_adapter.execute(&fast_tool, &json!({})).await.unwrap();
+        short_idle_adapter
+            .execute(&fast_tool, &json!({}))
+            .await
+            .unwrap();
         assert_eq!(short_idle_adapter.active_pids().await.len(), 1);
         tokio::time::sleep(Duration::from_millis(160)).await;
         assert!(

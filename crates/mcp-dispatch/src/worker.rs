@@ -13,9 +13,16 @@ use crate::error::DispatchError;
 use crate::stdio_child::{read_bounded_line, MAX_LINE_BYTES};
 
 pub(crate) const PASSTHROUGH_ENV_VARS: &[&str] = &[
-    "PATH", "HOME", "LANG", "LC_ALL", "TERM", "TMPDIR", "USER", "NODE_PATH", "PYTHONPATH",
+    "PATH",
+    "HOME",
+    "LANG",
+    "LC_ALL",
+    "TERM",
+    "TMPDIR",
+    "USER",
+    "NODE_PATH",
+    "PYTHONPATH",
 ];
-
 
 pub(crate) type PendingMap = Arc<StdMutex<HashMap<i64, oneshot::Sender<Value>>>>;
 
@@ -56,7 +63,13 @@ impl PooledWorker {
         unsafe {
             cmd.pre_exec(|| {
                 extern "C" {
-                    fn prctl(option: i32, arg2: usize, arg3: usize, arg4: usize, arg5: usize) -> i32;
+                    fn prctl(
+                        option: i32,
+                        arg2: usize,
+                        arg3: usize,
+                        arg4: usize,
+                        arg5: usize,
+                    ) -> i32;
                 }
                 const PR_SET_PDEATHSIG: i32 = 1;
                 const SIGKILL: usize = 9;
@@ -86,7 +99,10 @@ impl PooledWorker {
             DispatchError::ExecutionFailed(tool_id.to_string(), "Failed to open child stdin".into())
         })?;
         let stdout = child.stdout.take().ok_or_else(|| {
-            DispatchError::ExecutionFailed(tool_id.to_string(), "Failed to open child stdout".into())
+            DispatchError::ExecutionFailed(
+                tool_id.to_string(),
+                "Failed to open child stdout".into(),
+            )
         })?;
 
         let pending: PendingMap = Arc::new(StdMutex::new(HashMap::new()));
@@ -110,7 +126,10 @@ impl PooledWorker {
                 }
             }
             alive_reader.store(false, Ordering::SeqCst);
-            pending_reader.lock().unwrap_or_else(|p| p.into_inner()).clear();
+            pending_reader
+                .lock()
+                .unwrap_or_else(|p| p.into_inner())
+                .clear();
         });
 
         let worker = Arc::new(Self {
@@ -147,9 +166,15 @@ impl PooledWorker {
             ));
         }
         let init_result = init_res.get("result").ok_or_else(|| {
-            DispatchError::ExecutionFailed(tool_id.to_string(), "MCP initialize missing result".into())
+            DispatchError::ExecutionFailed(
+                tool_id.to_string(),
+                "MCP initialize missing result".into(),
+            )
         })?;
-        let proto = init_result.get("protocolVersion").and_then(Value::as_str).unwrap_or("");
+        let proto = init_result
+            .get("protocolVersion")
+            .and_then(Value::as_str)
+            .unwrap_or("");
         debug!(tool_id = %tool_id, protocol_version = %proto, "Pooled MCP child initialized");
 
         let init_notif = serde_json::json!({
@@ -172,7 +197,12 @@ impl PooledWorker {
             .map_err(|e| DispatchError::ExecutionFailed(tool_id.to_string(), e.to_string()))
     }
 
-    pub(crate) async fn send_request(&self, tool_id: &str, id: i64, req: &Value) -> Result<Value, DispatchError> {
+    pub(crate) async fn send_request(
+        &self,
+        tool_id: &str,
+        id: i64,
+        req: &Value,
+    ) -> Result<Value, DispatchError> {
         struct PendingGuard<'a> {
             pending: &'a PendingMap,
             id: i64,

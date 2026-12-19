@@ -146,8 +146,8 @@ mod tests {
     #[cfg(unix)]
     #[test]
     fn test_load_server_config_from_file_permissions() {
-        use std::os::unix::fs::PermissionsExt;
         use crate::loader::load_server_config_from_file;
+        use std::os::unix::fs::PermissionsExt;
 
         let tmp = std::env::temp_dir().join("mcp_test_server_config.json");
         let valid_json = r#"{

@@ -39,7 +39,11 @@ impl InvertedIndex {
             }
         }
         if let Some(stem) = w.strip_suffix("es") {
-            if stem.ends_with("sh") || stem.ends_with("ch") || stem.ends_with('x') || stem.ends_with('s') {
+            if stem.ends_with("sh")
+                || stem.ends_with("ch")
+                || stem.ends_with('x')
+                || stem.ends_with('s')
+            {
                 return stem.to_string();
             }
         }

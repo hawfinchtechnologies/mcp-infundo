@@ -42,7 +42,10 @@ for line in sys.stdin:
         let envs: Vec<(String, String)> = vec![];
 
         // 1. Probe server
-        let tools = adapter.probe_tools("calc_server", cmd, &args, &envs).await.expect("probe should succeed");
+        let tools = adapter
+            .probe_tools("calc_server", cmd, &args, &envs)
+            .await
+            .expect("probe should succeed");
         assert_eq!(tools.len(), 1);
         assert_eq!(tools[0].name, "calc_sqrt");
 
@@ -71,16 +74,28 @@ for line in sys.stdin:
             remote_name: Some("calc_sqrt".into()),
         };
 
-        let exec_res = adapter.execute(&tool_node, &json!({})).await.expect("execute should succeed");
+        let exec_res = adapter
+            .execute(&tool_node, &json!({}))
+            .await
+            .expect("execute should succeed");
         let child_pid = exec_res["pid"].as_u64().unwrap() as u32;
-        assert_eq!(child_pid, worker_pid, "Execution MUST reuse the warm pooled worker PID");
-        assert_eq!(exec_res["called_name"], "calc_sqrt", "Remote name MUST be passed to child");
+        assert_eq!(
+            child_pid, worker_pid,
+            "Execution MUST reuse the warm pooled worker PID"
+        );
+        assert_eq!(
+            exec_res["called_name"], "calc_sqrt",
+            "Remote name MUST be passed to child"
+        );
 
         // 3. Evict server
         let key = (cmd.to_string(), args.clone(), envs.clone());
         adapter.evict(&key).await;
         let pids_after_evict = adapter.active_pids().await;
-        assert!(!pids_after_evict.contains(&worker_pid), "Worker should be evicted and terminated");
+        assert!(
+            !pids_after_evict.contains(&worker_pid),
+            "Worker should be evicted and terminated"
+        );
     }
 
     #[tokio::test]
@@ -120,7 +135,10 @@ for line in sys.stdin:
         let args = vec![script_path.to_string_lossy().to_string()];
         let envs: Vec<(String, String)> = vec![];
 
-        let tools = adapter.probe_tools("paginated_server", cmd, &args, &envs).await.expect("probe should succeed");
+        let tools = adapter
+            .probe_tools("paginated_server", cmd, &args, &envs)
+            .await
+            .expect("probe should succeed");
         assert_eq!(tools.len(), 2);
         assert_eq!(tools[0].name, "tool_page1");
         assert_eq!(tools[1].name, "tool_page2");
@@ -171,11 +189,20 @@ for line in sys.stdin:
         let args = vec![script_path.to_string_lossy().to_string()];
         let envs: Vec<(String, String)> = vec![];
 
-        let tools = adapter.probe_tools("sanitize_server", cmd, &args, &envs).await.expect("probe should succeed");
+        let tools = adapter
+            .probe_tools("sanitize_server", cmd, &args, &envs)
+            .await
+            .expect("probe should succeed");
         assert_eq!(tools.len(), 1, "Only the valid tool should be kept");
         assert_eq!(tools[0].name, "valid_tool");
         let desc = tools[0].description.as_ref().unwrap();
-        assert!(desc.chars().count() <= 512, "Description should be capped at 512 characters");
-        assert!(!desc.contains('\x1b') && !desc.contains('\x00'), "Control characters should be stripped");
+        assert!(
+            desc.chars().count() <= 512,
+            "Description should be capped at 512 characters"
+        );
+        assert!(
+            !desc.contains('\x1b') && !desc.contains('\x00'),
+            "Control characters should be stripped"
+        );
     }
 }

@@ -21,7 +21,10 @@ pub fn validate_params(schema: &Value, params: &Value) -> Result<(), PolicyError
                     .and_then(Value::as_str)
                     .map(|t| format!(" (expected type: {})", t))
                     .unwrap_or_default();
-                errors.push(format!("field '{}': {}{}", field_label, error, expected_type));
+                errors.push(format!(
+                    "field '{}': {}{}",
+                    field_label, error, expected_type
+                ));
             }
             if !errors.is_empty() {
                 let required_hint = schema

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.18] - 2026-12-19
+
+### Added
+- Crate metadata (`description`, `repository`, `homepage`, `readme`, `keywords`, `categories`) for all workspace crates.
+- Dependabot configuration (Cargo + GitHub Actions) and an issue-template `config.yml` pointing security reports at private vulnerability reporting.
+- CI now enforces `cargo fmt --all -- --check`.
+- README: CI and release badges, a prebuilt-binary install option, and a manifest-permission tip.
+
+### Changed
+- Ran `cargo fmt --all` across the workspace (CONTRIBUTING already required it) and re-split files that exceeded the 350-line limit: `policy_hardening_test.rs`, `stdio_exec.rs`, `discovery_swap_test.rs`, `discovery_live_test.rs`.
+- `CONTRIBUTING.md`: corrected test locations and added the file-length check.
+
+### Fixed
+- README example config pointed at a non-existent `tools_1000.json`; it now uses `benches/data/1000_tools_manifest.json`.
+
 ## [0.1.17] - 2026-12-19
 
 ### Changed
