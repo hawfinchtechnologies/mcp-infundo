@@ -38,7 +38,7 @@ jobs:
             binary_path: target/x86_64-pc-windows-msvc/release/mcp-infundo.exe
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -78,7 +78,7 @@ jobs:
     needs: build-release
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Download all built artifacts
         uses: actions/download-artifact@v4
