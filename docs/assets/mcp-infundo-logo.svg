@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <!-- Clean Modern Light Background -->
+    <radialGradient id="bgRad" cx="256" cy="240" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#EDF2F7"/>
+    </radialGradient>
+
+    <radialGradient id="coreAura" cx="256" cy="256" r="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="borderGrad" x1="32" y1="16" x2="480" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5500" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#8B5CF6" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#00E5FF" stop-opacity="0.8"/>
+    </linearGradient>
+
+    <!-- Outer Wing Gradient (Rust Orange -> Violet) -->
+    <linearGradient id="wingOuter" x1="88" y1="104" x2="424" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF5500"/>
+      <stop offset="50%" stop-color="#EC4899"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+
+    <!-- Middle Wing Gradient (Violet -> Electric Cyan) -->
+    <linearGradient id="wingMid" x1="132" y1="164" x2="380" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="50%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#00E5FF"/>
+    </linearGradient>
+
+    <!-- Left Output Blade: search_tool (Cyan) -->
+    <linearGradient id="bladeCyan" x1="238" y1="280" x2="210" y2="436" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+
+    <!-- Right Output Blade: execute_tool (Emerald) -->
+    <linearGradient id="bladeEmerald" x1="274" y1="280" x2="302" y2="436" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="30%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+
+    <filter id="glow" x="0" y="0" width="512" height="512" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- 1. Squircle Base -->
+  <rect x="12" y="12" width="488" height="488" rx="110" fill="url(#bgRad)"/>
+  <circle cx="256" cy="256" r="180" fill="url(#coreAura)"/>
+  <rect x="14" y="14" width="484" height="484" rx="108" stroke="url(#borderGrad)" stroke-width="4"/>
+
+  <!-- 2. Incoming Multi-Tool Input Rays (Top Fan) -->
+  <g opacity="0.75" filter="url(#glow)">
+    <line x1="126" y1="74" x2="184" y2="148" stroke="#FF5500" stroke-width="5" stroke-linecap="round"/>
+    <line x1="178" y1="62" x2="214" y2="148" stroke="#FB923C" stroke-width="5" stroke-linecap="round"/>
+    <line x1="230" y1="56" x2="244" y2="148" stroke="#FACC15" stroke-width="5" stroke-linecap="round"/>
+    <line x1="282" y1="56" x2="268" y2="148" stroke="#F43F5E" stroke-width="5" stroke-linecap="round"/>
+    <line x1="334" y1="62" x2="298" y2="148" stroke="#C084FC" stroke-width="5" stroke-linecap="round"/>
+    <line x1="386" y1="74" x2="328" y2="148" stroke="#818CF8" stroke-width="5" stroke-linecap="round"/>
+
+    <circle cx="126" cy="74" r="6" fill="#FF5500"/>
+    <circle cx="178" cy="62" r="6" fill="#FB923C"/>
+    <circle cx="230" cy="56" r="6" fill="#FACC15"/>
+    <circle cx="282" cy="56" r="6" fill="#F43F5E"/>
+    <circle cx="334" cy="62" r="6" fill="#C084FC"/>
+    <circle cx="386" cy="74" r="6" fill="#818CF8"/>
+  </g>
+
+  <!-- 3. Geometric Layered Chevron Funnel (Stage 1: Outer Wing) -->
+  <path d="M 84 116 L 160 116 L 256 232 L 352 116 L 428 116 L 296 276 L 216 276 Z"
+        fill="url(#wingOuter)" filter="url(#glow)"/>
+
+  <!-- 4. Geometric Layered Chevron Funnel (Stage 2: Inner Compression Wing) -->
+  <path d="M 136 184 L 198 184 L 256 254 L 314 184 L 376 184 L 286 296 L 226 296 Z"
+        fill="url(#wingMid)" filter="url(#glow)"/>
+
+  <!-- 5. Output Dual Parallel Laser Blades (search_tool & execute_tool) -->
+  <g filter="url(#glow)">
+    <!-- Left Blade: search_tool (Cyan) -->
+    <path d="M 218 292 L 248 292 L 248 416 L 218 444 Z" fill="url(#bladeCyan)"/>
+    <!-- Right Blade: execute_tool (Emerald) -->
+    <path d="M 264 292 L 294 292 L 294 444 L 264 416 Z" fill="url(#bladeEmerald)"/>
+  </g>
+
+  <!-- 6. Central Zero-Trust Hex Core Shield -->
+  <polygon points="256,228 298,252 298,300 256,324 214,300 214,252"
+           fill="#091020" stroke="#00E5FF" stroke-width="5" stroke-linejoin="round" filter="url(#glow)"/>
+
+  <!-- Lightning Bolt Inside Hex Core -->
+  <polygon points="262,248 240,278 256,278 250,304 272,274 256,274"
+           fill="#FFFFFF" filter="url(#glow)"/>
+</svg>

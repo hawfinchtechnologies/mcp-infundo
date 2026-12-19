@@ -1,0 +1,12 @@
+{
+  "total_test_cases": 1000,
+  "total_tools": 1000,
+  "ollama_model": "gemma4:12b",
+  "ollama_invocations": 50,
+  "search_mean_ms": 0.17754319289815612,
+  "search_p95_ms": 0.4791489918716252,
+  "search_p99_ms": 0.6110639951657504,
+  "exec_mean_ms": 0.27610758336959407,
+  "domain_accuracy_pct": 100.0,
+  "top3_recall_pct": 67.10000000000001
+}

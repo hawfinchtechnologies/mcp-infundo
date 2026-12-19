@@ -1,0 +1,100 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    name: Build & Package (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            artifact_name: mcp-infundo-linux-x86_64.tar.gz
+            binary_path: target/x86_64-unknown-linux-gnu/release/mcp-infundo
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+            artifact_name: mcp-infundo-linux-aarch64.tar.gz
+            binary_path: target/aarch64-unknown-linux-gnu/release/mcp-infundo
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            artifact_name: mcp-infundo-macos-arm64.tar.gz
+            binary_path: target/aarch64-apple-darwin/release/mcp-infundo
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            artifact_name: mcp-infundo-macos-x86_64.tar.gz
+            binary_path: target/x86_64-apple-darwin/release/mcp-infundo
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            artifact_name: mcp-infundo-windows-x86_64.zip
+            binary_path: target/x86_64-pc-windows-msvc/release/mcp-infundo.exe
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install Linux Cross-Compilation Dependencies
+        if: matrix.target == 'aarch64-unknown-linux-gnu'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu
+
+      - name: Build Binary
+        run: cargo build --release --locked --target ${{ matrix.target }} --bin mcp-infundo
+        env:
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+
+      - name: Package Binary & Documentation (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          tar -czf ${{ matrix.artifact_name }} -C $(dirname ${{ matrix.binary_path }}) mcp-infundo -C ${{ github.workspace }} README.md LICENSE
+
+      - name: Package Binary & Documentation (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "${{ matrix.binary_path }}", README.md, LICENSE -DestinationPath ${{ matrix.artifact_name }}
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: ${{ matrix.artifact_name }}
+
+  create-github-release:
+    name: Create GitHub Release
+    needs: build-release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download all built artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+
+      - name: Flatten Artifacts
+        run: |
+          mkdir -p release_assets
+          find dist -type f \( -name "*.tar.gz" -o -name "*.zip" \) -exec cp {} release_assets/ \;
+          ls -la release_assets/
+
+      - name: Publish Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release_assets/*
+          generate_release_notes: true
+          draft: false
+          prerelease: false

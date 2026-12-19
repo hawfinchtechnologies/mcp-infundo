@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-11-04T22:55:21Z",
+  "environment": {
+    "os": "linux",
+    "binary": "/path/to/mcp-infundo/target/release/mcp-infundo",
+    "ollama_model": "gemma4:e4b",
+    "claude_code_version": "2.1.226"
+  },
+  "scenarios": {
+    "scenario_1_real_mcp_aggregation": {
+      "status": "PASSED",
+      "backend": "@modelcontextprotocol/server-filesystem",
+      "duration_sec": 45.384,
+      "returncode": 0,
+      "output_snippet": "{\"is_error\":false,\"duration_api_ms\":44876,\"num_turns\":4,\"stop_reason\":\"end_turn\",\"session_id\":\"19b88ebe-16f2-4fdf-9ab2-1bd617e6402a\",\"total_cost_usd\":0.098175,\"usage\":{\"input_tokens\":11470,\"cache_creation_input_tokens\":0,\"cache_read_input_tokens\":0,\"output_tokens\":1633,\"server_tool_use\":{\"web_search"
+    },
+    "scenario_2_zero_trust_security": {
+      "status": "PASSED",
+      "risk_ceiling_enforced": true,
+      "openai_secret_redacted": true,
+      "aws_secret_redacted": true,
+      "prompt_injection_delimited": true
+    },
+    "scenario_3_schema_quarantine": {
+      "status": "PASSED",
+      "tools_quarantined": 1,
+      "poisoned_property_blocked": true
+    },
+    "scenario_4_fault_isolation": {
+      "status": "PASSED",
+      "fast_op_latency_ms": 2.592,
+      "fast_op_success": true
+    },
+    "scenario_5_context_truncation": {
+      "status": "PASSED",
+      "original_size_kb": 500,
+      "shaped_size_bytes": 514,
+      "truncated_flag": true
+    },
+    "scenario_6_mcp_inspector_conformance": {
+      "status": "PASSED",
+      "conformance_tool": "@modelcontextprotocol/inspector",
+      "duration_sec": 1.086,
+      "tools_discovered": [
+        "search_tool",
+        "execute_tool"
+      ],
+      "returncode": 0
+    }
+  }
+}

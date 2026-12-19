@@ -1,0 +1,19 @@
+[package]
+name = "mcp-server"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+default-run = "mcp-infundo"
+
+[dependencies]
+mcp-core = { path = "../mcp-core" }
+mcp-registry = { path = "../mcp-registry" }
+mcp-policy = { path = "../mcp-policy" }
+mcp-dispatch = { path = "../mcp-dispatch" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+tokio.workspace = true

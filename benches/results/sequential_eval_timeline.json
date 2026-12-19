@@ -1,0 +1,73 @@
+{
+  "completed": false,
+  "total_turns": 12,
+  "timeline": [
+    {
+      "turn": 1,
+      "type": "search",
+      "query": "read configuration file",
+      "hit": "filesystem_read_v1",
+      "ms": 0.1743500033626333
+    },
+    {
+      "turn": 2,
+      "type": "execute",
+      "tool_id": "filesystem_read_v2",
+      "ms": 7.433234990458004
+    },
+    {
+      "turn": 4,
+      "type": "search",
+      "query": "run database migration",
+      "hit": "database_transaction_commit_async",
+      "ms": 0.3618620103225112
+    },
+    {
+      "turn": 5,
+      "type": "search",
+      "query": "database migration",
+      "hit": "database_cdc_stream_stream",
+      "ms": 0.328891008393839
+    },
+    {
+      "turn": 6,
+      "type": "search",
+      "query": "migrate database",
+      "hit": "database_migrate_v2",
+      "ms": 0.5017520015826449
+    },
+    {
+      "turn": 7,
+      "type": "execute",
+      "tool_id": "database_migrate_v2",
+      "ms": 0.20018099166918546
+    },
+    {
+      "turn": 8,
+      "type": "search",
+      "query": "commit git changes",
+      "hit": "git_commit_async",
+      "ms": 0.46496100549120456
+    },
+    {
+      "turn": 9,
+      "type": "execute",
+      "tool_id": "git_commit_async",
+      "ms": 0.2188709913752973
+    },
+    {
+      "turn": 10,
+      "type": "search",
+      "query": "deploy container",
+      "hit": "container_docker_kill_async",
+      "ms": 0.3297299990663305
+    },
+    {
+      "turn": 11,
+      "type": "search",
+      "query": "deploy container",
+      "hit": "container_k8s_get_pods_v1",
+      "ms": 0.3155710001010448
+    }
+  ]
+}

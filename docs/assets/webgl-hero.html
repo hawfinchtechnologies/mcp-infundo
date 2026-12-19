@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>mcp-infundo — Interactive WebGL Particle Funnel & Social Card Generator</title>
+  <style>
+    :root {
+      --bg: #060911;
+      --cyan: #00e5ff;
+      --emerald: #10b981;
+      --orange: #ff5500;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+    }
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: linear-gradient(135deg, #0284c7, #00e5ff);
+      color: #041019;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.55);
+    }
+    .btn.secondary {
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      border: 1px solid var(--border);
+      box-shadow: none;
+    }
+    .stage-wrap {
+      position: relative;
+      width: 1280px;
+      height: 640px;
+      max-width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.8), 0 0 60px rgba(0, 229, 255, 0.12);
+      background: #05070e;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    /* Top-left header block kept compact above y=175px so the funnel below has 100% clear space */
+    .header-block {
+      position: absolute;
+      top: 28px;
+      left: 44px;
+      max-width: 680px;
+      background: rgba(6, 10, 20, 0.72);
+      backdrop-filter: blur(8px);
+      padding: 14px 20px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 85, 0, 0.16);
+      border: 1px solid rgba(255, 85, 0, 0.55);
+      color: #ff8a50;
+      margin-bottom: 8px;
+    }
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+    }
+    h1 {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+    .tag-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+    .subtitle {
+      margin-top: 6px;
+      font-size: 14.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    /* Left Swarm Label positioned below header, left of funnel mouth */
+    .swarm-label {
+      position: absolute;
+      left: 44px;
+      top: 196px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: #fca5a5;
+      background: rgba(31, 14, 22, 0.85);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+    /* Center Throat Label positioned right above the funnel nozzle */
+    .throat-label {
+      position: absolute;
+      left: 530px;
+      top: 214px;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1.5px solid rgba(0, 229, 255, 0.55);
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.25);
+    }
+    /* Right callout cards aligned directly with the 2 emerging laser beams */
+    .tool-pill {
+      position: absolute;
+      right: 40px;
+      width: 396px;
+      background: rgba(9, 18, 34, 0.90);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid var(--cyan);
+      border-radius: 12px;
+      padding: 14px 18px;
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.22);
+    }
+    .tool-pill.search {
+      top: 226px; /* Aligned with upper cyan beam (y = +0.14 in clip space -> ~275px center) */
+    }
+    .tool-pill.exec {
+      top: 360px; /* Aligned with lower emerald beam (y = -0.28 in clip space -> ~409px center) */
+      border-color: var(--emerald);
+      box-shadow: 0 0 28px rgba(16, 185, 129, 0.22);
+    }
+    .tool-pill .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .tool-pill .name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--cyan);
+      white-space: nowrap;
+    }
+    .tool-pill.exec .name { color: #34d399; }
+    .tool-pill .tok {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #94a3b8;
+      background: rgba(30, 41, 59, 0.85);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .tool-pill .desc {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+    /* Bottom metrics bar */
+    .hud-bottom {
+      position: absolute;
+      left: 44px;
+      right: 44px;
+      bottom: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      background: rgba(10, 15, 29, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 14px;
+      padding: 14px 24px;
+    }
+    .stat .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .stat .val.cyan { color: var(--cyan); }
+    .stat .val.green { color: #34d399; }
+    .stat .val.amber { color: #fbbf24; }
+    .stat .lbl {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <button class="btn" id="exportBtn">Download 1280x640 GitHub Social Preview (PNG)</button>
+    <button class="btn secondary" id="pauseBtn">Pause / Resume Shader</button>
+    <span style="color:#94a3b8;font-size:13px;">Real-time WebGL 3D Vortex Funnel (1,400 tool particles → 2 laser streams)</span>
+  </div>
+
+  <div class="stage-wrap" id="stage">
+    <canvas id="glcanvas" width="1280" height="640"></canvas>
+
+    <div class="hud">
+      <div class="header-block">
+        <div class="badge">RUST 2021 • ZERO-TRUST MCP GATEWAY</div>
+        <div class="title-row">
+          <h1>mcp-infundo</h1>
+          <span class="tag-chip">162,681 tokens → 106 tokens</span>
+        </div>
+        <div class="subtitle">
+          Funnel <strong>1,000+ raw MCP tools</strong> into <strong>2 meta-tools</strong> with sub-millisecond BM25 retrieval, fail-closed policy enforcement, and a persistent warm process pool.
+        </div>
+      </div>
+
+      <div class="swarm-label">IN: 1,000+ Raw Schemas (162k tokens)</div>
+      <div class="throat-label">BM25 (0.36ms) • Policy Gate • Warm Pool (0.28ms)</div>
+
+      <div class="tool-pill search">
+        <div class="top-line">
+          <div class="name">1. search_tool(query, limit=5)</div>
+          <span class="tok">~53 tokens</span>
+        </div>
+        <div class="desc">0.36ms p50 BM25 + Arena Graph • 99.0% Recall@5</div>
+      </div>
+
+      <div class="tool-pill exec">
+        <div class="top-line">
+          <div class="name">2. execute_tool(tool_id, params)</div>
+          <span class="tok">~53 tokens</span>
+        </div>
+        <div class="desc">0.28ms p50 Warm StdIO Pool • Secret Redaction</div>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="stat">
+          <div class="val cyan">99.3% → 99.9%</div>
+          <div class="lbl">Upfront Prompt Token Reduction (106 tokens)</div>
+        </div>
+        <div class="stat">
+          <div class="val green">94.2% vs 71.2%</div>
+          <div class="lbl">12B Capability Accuracy (+23 pts, p=0.008)</div>
+        </div>
+        <div class="stat">
+          <div class="val amber">224× Faster</div>
+          <div class="lbl">Pooled StdIO Dispatch (0.28ms vs 79.3ms)</div>
+        </div>
+        <div class="stat">
+          <div class="val">Zero-Trust</div>
+          <div class="lbl">Canonical Allowlist • SHA-256 Pin • Secret Redact</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('glcanvas');
+    const gl = canvas.getContext('webgl', { preserveDrawingBuffer: true, antialias: true });
+
+    // 1. Background Fragment Shader (Pure WebGL1 compatible — no fwidth extension needed)
+    const bgVS = `
+      attribute vec2 a_pos;
+      varying vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    const bgFS = `
+      precision highp float;
+      varying vec2 v_uv;
+      uniform float u_time;
+
+      void main() {
+        vec2 uv = v_uv;
+        // Center Y around the funnel axis (y = -0.07 in clip space, i.e. uv.y = 0.465)
+        vec2 p = vec2((uv.x - 0.5) * 2.0, (uv.y - 0.465) * 2.0);
+
+        // Deep space base gradient
+        vec3 col = mix(vec3(0.02, 0.03, 0.06), vec3(0.04, 0.07, 0.13), uv.y);
+
+        // Clean anti-aliased cyber grid
+        float gx = smoothstep(0.96, 1.0, cos((uv.x * 32.0 - u_time * 0.2) * 6.28318));
+        float gy = smoothstep(0.96, 1.0, cos((uv.y * 16.0) * 6.28318));
+        col += vec3(0.06, 0.13, 0.24) * max(gx, gy) * 0.35;
+
+        // Hyperboloid Funnel Envelope from x = -0.92 to nozzle x = -0.16
+        if (p.x > -0.92 && p.x < -0.14) {
+          float normX = clamp((p.x + 0.92) / 0.76, 0.0, 1.0);
+          float funnelRadius = mix(0.32, 0.035, pow(normX, 1.25));
+          float distToEdge = abs(abs(p.y) - funnelRadius);
+
+          // Glowing neon funnel boundary walls
+          float wallGlow = exp(-distToEdge * 38.0);
+          vec3 wallCol = mix(vec3(1.0, 0.35, 0.05), vec3(0.0, 0.9, 1.0), normX);
+          col += wallCol * wallGlow * 0.85;
+
+          // Subtle interior energy ribs inside the funnel cone
+          if (abs(p.y) < funnelRadius) {
+            float rib = pow(0.5 + 0.5 * sin((p.x * 28.0 - u_time * 3.0)), 6.0);
+            col += wallCol * rib * 0.16;
+          }
+        }
+
+        // Core compression throat hotspot at (x = -0.16, y = 0.0)
+        float throatDist = length(p - vec2(-0.16, 0.0));
+        col += vec3(0.0, 0.88, 1.0) * exp(-throatDist * 7.5) * 0.48;
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    // 2. Particle System Shader (Contained below header, terminates at right cards)
+    const ptVS = `
+      attribute float a_seed;
+      attribute float a_lane;
+      uniform float u_time;
+      varying vec3 v_color;
+      varying float v_alpha;
+
+      float hash(float n) { return fract(sin(n) * 43758.5453123); }
+
+      void main() {
+        float speed = 0.20 + hash(a_seed * 3.1) * 0.14;
+        float t = fract(a_seed + u_time * speed);
+
+        // X spans from left edge (-0.94) to the left border of the right cards (+0.32)
+        float x = mix(-0.94, 0.32, t);
+        float yCenter = -0.07;
+        float y = yCenter;
+
+        if (x < -0.16) {
+          // Chaotic 1,000-tool swarm converging into the funnel throat at x = -0.16
+          float progress = clamp((x + 0.94) / 0.78, 0.0, 1.0);
+          // Max vertical amplitude is 0.31 so top never exceeds y = +0.24 (well below header!)
+          float envelope = mix(0.31, 0.022, pow(progress, 1.3));
+          float angle = a_seed * 58.0 + u_time * (2.6 + progress * 4.5);
+          y = yCenter + sin(angle) * envelope;
+
+          v_color = mix(vec3(1.0, 0.34, 0.08), vec3(0.30, 0.70, 1.0), pow(progress, 1.4));
+          v_alpha = 0.65 + 0.35 * progress;
+          gl_PointSize = mix(4.6, 3.0, progress);
+        } else {
+          // Emerges from the throat (x = -0.16) as EXACTLY TWO laser beams into the 2 cards (x = +0.32)
+          float outP = clamp((x + 0.16) / 0.48, 0.0, 1.0);
+          // Upper card center in clip space: +0.14; Lower card center in clip space: -0.28
+          float targetY = (a_lane < 0.5) ? 0.14 : -0.28;
+          float jitter = (hash(a_seed * 7.7) - 0.5) * 0.014;
+          y = mix(yCenter, targetY, smoothstep(0.0, 0.55, outP)) + jitter;
+
+          if (a_lane < 0.5) {
+            v_color = vec3(0.0, 0.94, 1.0); // search_tool (Cyan)
+          } else {
+            v_color = vec3(0.12, 0.90, 0.62); // execute_tool (Emerald)
+          }
+          v_alpha = 0.95;
+          gl_PointSize = 4.4;
+        }
+
+        gl_Position = vec4(x, y, 0.0, 1.0);
+      }
+    `;
+
+    const ptFS = `
+      precision highp float;
+      varying vec3 v_color;
+      varying float v_alpha;
+      void main() {
+        vec2 c = gl_PointCoord - 0.5;
+        float r = length(c) * 2.0;
+        if (r > 1.0) discard;
+        float glow = pow(1.0 - r, 1.6);
+        gl_FragColor = vec4(v_color, v_alpha * glow);
+      }
+    `;
+
+    function compile(type, src) {
+      const s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(s));
+      }
+      return s;
+    }
+    function link(vs, fs) {
+      const p = gl.createProgram();
+      gl.attachShader(p, compile(gl.VERTEX_SHADER, vs));
+      gl.attachShader(p, compile(gl.FRAGMENT_SHADER, fs));
+      gl.linkProgram(p);
+      return p;
+    }
+
+    const bgProg = link(bgVS, bgFS);
+    const ptProg = link(ptVS, ptFS);
+
+    const quadBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+
+    const NUM = 1400;
+    const seeds = new Float32Array(NUM);
+    const lanes = new Float32Array(NUM);
+    for (let i = 0; i < NUM; i++) {
+      seeds[i] = i / NUM;
+      lanes[i] = i % 2;
+    }
+    const seedBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+
+    const laneBuf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, laneBuf);
+    gl.bufferData(gl.ARRAY_BUFFER, lanes, gl.STATIC_DRAW);
+
+    let paused = false;
+    let startTime = performance.now();
+    let elapsed = 2.4; // Start with an immediately photogenic phase
+
+    function render(now) {
+      if (!paused) elapsed = 2.4 + (now - startTime) * 0.001;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+
+      gl.disable(gl.BLEND);
+      gl.useProgram(bgProg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, quadBuf);
+      const posLoc = gl.getAttribLocation(bgProg, 'a_pos');
+      gl.enableVertexAttribArray(posLoc);
+      gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(gl.getUniformLocation(bgProg, 'u_time'), elapsed);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+      gl.useProgram(ptProg);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, seedBuf);
+      const sLoc = gl.getAttribLocation(ptProg, 'a_seed');
+      gl.enableVertexAttribArray(sLoc);
+      gl.vertexAttribPointer(sLoc, 1, gl.FLOAT, false, 0, 0);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, laneBuf);
+      const lLoc = gl.getAttribLocation(ptProg, 'a_lane');
+      gl.enableVertexAttribArray(lLoc);
+      gl.vertexAttribPointer(lLoc, 1, gl.FLOAT, false, 0, 0);
+
+      gl.uniform1f(gl.getUniformLocation(ptProg, 'u_time'), elapsed);
+      gl.drawArrays(gl.POINTS, 0, NUM);
+
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(render);
+
+    document.getElementById('pauseBtn').onclick = () => { paused = !paused; };
+
+    document.getElementById('exportBtn').onclick = () => {
+      const a = document.createElement('a');
+      a.download = 'mcp-infundo-webgl-frame.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    };
+  </script>
+</body>
+</html>

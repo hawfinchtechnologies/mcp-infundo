@@ -1,0 +1,366 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 730" width="100%" height="100%" fill="none">
+  <defs>
+    <!-- Light Modern Gradients -->
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1200" y2="730" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="60%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+
+    <linearGradient id="cardGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FAFAFA"/>
+    </linearGradient>
+
+    <!-- Model Bars -->
+    <linearGradient id="barE4b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+
+    <linearGradient id="bar12b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+
+    <linearGradient id="barGpt" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+
+    <linearGradient id="barRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#DC2626"/>
+      <stop offset="100%" stop-color="#F87171"/>
+    </linearGradient>
+
+    <linearGradient id="barIndigo" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+
+    <linearGradient id="recallAreaLight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.01"/>
+    </linearGradient>
+
+    <!-- Soft Card Shadow -->
+    <filter id="cardShadow" x="-10" y="-10" width="600" height="340" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+
+    <pattern id="lightGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#E2E8F0" stroke-width="0.75" stroke-opacity="0.7"/>
+    </pattern>
+  </defs>
+
+  <style>
+    .title { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight: 800; }
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', 'SFMono-Regular', Consolas, monospace; }
+  </style>
+
+  <!-- Outer Canvas Base -->
+  <rect width="1200" height="730" rx="16" fill="url(#canvasBg)"/>
+  <rect width="1200" height="730" rx="16" fill="url(#lightGrid)"/>
+  <rect x="1" y="1" width="1198" height="728" rx="15" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Top Header -->
+  <g transform="translate(36, 26)">
+    <rect x="0" y="2" width="10" height="24" rx="3" fill="#0284C7"/>
+    <text x="20" y="21" class="title" fill="#0F172A" font-size="20">mcp-infundo Empirical Benchmark Suite</text>
+    <text x="435" y="20.5" class="mono" fill="#64748B" font-size="12" font-weight="600">
+      temp=0.0 • seed=42 • think=false • Wilson 95% CIs • Paired Exact McNemar
+    </text>
+    <rect x="980" y="0" width="148" height="26" rx="13" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.2"/>
+    <circle cx="996" cy="13" r="4" fill="#16A34A"/>
+    <text x="1008" y="17" class="mono" fill="#15803D" font-size="11" font-weight="700">Verified Artifacts</text>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 1 (TOP-LEFT): CAPABILITY ACCURACY ACROSS 5 BASELINES            -->
+  <!-- ===================================================================== -->
+  <g transform="translate(32, 68)">
+    <rect width="554" height="308" rx="12" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="22" y="28" class="title" fill="#0F172A" font-size="14.5">1. Capability Accuracy Across Baselines (Higher is Better)</text>
+    <text x="22" y="47" class="sans" fill="#64748B" font-size="11">Turn-1 model search</text>
+
+    <!-- Model Legend Pills (Aligned on Subtitle Row with Generous Margins) -->
+    <g transform="translate(206, 34)">
+      <rect x="0" y="0" width="100" height="19" rx="4" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1"/>
+      <circle cx="10" cy="9.5" r="3.5" fill="#0284C7"/>
+      <text x="19" y="13.5" class="mono" fill="#0369A1" font-size="9" font-weight="700">e4b (N=102)</text>
+
+      <rect x="108" y="0" width="96" height="19" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <circle cx="118" cy="9.5" r="3.5" fill="#059669"/>
+      <text x="127" y="13.5" class="mono" fill="#047857" font-size="9" font-weight="700">12b (N=52)</text>
+
+      <rect x="212" y="0" width="120" height="19" rx="4" fill="#FFFBEB" stroke="#FDE68A" stroke-width="1"/>
+      <circle cx="222" cy="9.5" r="3.5" fill="#D97706"/>
+      <text x="231" y="13.5" class="mono" fill="#B45309" font-size="9" font-weight="700">4.1-mini (N=52)</text>
+    </g>
+
+    <!-- Scale Grid Lines & Axis (0% at x=160, 100% at x=480 -> width=320px) -->
+    <g transform="translate(160, 56)">
+      <line x1="0" y1="0" x2="0" y2="190" stroke="#CBD5E1" stroke-width="1.2"/>
+      <line x1="80" y1="0" x2="80" y2="190" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="160" y1="0" x2="160" y2="190" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="240" y1="0" x2="240" y2="190" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="320" y1="0" x2="320" y2="190" stroke="#CBD5E1" stroke-width="1.2"/>
+
+      <!-- Axis Line and Ticks -->
+      <line x1="0" y1="200" x2="320" y2="200" stroke="#CBD5E1" stroke-width="1"/>
+      <line x1="0" y1="200" x2="0" y2="204" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="80" y1="200" x2="80" y2="204" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="160" y1="200" x2="160" y2="204" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="240" y1="200" x2="240" y2="204" stroke="#94A3B8" stroke-width="1"/>
+      <line x1="320" y1="200" x2="320" y2="204" stroke="#94A3B8" stroke-width="1"/>
+
+      <!-- Scale Labels -->
+      <text x="0" y="216" text-anchor="middle" class="mono" fill="#64748B" font-size="9.5" font-weight="600">0%</text>
+      <text x="80" y="216" text-anchor="middle" class="mono" fill="#64748B" font-size="9.5" font-weight="600">25%</text>
+      <text x="160" y="216" text-anchor="middle" class="mono" fill="#64748B" font-size="9.5" font-weight="600">50%</text>
+      <text x="240" y="216" text-anchor="middle" class="mono" fill="#64748B" font-size="9.5" font-weight="600">75%</text>
+      <text x="320" y="216" text-anchor="middle" class="mono" fill="#64748B" font-size="9.5" font-weight="600">100%</text>
+    </g>
+
+    <!-- Row 1: B0 (100-Tool Dump) -->
+    <g transform="translate(20, 56)">
+      <text x="0" y="13" class="mono" fill="#DC2626" font-size="11" font-weight="700">B0: 100-Tool Dump</text>
+      <text x="0" y="25" class="sans" fill="#94A3B8" font-size="9.5">5.6k–5.9k tok / task</text>
+      <!-- e4b: 65.7% (210px) -->
+      <rect x="140" y="3" width="210" height="8.5" rx="2" fill="url(#barRed)"/>
+      <text x="356" y="10.5" class="mono" fill="#B91C1C" font-size="9" font-weight="600">65.7%</text>
+      <!-- 12b: 71.2% (228px) -->
+      <rect x="140" y="13.5" width="228" height="8.5" rx="2" fill="#F87171" opacity="0.8"/>
+      <text x="374" y="21" class="mono" fill="#B91C1C" font-size="9" font-weight="600">71.2%</text>
+      <!-- 4.1-mini: 84.6% (271px) -->
+      <rect x="140" y="24" width="271" height="8.5" rx="2" fill="#FCA5A5" opacity="0.9"/>
+      <text x="417" y="31.5" class="mono" fill="#991B1B" font-size="9" font-weight="700">84.6%</text>
+    </g>
+
+    <!-- Row 2: B1 (Top-5 Pre-Injected) -->
+    <g transform="translate(20, 93)">
+      <text x="0" y="13" class="mono" fill="#475569" font-size="11" font-weight="700">B1: Top-5 Pre-Inj</text>
+      <text x="0" y="25" class="sans" fill="#94A3B8" font-size="9.5">875–1,141 tok</text>
+      <!-- e4b: 81.4% (260px) -->
+      <rect x="140" y="3" width="260" height="8.5" rx="2" fill="#94A3B8"/>
+      <text x="406" y="10.5" class="mono" fill="#475569" font-size="9">81.4%</text>
+      <!-- 12b: 90.4% (289px) -->
+      <rect x="140" y="13.5" width="289" height="8.5" rx="2" fill="#64748B"/>
+      <text x="435" y="21" class="mono" fill="#334155" font-size="9">90.4%</text>
+      <!-- 4.1-mini: 92.3% (295px) -->
+      <rect x="140" y="24" width="295" height="8.5" rx="2" fill="#475569"/>
+      <text x="441" y="31.5" class="mono" fill="#1E293B" font-size="9" font-weight="600">92.3%</text>
+    </g>
+
+    <!-- Row 3: B2 (Client-Side Search) -->
+    <g transform="translate(20, 130)">
+      <text x="0" y="13" class="mono" fill="#475569" font-size="11" font-weight="700">B2: Client Search</text>
+      <text x="0" y="25" class="sans" fill="#94A3B8" font-size="9.5">1,039–1,175 tok / raw</text>
+      <!-- e4b: 58.8% (188px) -->
+      <rect x="140" y="3" width="188" height="8.5" rx="2" fill="#CBD5E1"/>
+      <text x="334" y="10.5" class="mono" fill="#64748B" font-size="9">58.8%</text>
+      <!-- 12b: 98.1% (314px) -->
+      <rect x="140" y="13.5" width="314" height="8.5" rx="2" fill="#64748B"/>
+      <text x="460" y="21" class="mono" fill="#334155" font-size="9">98.1%</text>
+      <!-- 4.1-mini: 94.2% (301px) -->
+      <rect x="140" y="24" width="301" height="8.5" rx="2" fill="#475569"/>
+      <text x="447" y="31.5" class="mono" fill="#1E293B" font-size="9" font-weight="600">94.2%</text>
+    </g>
+
+    <!-- Row 4: B3 (Category Menu) -->
+    <g transform="translate(20, 167)">
+      <text x="0" y="13" class="mono" fill="#4F46E5" font-size="11" font-weight="700">B3: Category Menu</text>
+      <text x="0" y="25" class="sans" fill="#94A3B8" font-size="9.5">2,694–3,048 tok (2.3×)</text>
+      <!-- e4b: 97.1% (311px) -->
+      <rect x="140" y="3" width="311" height="8.5" rx="2" fill="#818CF8"/>
+      <text x="457" y="10.5" class="mono" fill="#4338CA" font-size="9">97.1%</text>
+      <!-- 12b: 94.2% (301px) -->
+      <rect x="140" y="13.5" width="301" height="8.5" rx="2" fill="#6366F1"/>
+      <text x="447" y="21" class="mono" fill="#3730A3" font-size="9">94.2%</text>
+      <!-- 4.1-mini: 98.1% (314px) -->
+      <rect x="140" y="24" width="314" height="8.5" rx="2" fill="#4F46E5"/>
+      <text x="460" y="31.5" class="mono" fill="#312E81" font-size="9" font-weight="700">98.1%</text>
+    </g>
+
+    <!-- Row 5: P (mcp-infundo Highlight Card) -->
+    <g transform="translate(12, 204)">
+      <rect x="0" y="0" width="530" height="40" rx="7" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1.3"/>
+      <text x="8" y="16" class="mono" fill="#047857" font-size="11.5" font-weight="800">P: mcp-infundo</text>
+      <text x="8" y="30" class="mono" fill="#059669" font-size="9" font-weight="600">1,056–1,336 tok + Policy</text>
+
+      <!-- e4b: 89.2% (285px) -->
+      <rect x="148" y="4" width="285" height="8.5" rx="2" fill="url(#barE4b)"/>
+      <text x="439" y="11.5" class="mono" fill="#0369A1" font-size="9.5" font-weight="800">89.2%</text>
+      <!-- 12b: 94.2% (301px) -->
+      <rect x="148" y="14.5" width="301" height="8.5" rx="2" fill="url(#bar12b)"/>
+      <text x="455" y="22" class="mono" fill="#047857" font-size="9.5" font-weight="800">94.2%</text>
+      <!-- 4.1-mini: 92.3% (295px) -->
+      <rect x="148" y="25" width="295" height="8.5" rx="2" fill="url(#barGpt)"/>
+      <text x="449" y="32.5" class="mono" fill="#B45309" font-size="9.5" font-weight="800">92.3%</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 2 (TOP-RIGHT): TOKEN & LATENCY COMPRESSION                      -->
+  <!-- ===================================================================== -->
+  <g transform="translate(614, 68)">
+    <rect width="554" height="308" rx="12" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="22" y="28" class="title" fill="#0F172A" font-size="14.5">2. Prompt Token &amp; Latency Compression (Lower is Better)</text>
+    <text x="22" y="46" class="sans" fill="#64748B" font-size="11">Eliminates upfront LLM prefill bottlenecks and cuts API token billing</text>
+
+    <!-- Sub-chart A: Upfront tools/list Footprint -->
+    <g transform="translate(22, 66)">
+      <text x="0" y="12" class="mono" fill="#1E293B" font-size="11" font-weight="700">A. Upfront tools/list Context Footprint</text>
+
+      <text x="0" y="32" class="mono" fill="#B91C1C" font-size="10">1,000 Tools (Raw)</text>
+      <rect x="135" y="21" width="300" height="14" rx="3" fill="url(#barRed)"/>
+      <text x="443" y="32" class="mono" fill="#991B1B" font-size="11" font-weight="700">162,681 tok</text>
+
+      <text x="0" y="52" class="mono" fill="#C2410C" font-size="10">100 Tools (B0)</text>
+      <rect x="135" y="41" width="90" height="14" rx="3" fill="#FB923C"/>
+      <text x="233" y="52" class="mono" fill="#9A3412" font-size="11" font-weight="700">15,005 tok</text>
+
+      <text x="0" y="73" class="mono" fill="#047857" font-size="11" font-weight="800">mcp-infundo (P)</text>
+      <rect x="135" y="62" width="6" height="14" rx="2" fill="#059669"/>
+      <rect x="147" y="60" width="220" height="18" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <text x="155" y="73" class="mono" fill="#065F46" font-size="10.5" font-weight="800">106 tokens (-99.3% to -99.9%)</text>
+    </g>
+
+    <line x1="22" y1="162" x2="532" y2="162" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Sub-chart B: End-to-End Task Latency Comparison -->
+    <g transform="translate(22, 172)">
+      <text x="0" y="12" class="mono" fill="#1E293B" font-size="11" font-weight="700">B. Latency Compression: B0 (Full Dump) vs. P (mcp-infundo)</text>
+
+      <!-- 12b p50 -->
+      <text x="0" y="32" class="mono" fill="#64748B" font-size="9.5">12b Dump (p50)</text>
+      <rect x="135" y="22" width="290" height="12" rx="2.5" fill="#F87171"/>
+      <text x="432" y="32" class="mono" fill="#991B1B" font-size="10" font-weight="700">44.53 s</text>
+
+      <text x="0" y="48" class="mono" fill="#047857" font-size="9.5" font-weight="700">12b P (p50)</text>
+      <rect x="135" y="38" width="76" height="12" rx="2.5" fill="url(#bar12b)"/>
+      <text x="219" y="48" class="mono" fill="#065F46" font-size="10" font-weight="800">11.75 s (3.8× faster)</text>
+
+      <!-- e4b p50 -->
+      <text x="0" y="68" class="mono" fill="#64748B" font-size="9.5">e4b Dump (p50)</text>
+      <rect x="135" y="58" width="112" height="12" rx="2.5" fill="#FCA5A5"/>
+      <text x="254" y="68" class="mono" fill="#B91C1C" font-size="10">17.31 s</text>
+
+      <text x="0" y="84" class="mono" fill="#0369A1" font-size="9.5" font-weight="700">e4b P (p50)</text>
+      <rect x="135" y="74" width="36" height="12" rx="2.5" fill="url(#barE4b)"/>
+      <text x="178" y="84" class="mono" fill="#075985" font-size="10" font-weight="800">5.55 s (3.1× faster)</text>
+
+      <!-- 4.1-mini p95 tail -->
+      <text x="0" y="104" class="mono" fill="#64748B" font-size="9.5">4.1-mini B0 (p95)</text>
+      <rect x="135" y="94" width="104" height="12" rx="2.5" fill="#FCA5A5"/>
+      <text x="246" y="104" class="mono" fill="#B91C1C" font-size="10">16.01 s (5.6k tok)</text>
+
+      <text x="0" y="120" class="mono" fill="#B45309" font-size="9.5" font-weight="700">4.1-mini P (p95)</text>
+      <rect x="135" y="110" width="38" height="12" rx="2.5" fill="url(#barGpt)"/>
+      <text x="180" y="120" class="mono" fill="#92400E" font-size="10" font-weight="800">5.95 s (2.7× faster • -81% tok)</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 3 (BOTTOM-LEFT): BM25 RETRIEVAL RECALL@K CURVE (N=200)          -->
+  <!-- ===================================================================== -->
+  <g transform="translate(32, 396)">
+    <rect width="554" height="302" rx="12" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="22" y="28" class="title" fill="#0F172A" font-size="14.5">3. In-Memory BM25 + Synonym Recall@k (N=200 over 1,000 Tools)</text>
+    <text x="22" y="46" class="sans" fill="#64748B" font-size="11">Arena category tree + field-weighted BM25 • 0.361 ms median (p50) search latency</text>
+
+    <!-- Chart Plot Area: x=65..505 (width 440), y=68..238 (height 170) -->
+    <g transform="translate(65, 68)">
+      <!-- Horizontal grid lines (100%=0, 75%=42.5, 50%=85, 25%=127.5, 0%=170) -->
+      <line x1="0" y1="0" x2="440" y2="0" stroke="#CBD5E1" stroke-width="1.2"/>
+      <line x1="0" y1="42.5" x2="440" y2="42.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="0" y1="85" x2="440" y2="85" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="0" y1="127.5" x2="440" y2="127.5" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="0" y1="170" x2="440" y2="170" stroke="#94A3B8" stroke-width="1.2"/>
+
+      <text x="-12" y="4" text-anchor="end" class="mono" fill="#64748B" font-size="9.5">100%</text>
+      <text x="-12" y="46" text-anchor="end" class="mono" fill="#94A3B8" font-size="9.5">75%</text>
+      <text x="-12" y="89" text-anchor="end" class="mono" fill="#94A3B8" font-size="9.5">50%</text>
+      <text x="-12" y="131" text-anchor="end" class="mono" fill="#94A3B8" font-size="9.5">25%</text>
+      <text x="-12" y="174" text-anchor="end" class="mono" fill="#64748B" font-size="9.5">0%</text>
+
+      <!-- 95% SLO Threshold Line (y = 8.5) -->
+      <line x1="0" y1="8.5" x2="440" y2="8.5" stroke="#059669" stroke-width="1.2" stroke-dasharray="6 4"/>
+      <text x="8" y="24" text-anchor="start" class="mono" fill="#059669" font-size="9.5" font-weight="700">Target SLO &gt;= 95% Recall (Miss &lt;= 5%)</text>
+
+      <!-- Area under curve: k=1 (x=45, y=106.25), k=3 (x=165, y=67.15), k=5 (x=295, y=1.7), k=10 (x=410, y=0) -->
+      <polygon points="45,170 45,106.25 165,67.15 295,1.7 410,0 410,170" fill="url(#recallAreaLight)"/>
+      <polyline points="45,106.25 165,67.15 295,1.7 410,0" fill="none" stroke="#0284C7" stroke-width="3"/>
+
+      <!-- Data Points -->
+      <!-- k=1: 37.5% -->
+      <circle cx="45" cy="106.25" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+      <text x="45" y="95" text-anchor="middle" class="mono" fill="#0369A1" font-size="10.5" font-weight="700">37.5%</text>
+      <text x="45" y="190" text-anchor="middle" class="mono" fill="#64748B" font-size="11">k = 1</text>
+
+      <!-- k=3: 60.5% -->
+      <circle cx="165" cy="67.15" r="5" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+      <text x="165" y="56" text-anchor="middle" class="mono" fill="#0369A1" font-size="10.5" font-weight="700">60.5%</text>
+      <text x="165" y="190" text-anchor="middle" class="mono" fill="#64748B" font-size="11">k = 3</text>
+
+      <!-- k=5 (Default): 99.0% -->
+      <circle cx="295" cy="1.7" r="7" fill="#0284C7" stroke="#FFFFFF" stroke-width="2"/>
+      <rect x="238" y="14" width="114" height="24" rx="5" fill="#0284C7" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text x="295" y="30" text-anchor="middle" class="mono" fill="#FFFFFF" font-size="11" font-weight="800">99.0% (1% miss)</text>
+      <text x="295" y="190" text-anchor="middle" class="mono" fill="#0369A1" font-size="11.5" font-weight="800">k = 5 (Default)</text>
+
+      <!-- k=10: 100.0% -->
+      <circle cx="410" cy="0" r="6" fill="#059669" stroke="#FFFFFF" stroke-width="2"/>
+      <text x="408" y="-9" text-anchor="middle" class="mono" fill="#047857" font-size="11" font-weight="800">100.0%</text>
+      <text x="410" y="190" text-anchor="middle" class="mono" fill="#64748B" font-size="11">k = 10</text>
+    </g>
+  </g>
+
+  <!-- ===================================================================== -->
+  <!-- PANEL 4 (BOTTOM-RIGHT): WORKER POOL & LATENCY BUDGET BREAKDOWN        -->
+  <!-- ===================================================================== -->
+  <g transform="translate(614, 396)">
+    <rect width="554" height="302" rx="12" fill="url(#cardGrad)" stroke="#E2E8F0" stroke-width="1.5" filter="url(#cardShadow)"/>
+    <text x="22" y="28" class="title" fill="#0F172A" font-size="14.5">4. Persistent StdIO Worker Pool &amp; Latency Budget</text>
+    <text x="22" y="46" class="sans" fill="#64748B" font-size="11">Measured against real Node.js @modelcontextprotocol/server-filesystem over stdio</text>
+
+    <!-- Sub-chart A: Cold Spawn vs Warm Pool -->
+    <g transform="translate(22, 68)">
+      <text x="0" y="12" class="mono" fill="#1E293B" font-size="11" font-weight="700">A. Child MCP Dispatch Overhead</text>
+
+      <text x="0" y="38" class="mono" fill="#991B1B" font-size="11">Cold Spawn + Init</text>
+      <rect x="140" y="25" width="290" height="17" rx="3.5" fill="url(#barRed)"/>
+      <text x="438" y="38" class="mono" fill="#991B1B" font-size="11.5" font-weight="700">79.26 ms</text>
+
+      <text x="0" y="66" class="mono" fill="#047857" font-size="11" font-weight="800">Warm Pool (p50)</text>
+      <rect x="140" y="52" width="5" height="17" rx="2" fill="#059669"/>
+      <rect x="152" y="50" width="280" height="21" rx="4" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1"/>
+      <text x="160" y="65" class="mono" fill="#065F46" font-size="11" font-weight="800">0.275 ms (224.3× faster • p95: 0.923 ms)</text>
+    </g>
+
+    <line x1="22" y1="162" x2="532" y2="162" stroke="#E2E8F0" stroke-width="1"/>
+
+    <!-- Sub-chart B: Where Does End-to-End Task Time Go? -->
+    <g transform="translate(22, 178)">
+      <text x="0" y="12" class="mono" fill="#1E293B" font-size="11" font-weight="700">B. End-to-End Task Time Breakdown (gemma4:e4b, Total = 5,556.8 ms)</text>
+
+      <!-- Stacked Horizontal Bar -->
+      <rect x="0" y="26" width="510" height="24" rx="4" fill="#E2E8F0" stroke="#CBD5E1" stroke-width="1"/>
+      <rect x="2" y="28" width="496" height="20" rx="3" fill="#3B82F6"/>
+      <rect x="500" y="28" width="8" height="20" rx="2" fill="#059669"/>
+      <text x="250" y="42" text-anchor="middle" class="mono" fill="#FFFFFF" font-size="11" font-weight="700">LLM Inference: 5,555.1 ms (99.97%)</text>
+
+      <!-- Two Summary Badges for the 0.03% Gateway Overhead -->
+      <g transform="translate(0, 62)">
+        <rect x="0" y="0" width="248" height="34" rx="6" fill="#F0F9FF" stroke="#BAE6FD" stroke-width="1.2"/>
+        <circle cx="16" cy="17" r="4" fill="#0284C7"/>
+        <text x="28" y="21" class="mono" fill="#0369A1" font-size="10.5" font-weight="700">BM25 Search: 0.62 ms (0.01%)</text>
+
+        <rect x="262" y="0" width="248" height="34" rx="6" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.2"/>
+        <circle cx="278" cy="17" r="4" fill="#059669"/>
+        <text x="290" y="21" class="mono" fill="#047857" font-size="10.5" font-weight="700">Policy + Pool: 1.16 ms (0.02%)</text>
+      </g>
+    </g>
+  </g>
+</svg>

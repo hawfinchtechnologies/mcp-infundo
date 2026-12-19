@@ -1,0 +1,41 @@
+{
+  "exporter": "langfuse_compatible_telemetry",
+  "timestamp": 1793675821.7534196,
+  "event_count": 2,
+  "events": [
+    {
+      "id": "1132dcee-15ce-4396-b385-f2cf757b65c4",
+      "type": "trace-create",
+      "timestamp": "2026-11-03T03:17:01Z",
+      "body": {
+        "id": "test_io_1793675821",
+        "name": "io_fields_verification",
+        "userId": "verifier",
+        "metadata": {}
+      }
+    },
+    {
+      "id": "44cfe182-ac16-47e9-81b8-aab11219f25b",
+      "type": "generation-create",
+      "timestamp": "2026-11-03T03:17:01Z",
+      "body": {
+        "id": "230c910c-1d3d-43da-a4f9-2ddb55dbba69",
+        "traceId": "test_io_1793675821",
+        "name": "sample_generation_with_io",
+        "model": "gemma4:12b",
+        "input": "What is the capital of France?",
+        "output": "The capital of France is Paris.",
+        "prompt": "What is the capital of France?",
+        "completion": "The capital of France is Paris.",
+        "usage": {
+          "input": 10,
+          "output": 8,
+          "total": 18
+        },
+        "metadata": {
+          "test": "io_verification"
+        }
+      }
+    }
+  ]
+}

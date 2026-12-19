@@ -1,0 +1,40 @@
+# Rust build artifacts
+/target/
+**/*.rs.bk
+
+# Python cache & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+env/
+venv/
+
+# Environment & API keys
+.env
+.env.*
+!.env.example
+
+# Benchmark outputs & raw traces (keep summary metrics artifact for CI evidence check)
+benches/results/*
+!benches/results/skeptical_gaps_metrics.json
+!benches/results/skeptical_gaps_metrics_12b.json
+!benches/results/skeptical_gaps_metrics_gpt41_mini.json
+!benches/results/skeptical_gaps_metrics_gemma4_26b.json
+!benches/results/skeptical_gaps_metrics_qwen35_9b.json
+!benches/results/langfuse_traces.json
+!benches/results/sequential_eval_timeline.json
+!benches/results/1000_benchmark_summary.json
+!benches/results/comprehensive_e2e_metrics.json
+examples/
+*.log
+
+# Docker / DB data
+tools/langfuse_db_data/
+
+# Generated license compliance reports (tools/generate_license_audit.py)
+/dist/
+/public/
+
+# Internal agent workflow notes
+/.agent-tasks/

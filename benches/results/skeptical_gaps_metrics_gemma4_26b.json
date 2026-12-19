@@ -1,0 +1,3464 @@
+{
+  "generated_at": "2026-12-17T02:53:21Z",
+  "git_commit": "6c68a54",
+  "g1_g2_multi_baseline_comparison": {
+    "B0_all_in_context": {
+      "tasks_n": 102,
+      "model": "google/gemma-4-26b-a4b-it",
+      "turns_per_task": 1,
+      "total_tokens_per_task": {
+        "mean": 5904.9,
+        "median_p50": 5893,
+        "p95": 6125
+      },
+      "end_to_end_latency_ms": {
+        "mean": 2764.5,
+        "median_p50": 2633.632,
+        "p95": 3671.311
+      },
+      "no_query_tasks": 0,
+      "model_query_search_hit_at5": 0,
+      "per_task": [
+        {
+          "i": 0,
+          "expected": "filesystem_list_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 1,
+          "expected": "filesystem_read_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 2,
+          "expected": "communication_email_smtp_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 3,
+          "expected": "container_k8s_logs_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 4,
+          "expected": "media_image_segment_stream",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 5,
+          "expected": "cloud_aws_s3_download_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 6,
+          "expected": "communication_discord_webhook_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 7,
+          "expected": "git_stash_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 8,
+          "expected": "cloud_aws_route53_record_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 9,
+          "expected": "git_revert_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 10,
+          "expected": "media_image_thumbnail_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 11,
+          "expected": "media_audio_fade_out_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 12,
+          "expected": "filesystem_stat_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 13,
+          "expected": "filesystem_stat_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 14,
+          "expected": "database_transaction_begin_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 15,
+          "expected": "communication_slack_send_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 16,
+          "expected": "database_execute_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 17,
+          "expected": "security_firewall_rule_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 18,
+          "expected": "cloud_aws_ec2_start_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 19,
+          "expected": "security_ip_reputation_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 20,
+          "expected": "cloud_aws_ecs_run_task_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 21,
+          "expected": "media_audio_resample_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 22,
+          "expected": "media_image_enhance_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 23,
+          "expected": "database_vacuum_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 24,
+          "expected": "media_audio_tempo_change_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 25,
+          "expected": "media_audio_fade_in_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 26,
+          "expected": "media_audio_split_silence_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 27,
+          "expected": "media_image_crop_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 28,
+          "expected": "security_encrypt_aes_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 29,
+          "expected": "git_log_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 30,
+          "expected": "cloud_aws_dynamo_query_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 31,
+          "expected": "database_replication_status_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 32,
+          "expected": "database_truncate_table_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 33,
+          "expected": "communication_teams_notify_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 34,
+          "expected": "git_diff_stream",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 35,
+          "expected": "database_pool_stats_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 36,
+          "expected": "communication_zoom_meeting_create_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 37,
+          "expected": "git_reset_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 38,
+          "expected": "communication_jira_comment_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 39,
+          "expected": "media_audio_compress_dynamics_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 40,
+          "expected": "security_hash_sha256_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 41,
+          "expected": "media_image_metadata_read_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 42,
+          "expected": "security_certificate_generate_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 43,
+          "expected": "container_volume_attach_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 44,
+          "expected": "git_branch_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 45,
+          "expected": "filesystem_touch_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 46,
+          "expected": "communication_jira_comment_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 47,
+          "expected": "git_log_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 48,
+          "expected": "network_ssl_inspect_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 49,
+          "expected": "media_audio_beat_detect_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 50,
+          "expected": "filesystem_copy_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 51,
+          "expected": "communication_pushover_send_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 52,
+          "expected": "communication_matrix_notify_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 53,
+          "expected": "database_transaction_commit_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 54,
+          "expected": "media_audio_metadata_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 55,
+          "expected": "communication_webhook_trigger_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 56,
+          "expected": "communication_telegram_send_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 57,
+          "expected": "container_volume_attach_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 58,
+          "expected": "network_arp_scan_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 59,
+          "expected": "cloud_aws_route53_record_stream",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 60,
+          "expected": "database_cdc_stream_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 61,
+          "expected": "filesystem_mount_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 62,
+          "expected": "git_pull_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 63,
+          "expected": "cloud_aws_s3_delete_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 64,
+          "expected": "media_image_ocr_stream",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 65,
+          "expected": "security_sbom_generate_v1",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 66,
+          "expected": "cloud_aws_secretsmanager_get_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 67,
+          "expected": "cloud_aws_ec2_terminate_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 68,
+          "expected": "media_image_segment_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 69,
+          "expected": "filesystem_copy_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 70,
+          "expected": "media_image_vectorize_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 71,
+          "expected": "database_explain_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 72,
+          "expected": "network_bandwidth_test_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 73,
+          "expected": "filesystem_write_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 74,
+          "expected": "security_vulnerability_audit_stream",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 75,
+          "expected": "git_commit_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 76,
+          "expected": "container_helm_upgrade_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 77,
+          "expected": "filesystem_grep_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 78,
+          "expected": "security_mfa_verify_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 79,
+          "expected": "network_proxy_forward_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 80,
+          "expected": "database_failover_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 81,
+          "expected": "security_vulnerability_audit_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 82,
+          "expected": "filesystem_find_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 83,
+          "expected": "database_query_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 84,
+          "expected": "container_crictl_ps_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 85,
+          "expected": "git_checkout_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 86,
+          "expected": "media_image_crop_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 87,
+          "expected": "git_diff_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 88,
+          "expected": "communication_zendesk_ticket_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 89,
+          "expected": "git_cherry_pick_stream",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 90,
+          "expected": "media_audio_compress_dynamics_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 91,
+          "expected": "network_speedtest_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 92,
+          "expected": "database_transaction_begin_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 93,
+          "expected": "network_bandwidth_test_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 94,
+          "expected": "media_audio_reverb_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 95,
+          "expected": "media_image_segment_v1",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 96,
+          "expected": "media_audio_compress_dynamics_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 97,
+          "expected": "database_failover_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 98,
+          "expected": "media_audio_denoise_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 99,
+          "expected": "git_commit_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 100,
+          "expected": "network_firewall_status_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 101,
+          "expected": "media_image_format_convert_v2",
+          "exact": false,
+          "capability": true
+        }
+      ],
+      "empty_content_llm_replies": 21,
+      "capability_accuracy_pct": 64.7,
+      "capability_accuracy_ci95": [
+        55.05,
+        73.29
+      ],
+      "exact_tool_accuracy_ci95": [
+        14.7,
+        30.5
+      ],
+      "exact_tool_accuracy_pct": 21.6,
+      "domain_accuracy_pct": 64.7,
+      "latency_budget_breakdown_ms": {
+        "llm_inference_ms": 2764.45,
+        "search_traversal_ms": 0.0,
+        "policy_and_backend_exec_ms": 0.0
+      }
+    },
+    "B1_top5_pre_retrieved": {
+      "tasks_n": 102,
+      "model": "google/gemma-4-26b-a4b-it",
+      "turns_per_task": 1,
+      "total_tokens_per_task": {
+        "mean": 1163.7,
+        "median_p50": 1150,
+        "p95": 1288
+      },
+      "end_to_end_latency_ms": {
+        "mean": 1785.6,
+        "median_p50": 1674.864,
+        "p95": 2561.318
+      },
+      "no_query_tasks": 0,
+      "model_query_search_hit_at5": 0,
+      "per_task": [
+        {
+          "i": 0,
+          "expected": "filesystem_list_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 1,
+          "expected": "filesystem_read_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 2,
+          "expected": "communication_email_smtp_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 3,
+          "expected": "container_k8s_logs_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 4,
+          "expected": "media_image_segment_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 5,
+          "expected": "cloud_aws_s3_download_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 6,
+          "expected": "communication_discord_webhook_v2",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 7,
+          "expected": "git_stash_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 8,
+          "expected": "cloud_aws_route53_record_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 9,
+          "expected": "git_revert_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 10,
+          "expected": "media_image_thumbnail_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 11,
+          "expected": "media_audio_fade_out_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 12,
+          "expected": "filesystem_stat_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 13,
+          "expected": "filesystem_stat_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 14,
+          "expected": "database_transaction_begin_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 15,
+          "expected": "communication_slack_send_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 16,
+          "expected": "database_execute_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 17,
+          "expected": "security_firewall_rule_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 18,
+          "expected": "cloud_aws_ec2_start_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 19,
+          "expected": "security_ip_reputation_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 20,
+          "expected": "cloud_aws_ecs_run_task_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 21,
+          "expected": "media_audio_resample_v2",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 22,
+          "expected": "media_image_enhance_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 23,
+          "expected": "database_vacuum_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 24,
+          "expected": "media_audio_tempo_change_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 25,
+          "expected": "media_audio_fade_in_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 26,
+          "expected": "media_audio_split_silence_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 27,
+          "expected": "media_image_crop_async",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 28,
+          "expected": "security_encrypt_aes_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 29,
+          "expected": "git_log_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 30,
+          "expected": "cloud_aws_dynamo_query_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 31,
+          "expected": "database_replication_status_v2",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 32,
+          "expected": "database_truncate_table_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 33,
+          "expected": "communication_teams_notify_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 34,
+          "expected": "git_diff_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 35,
+          "expected": "database_pool_stats_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 36,
+          "expected": "communication_zoom_meeting_create_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 37,
+          "expected": "git_reset_async",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 38,
+          "expected": "communication_jira_comment_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 39,
+          "expected": "media_audio_compress_dynamics_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 40,
+          "expected": "security_hash_sha256_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 41,
+          "expected": "media_image_metadata_read_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 42,
+          "expected": "security_certificate_generate_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 43,
+          "expected": "container_volume_attach_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 44,
+          "expected": "git_branch_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 45,
+          "expected": "filesystem_touch_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 46,
+          "expected": "communication_jira_comment_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 47,
+          "expected": "git_log_async",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 48,
+          "expected": "network_ssl_inspect_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 49,
+          "expected": "media_audio_beat_detect_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 50,
+          "expected": "filesystem_copy_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 51,
+          "expected": "communication_pushover_send_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 52,
+          "expected": "communication_matrix_notify_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 53,
+          "expected": "database_transaction_commit_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 54,
+          "expected": "media_audio_metadata_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 55,
+          "expected": "communication_webhook_trigger_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 56,
+          "expected": "communication_telegram_send_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 57,
+          "expected": "container_volume_attach_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 58,
+          "expected": "network_arp_scan_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 59,
+          "expected": "cloud_aws_route53_record_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 60,
+          "expected": "database_cdc_stream_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 61,
+          "expected": "filesystem_mount_v2",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 62,
+          "expected": "git_pull_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 63,
+          "expected": "cloud_aws_s3_delete_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 64,
+          "expected": "media_image_ocr_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 65,
+          "expected": "security_sbom_generate_v1",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 66,
+          "expected": "cloud_aws_secretsmanager_get_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 67,
+          "expected": "cloud_aws_ec2_terminate_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 68,
+          "expected": "media_image_segment_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 69,
+          "expected": "filesystem_copy_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 70,
+          "expected": "media_image_vectorize_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 71,
+          "expected": "database_explain_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 72,
+          "expected": "network_bandwidth_test_async",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 73,
+          "expected": "filesystem_write_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 74,
+          "expected": "security_vulnerability_audit_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 75,
+          "expected": "git_commit_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 76,
+          "expected": "container_helm_upgrade_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 77,
+          "expected": "filesystem_grep_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 78,
+          "expected": "security_mfa_verify_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 79,
+          "expected": "network_proxy_forward_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 80,
+          "expected": "database_failover_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 81,
+          "expected": "security_vulnerability_audit_v2",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 82,
+          "expected": "filesystem_find_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 83,
+          "expected": "database_query_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 84,
+          "expected": "container_crictl_ps_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 85,
+          "expected": "git_checkout_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 86,
+          "expected": "media_image_crop_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 87,
+          "expected": "git_diff_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 88,
+          "expected": "communication_zendesk_ticket_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 89,
+          "expected": "git_cherry_pick_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 90,
+          "expected": "media_audio_compress_dynamics_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 91,
+          "expected": "network_speedtest_v2",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 92,
+          "expected": "database_transaction_begin_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 93,
+          "expected": "network_bandwidth_test_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 94,
+          "expected": "media_audio_reverb_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 95,
+          "expected": "media_image_segment_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 96,
+          "expected": "media_audio_compress_dynamics_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 97,
+          "expected": "database_failover_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 98,
+          "expected": "media_audio_denoise_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 99,
+          "expected": "git_commit_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 100,
+          "expected": "network_firewall_status_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 101,
+          "expected": "media_image_format_convert_v2",
+          "exact": false,
+          "capability": true
+        }
+      ],
+      "empty_content_llm_replies": 0,
+      "capability_accuracy_pct": 69.6,
+      "capability_accuracy_ci95": [
+        60.1,
+        77.69
+      ],
+      "exact_tool_accuracy_ci95": [
+        21.45,
+        38.87
+      ],
+      "exact_tool_accuracy_pct": 29.4,
+      "domain_accuracy_pct": 69.6,
+      "latency_budget_breakdown_ms": {
+        "llm_inference_ms": 1784.31,
+        "search_traversal_ms": 1.338,
+        "policy_and_backend_exec_ms": 0.0
+      }
+    },
+    "B2_client_search": {
+      "tasks_n": 102,
+      "model": "google/gemma-4-26b-a4b-it",
+      "turns_per_task": 2,
+      "total_tokens_per_task": {
+        "mean": 1164.6,
+        "median_p50": 1147,
+        "p95": 1305
+      },
+      "end_to_end_latency_ms": {
+        "mean": 2775.1,
+        "median_p50": 2566.627,
+        "p95": 4192.93
+      },
+      "no_query_tasks": 0,
+      "model_query_search_hit_at5": 101,
+      "per_task": [
+        {
+          "i": 0,
+          "expected": "filesystem_list_v1",
+          "exact": true,
+          "capability": true,
+          "query": "list files /path/to/mcp-infundo"
+        },
+        {
+          "i": 1,
+          "expected": "filesystem_read_v1",
+          "exact": true,
+          "capability": true,
+          "query": "/path/to/mcp-infundo/Cargo.toml 10 lines"
+        },
+        {
+          "i": 2,
+          "expected": "communication_email_smtp_async",
+          "exact": false,
+          "capability": true,
+          "query": "email smtp trigger"
+        },
+        {
+          "i": 3,
+          "expected": "container_k8s_logs_batch",
+          "exact": false,
+          "capability": true,
+          "query": "k8s_logs /sample/container/k8s_logs"
+        },
+        {
+          "i": 4,
+          "expected": "media_image_segment_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream segment media_image"
+        },
+        {
+          "i": 5,
+          "expected": "cloud_aws_s3_download_v1",
+          "exact": false,
+          "capability": true,
+          "query": "s3_download cloud_aws"
+        },
+        {
+          "i": 6,
+          "expected": "communication_discord_webhook_v2",
+          "exact": true,
+          "capability": true,
+          "query": "discord_webhook communication resource"
+        },
+        {
+          "i": 7,
+          "expected": "git_stash_async",
+          "exact": false,
+          "capability": true,
+          "query": "git stash trigger"
+        },
+        {
+          "i": 8,
+          "expected": "cloud_aws_route53_record_batch",
+          "exact": false,
+          "capability": true,
+          "query": "route53_record cloud_aws"
+        },
+        {
+          "i": 9,
+          "expected": "git_revert_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream revert"
+        },
+        {
+          "i": 10,
+          "expected": "media_image_thumbnail_v1",
+          "exact": false,
+          "capability": true,
+          "query": "media_image thumbnail"
+        },
+        {
+          "i": 11,
+          "expected": "media_audio_fade_out_v2",
+          "exact": true,
+          "capability": true,
+          "query": "media_audio fade_out"
+        },
+        {
+          "i": 12,
+          "expected": "filesystem_stat_async",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem stat trigger"
+        },
+        {
+          "i": 13,
+          "expected": "filesystem_stat_batch",
+          "exact": false,
+          "capability": true,
+          "query": "stat /sample/filesystem/stat"
+        },
+        {
+          "i": 14,
+          "expected": "database_transaction_begin_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream transaction_begin database"
+        },
+        {
+          "i": 15,
+          "expected": "communication_slack_send_v1",
+          "exact": false,
+          "capability": true,
+          "query": "slack_send communication"
+        },
+        {
+          "i": 16,
+          "expected": "database_execute_v2",
+          "exact": true,
+          "capability": true,
+          "query": "database execute resource"
+        },
+        {
+          "i": 17,
+          "expected": "security_firewall_rule_async",
+          "exact": false,
+          "capability": true,
+          "query": "security firewall_rule trigger"
+        },
+        {
+          "i": 18,
+          "expected": "cloud_aws_ec2_start_batch",
+          "exact": false,
+          "capability": true,
+          "query": "ec2_start cloud_aws"
+        },
+        {
+          "i": 19,
+          "expected": "security_ip_reputation_stream",
+          "exact": true,
+          "capability": true,
+          "query": "ip_reputation stream"
+        },
+        {
+          "i": 20,
+          "expected": "cloud_aws_ecs_run_task_v1",
+          "exact": false,
+          "capability": true,
+          "query": "ecs run task aws"
+        },
+        {
+          "i": 21,
+          "expected": "media_audio_resample_v2",
+          "exact": false,
+          "capability": true,
+          "query": "resample media_audio"
+        },
+        {
+          "i": 22,
+          "expected": "media_image_enhance_async",
+          "exact": false,
+          "capability": true,
+          "query": "media_image enhance trigger"
+        },
+        {
+          "i": 23,
+          "expected": "database_vacuum_batch",
+          "exact": false,
+          "capability": true,
+          "query": "vacuum /sample/database/vacuum"
+        },
+        {
+          "i": 24,
+          "expected": "media_audio_tempo_change_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream tempo_change media_audio"
+        },
+        {
+          "i": 25,
+          "expected": "media_audio_fade_in_v1",
+          "exact": false,
+          "capability": true,
+          "query": "fade_in media_audio"
+        },
+        {
+          "i": 26,
+          "expected": "media_audio_split_silence_v2",
+          "exact": true,
+          "capability": true,
+          "query": "split_silence media_audio"
+        },
+        {
+          "i": 27,
+          "expected": "media_image_crop_async",
+          "exact": false,
+          "capability": false,
+          "query": "media_image crop trigger"
+        },
+        {
+          "i": 28,
+          "expected": "security_encrypt_aes_batch",
+          "exact": false,
+          "capability": true,
+          "query": "encrypt_aes /sample/security/encrypt_aes"
+        },
+        {
+          "i": 29,
+          "expected": "git_log_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream log"
+        },
+        {
+          "i": 30,
+          "expected": "cloud_aws_dynamo_query_v1",
+          "exact": false,
+          "capability": true,
+          "query": "dynamo_query cloud_aws"
+        },
+        {
+          "i": 31,
+          "expected": "database_replication_status_v2",
+          "exact": true,
+          "capability": true,
+          "query": "database replication_status"
+        },
+        {
+          "i": 32,
+          "expected": "database_truncate_table_async",
+          "exact": false,
+          "capability": true,
+          "query": "database truncate_table trigger"
+        },
+        {
+          "i": 33,
+          "expected": "communication_teams_notify_batch",
+          "exact": false,
+          "capability": true,
+          "query": "teams_notify"
+        },
+        {
+          "i": 34,
+          "expected": "git_diff_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream diff"
+        },
+        {
+          "i": 35,
+          "expected": "database_pool_stats_v1",
+          "exact": false,
+          "capability": true,
+          "query": "pool_stats database"
+        },
+        {
+          "i": 36,
+          "expected": "communication_zoom_meeting_create_v2",
+          "exact": true,
+          "capability": true,
+          "query": "zoom_meeting_create communication resource"
+        },
+        {
+          "i": 37,
+          "expected": "git_reset_async",
+          "exact": false,
+          "capability": true,
+          "query": "git reset trigger"
+        },
+        {
+          "i": 38,
+          "expected": "communication_jira_comment_batch",
+          "exact": false,
+          "capability": true,
+          "query": "jira_comment /sample/communication/jira_comment"
+        },
+        {
+          "i": 39,
+          "expected": "media_audio_compress_dynamics_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream compress_dynamics media_audio"
+        },
+        {
+          "i": 40,
+          "expected": "security_hash_sha256_v1",
+          "exact": false,
+          "capability": true,
+          "query": "hash_sha256 security"
+        },
+        {
+          "i": 41,
+          "expected": "media_image_metadata_read_v2",
+          "exact": true,
+          "capability": true,
+          "query": "metadata_read media_image resource"
+        },
+        {
+          "i": 42,
+          "expected": "security_certificate_generate_async",
+          "exact": true,
+          "capability": true,
+          "query": "security certificate generate trigger"
+        },
+        {
+          "i": 43,
+          "expected": "container_volume_attach_batch",
+          "exact": false,
+          "capability": true,
+          "query": "volume_attach"
+        },
+        {
+          "i": 44,
+          "expected": "git_branch_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream branch operation"
+        },
+        {
+          "i": 45,
+          "expected": "filesystem_touch_v1",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem touch"
+        },
+        {
+          "i": 46,
+          "expected": "communication_jira_comment_v2",
+          "exact": true,
+          "capability": true,
+          "query": "jira_comment communication resource"
+        },
+        {
+          "i": 47,
+          "expected": "git_log_async",
+          "exact": false,
+          "capability": true,
+          "query": "git log trigger"
+        },
+        {
+          "i": 48,
+          "expected": "network_ssl_inspect_batch",
+          "exact": false,
+          "capability": true,
+          "query": "ssl_inspect /sample/network/ssl_inspect"
+        },
+        {
+          "i": 49,
+          "expected": "media_audio_beat_detect_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream beat_detect media_audio"
+        },
+        {
+          "i": 50,
+          "expected": "filesystem_copy_v1",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem copy"
+        },
+        {
+          "i": 51,
+          "expected": "communication_pushover_send_v2",
+          "exact": true,
+          "capability": true,
+          "query": "pushover_send communication resource"
+        },
+        {
+          "i": 52,
+          "expected": "communication_matrix_notify_async",
+          "exact": true,
+          "capability": true,
+          "query": "communication matrix notify trigger"
+        },
+        {
+          "i": 53,
+          "expected": "database_transaction_commit_batch",
+          "exact": false,
+          "capability": true,
+          "query": "transaction_commit /sample/database/transaction_commit"
+        },
+        {
+          "i": 54,
+          "expected": "media_audio_metadata_stream",
+          "exact": true,
+          "capability": true,
+          "query": "media_audio stream metadata"
+        },
+        {
+          "i": 55,
+          "expected": "communication_webhook_trigger_v1",
+          "exact": false,
+          "capability": true,
+          "query": "webhook_trigger communication"
+        },
+        {
+          "i": 56,
+          "expected": "communication_telegram_send_v2",
+          "exact": true,
+          "capability": true,
+          "query": "telegram_send communication resource"
+        },
+        {
+          "i": 57,
+          "expected": "container_volume_attach_async",
+          "exact": false,
+          "capability": true,
+          "query": "container volume attach trigger"
+        },
+        {
+          "i": 58,
+          "expected": "network_arp_scan_batch",
+          "exact": false,
+          "capability": true,
+          "query": "arp_scan /sample/network/arp_scan"
+        },
+        {
+          "i": 59,
+          "expected": "cloud_aws_route53_record_stream",
+          "exact": true,
+          "capability": true,
+          "query": "route53_record cloud_aws"
+        },
+        {
+          "i": 60,
+          "expected": "database_cdc_stream_v1",
+          "exact": false,
+          "capability": true,
+          "query": "cdc_stream database"
+        },
+        {
+          "i": 61,
+          "expected": "filesystem_mount_v2",
+          "exact": true,
+          "capability": true,
+          "query": "mount filesystem resource"
+        },
+        {
+          "i": 62,
+          "expected": "git_pull_async",
+          "exact": false,
+          "capability": true,
+          "query": "git pull trigger"
+        },
+        {
+          "i": 63,
+          "expected": "cloud_aws_s3_delete_batch",
+          "exact": false,
+          "capability": true,
+          "query": "s3_delete cloud_aws"
+        },
+        {
+          "i": 64,
+          "expected": "media_image_ocr_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream ocr media_image"
+        },
+        {
+          "i": 65,
+          "expected": "security_sbom_generate_v1",
+          "exact": true,
+          "capability": true,
+          "query": "sbom generate security"
+        },
+        {
+          "i": 66,
+          "expected": "cloud_aws_secretsmanager_get_v2",
+          "exact": true,
+          "capability": true,
+          "query": "secretsmanager_get cloud_aws"
+        },
+        {
+          "i": 67,
+          "expected": "cloud_aws_ec2_terminate_async",
+          "exact": false,
+          "capability": false,
+          "query": "cloud_aws ec2_terminate trigger"
+        },
+        {
+          "i": 68,
+          "expected": "media_image_segment_batch",
+          "exact": false,
+          "capability": true,
+          "query": "segment media_image"
+        },
+        {
+          "i": 69,
+          "expected": "filesystem_copy_stream",
+          "exact": true,
+          "capability": true,
+          "query": "filesystem stream copy"
+        },
+        {
+          "i": 70,
+          "expected": "media_image_vectorize_v1",
+          "exact": false,
+          "capability": true,
+          "query": "media_image vectorize"
+        },
+        {
+          "i": 71,
+          "expected": "database_explain_v2",
+          "exact": false,
+          "capability": false,
+          "query": "database resource explanation"
+        },
+        {
+          "i": 72,
+          "expected": "network_bandwidth_test_async",
+          "exact": false,
+          "capability": true,
+          "query": "network bandwidth test trigger"
+        },
+        {
+          "i": 73,
+          "expected": "filesystem_write_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/filesystem/write"
+        },
+        {
+          "i": 74,
+          "expected": "security_vulnerability_audit_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream vulnerability_audit security"
+        },
+        {
+          "i": 75,
+          "expected": "git_commit_v1",
+          "exact": false,
+          "capability": true,
+          "query": "git commit"
+        },
+        {
+          "i": 76,
+          "expected": "container_helm_upgrade_v2",
+          "exact": false,
+          "capability": true,
+          "query": "helm upgrade container resource"
+        },
+        {
+          "i": 77,
+          "expected": "filesystem_grep_async",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem grep trigger"
+        },
+        {
+          "i": 78,
+          "expected": "security_mfa_verify_batch",
+          "exact": false,
+          "capability": true,
+          "query": "mfa_verify /sample/security/mfa_verify"
+        },
+        {
+          "i": 79,
+          "expected": "network_proxy_forward_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream proxy_forward network"
+        },
+        {
+          "i": 80,
+          "expected": "database_failover_v1",
+          "exact": false,
+          "capability": true,
+          "query": "database failover"
+        },
+        {
+          "i": 81,
+          "expected": "security_vulnerability_audit_v2",
+          "exact": true,
+          "capability": true,
+          "query": "vulnerability_audit security resource"
+        },
+        {
+          "i": 82,
+          "expected": "filesystem_find_async",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem find trigger"
+        },
+        {
+          "i": 83,
+          "expected": "database_query_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/database/query"
+        },
+        {
+          "i": 84,
+          "expected": "container_crictl_ps_stream",
+          "exact": true,
+          "capability": true,
+          "query": "crictl ps stream"
+        },
+        {
+          "i": 85,
+          "expected": "git_checkout_v1",
+          "exact": false,
+          "capability": true,
+          "query": "git checkout"
+        },
+        {
+          "i": 86,
+          "expected": "media_image_crop_v2",
+          "exact": false,
+          "capability": true,
+          "query": "crop media_image resource"
+        },
+        {
+          "i": 87,
+          "expected": "git_diff_async",
+          "exact": true,
+          "capability": true,
+          "query": "git diff trigger"
+        },
+        {
+          "i": 88,
+          "expected": "communication_zendesk_ticket_batch",
+          "exact": false,
+          "capability": true,
+          "query": "zendesk_ticket /sample/communication/zendesk_ticket"
+        },
+        {
+          "i": 89,
+          "expected": "git_cherry_pick_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git cherry-pick stream"
+        },
+        {
+          "i": 90,
+          "expected": "media_audio_compress_dynamics_v1",
+          "exact": false,
+          "capability": true,
+          "query": "compress_dynamics media_audio"
+        },
+        {
+          "i": 91,
+          "expected": "network_speedtest_v2",
+          "exact": true,
+          "capability": true,
+          "query": "speedtest network resource"
+        },
+        {
+          "i": 92,
+          "expected": "database_transaction_begin_async",
+          "exact": false,
+          "capability": true,
+          "query": "database transaction_begin trigger"
+        },
+        {
+          "i": 93,
+          "expected": "network_bandwidth_test_batch",
+          "exact": false,
+          "capability": true,
+          "query": "bandwidth_test /sample/network/bandwidth_test"
+        },
+        {
+          "i": 94,
+          "expected": "media_audio_reverb_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream reverb media_audio"
+        },
+        {
+          "i": 95,
+          "expected": "media_image_segment_v1",
+          "exact": false,
+          "capability": true,
+          "query": "media_image segment"
+        },
+        {
+          "i": 96,
+          "expected": "media_audio_compress_dynamics_v2",
+          "exact": true,
+          "capability": true,
+          "query": "compress_dynamics media_audio"
+        },
+        {
+          "i": 97,
+          "expected": "database_failover_async",
+          "exact": false,
+          "capability": true,
+          "query": "database failover trigger"
+        },
+        {
+          "i": 98,
+          "expected": "media_audio_denoise_batch",
+          "exact": false,
+          "capability": true,
+          "query": "denoise audio"
+        },
+        {
+          "i": 99,
+          "expected": "git_commit_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream commit"
+        },
+        {
+          "i": 100,
+          "expected": "network_firewall_status_v1",
+          "exact": false,
+          "capability": true,
+          "query": "firewall status network"
+        },
+        {
+          "i": 101,
+          "expected": "media_image_format_convert_v2",
+          "exact": true,
+          "capability": true,
+          "query": "format_convert media_image"
+        }
+      ],
+      "empty_content_llm_replies": 0,
+      "capability_accuracy_pct": 97.1,
+      "capability_accuracy_ci95": [
+        91.71,
+        98.99
+      ],
+      "exact_tool_accuracy_ci95": [
+        32.12,
+        50.88
+      ],
+      "exact_tool_accuracy_pct": 41.2,
+      "domain_accuracy_pct": 98.0,
+      "latency_budget_breakdown_ms": {
+        "llm_inference_ms": 2774.53,
+        "search_traversal_ms": 0.54,
+        "policy_and_backend_exec_ms": 0.0
+      }
+    },
+    "B3_category_menu": {
+      "tasks_n": 102,
+      "model": "google/gemma-4-26b-a4b-it",
+      "turns_per_task": 2,
+      "total_tokens_per_task": {
+        "mean": 3108.7,
+        "median_p50": 3122,
+        "p95": 3658
+      },
+      "end_to_end_latency_ms": {
+        "mean": 3419.5,
+        "median_p50": 3260.805,
+        "p95": 4782.519
+      },
+      "no_query_tasks": 0,
+      "model_query_search_hit_at5": 0,
+      "per_task": [
+        {
+          "i": 0,
+          "expected": "filesystem_list_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 1,
+          "expected": "filesystem_read_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 2,
+          "expected": "communication_email_smtp_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 3,
+          "expected": "container_k8s_logs_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 4,
+          "expected": "media_image_segment_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 5,
+          "expected": "cloud_aws_s3_download_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 6,
+          "expected": "communication_discord_webhook_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 7,
+          "expected": "git_stash_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 8,
+          "expected": "cloud_aws_route53_record_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 9,
+          "expected": "git_revert_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 10,
+          "expected": "media_image_thumbnail_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 11,
+          "expected": "media_audio_fade_out_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 12,
+          "expected": "filesystem_stat_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 13,
+          "expected": "filesystem_stat_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 14,
+          "expected": "database_transaction_begin_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 15,
+          "expected": "communication_slack_send_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 16,
+          "expected": "database_execute_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 17,
+          "expected": "security_firewall_rule_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 18,
+          "expected": "cloud_aws_ec2_start_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 19,
+          "expected": "security_ip_reputation_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 20,
+          "expected": "cloud_aws_ecs_run_task_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 21,
+          "expected": "media_audio_resample_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 22,
+          "expected": "media_image_enhance_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 23,
+          "expected": "database_vacuum_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 24,
+          "expected": "media_audio_tempo_change_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 25,
+          "expected": "media_audio_fade_in_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 26,
+          "expected": "media_audio_split_silence_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 27,
+          "expected": "media_image_crop_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 28,
+          "expected": "security_encrypt_aes_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 29,
+          "expected": "git_log_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 30,
+          "expected": "cloud_aws_dynamo_query_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 31,
+          "expected": "database_replication_status_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 32,
+          "expected": "database_truncate_table_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 33,
+          "expected": "communication_teams_notify_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 34,
+          "expected": "git_diff_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 35,
+          "expected": "database_pool_stats_v1",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 36,
+          "expected": "communication_zoom_meeting_create_v2",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 37,
+          "expected": "git_reset_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 38,
+          "expected": "communication_jira_comment_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 39,
+          "expected": "media_audio_compress_dynamics_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 40,
+          "expected": "security_hash_sha256_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 41,
+          "expected": "media_image_metadata_read_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 42,
+          "expected": "security_certificate_generate_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 43,
+          "expected": "container_volume_attach_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 44,
+          "expected": "git_branch_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 45,
+          "expected": "filesystem_touch_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 46,
+          "expected": "communication_jira_comment_v2",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 47,
+          "expected": "git_log_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 48,
+          "expected": "network_ssl_inspect_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 49,
+          "expected": "media_audio_beat_detect_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 50,
+          "expected": "filesystem_copy_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 51,
+          "expected": "communication_pushover_send_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 52,
+          "expected": "communication_matrix_notify_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 53,
+          "expected": "database_transaction_commit_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 54,
+          "expected": "media_audio_metadata_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 55,
+          "expected": "communication_webhook_trigger_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 56,
+          "expected": "communication_telegram_send_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 57,
+          "expected": "container_volume_attach_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 58,
+          "expected": "network_arp_scan_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 59,
+          "expected": "cloud_aws_route53_record_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 60,
+          "expected": "database_cdc_stream_v1",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 61,
+          "expected": "filesystem_mount_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 62,
+          "expected": "git_pull_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 63,
+          "expected": "cloud_aws_s3_delete_batch",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 64,
+          "expected": "media_image_ocr_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 65,
+          "expected": "security_sbom_generate_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 66,
+          "expected": "cloud_aws_secretsmanager_get_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 67,
+          "expected": "cloud_aws_ec2_terminate_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 68,
+          "expected": "media_image_segment_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 69,
+          "expected": "filesystem_copy_stream",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 70,
+          "expected": "media_image_vectorize_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 71,
+          "expected": "database_explain_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 72,
+          "expected": "network_bandwidth_test_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 73,
+          "expected": "filesystem_write_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 74,
+          "expected": "security_vulnerability_audit_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 75,
+          "expected": "git_commit_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 76,
+          "expected": "container_helm_upgrade_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 77,
+          "expected": "filesystem_grep_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 78,
+          "expected": "security_mfa_verify_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 79,
+          "expected": "network_proxy_forward_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 80,
+          "expected": "database_failover_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 81,
+          "expected": "security_vulnerability_audit_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 82,
+          "expected": "filesystem_find_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 83,
+          "expected": "database_query_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 84,
+          "expected": "container_crictl_ps_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 85,
+          "expected": "git_checkout_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 86,
+          "expected": "media_image_crop_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 87,
+          "expected": "git_diff_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 88,
+          "expected": "communication_zendesk_ticket_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 89,
+          "expected": "git_cherry_pick_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 90,
+          "expected": "media_audio_compress_dynamics_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 91,
+          "expected": "network_speedtest_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 92,
+          "expected": "database_transaction_begin_async",
+          "exact": false,
+          "capability": false
+        },
+        {
+          "i": 93,
+          "expected": "network_bandwidth_test_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 94,
+          "expected": "media_audio_reverb_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 95,
+          "expected": "media_image_segment_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 96,
+          "expected": "media_audio_compress_dynamics_v2",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 97,
+          "expected": "database_failover_async",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 98,
+          "expected": "media_audio_denoise_batch",
+          "exact": false,
+          "capability": true
+        },
+        {
+          "i": 99,
+          "expected": "git_commit_stream",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 100,
+          "expected": "network_firewall_status_v1",
+          "exact": true,
+          "capability": true
+        },
+        {
+          "i": 101,
+          "expected": "media_image_format_convert_v2",
+          "exact": false,
+          "capability": true
+        }
+      ],
+      "empty_content_llm_replies": 0,
+      "capability_accuracy_pct": 82.4,
+      "capability_accuracy_ci95": [
+        73.82,
+        88.54
+      ],
+      "exact_tool_accuracy_ci95": [
+        24.06,
+        41.93
+      ],
+      "exact_tool_accuracy_pct": 32.4,
+      "domain_accuracy_pct": 82.4,
+      "latency_budget_breakdown_ms": {
+        "llm_inference_ms": 3419.51,
+        "search_traversal_ms": 0.0,
+        "policy_and_backend_exec_ms": 0.0
+      }
+    },
+    "P_edge_mcp_proxy": {
+      "tasks_n": 102,
+      "model": "google/gemma-4-26b-a4b-it",
+      "turns_per_task": 2,
+      "total_tokens_per_task": {
+        "mean": 1340.1,
+        "median_p50": 1327,
+        "p95": 1478
+      },
+      "end_to_end_latency_ms": {
+        "mean": 2877.9,
+        "median_p50": 2719.099,
+        "p95": 3965.12
+      },
+      "no_query_tasks": 0,
+      "model_query_search_hit_at5": 93,
+      "per_task": [
+        {
+          "i": 0,
+          "expected": "filesystem_list_v1",
+          "exact": false,
+          "capability": false,
+          "query": "/path/to/mcp-infundo"
+        },
+        {
+          "i": 1,
+          "expected": "filesystem_read_v1",
+          "exact": true,
+          "capability": true,
+          "query": "/path/to/mcp-infundo/Cargo.toml first 10 lines"
+        },
+        {
+          "i": 2,
+          "expected": "communication_email_smtp_async",
+          "exact": false,
+          "capability": true,
+          "query": "email SMTP trigger communication"
+        },
+        {
+          "i": 3,
+          "expected": "container_k8s_logs_batch",
+          "exact": false,
+          "capability": true,
+          "query": "k8s_logs /sample/container/k8s_logs"
+        },
+        {
+          "i": 4,
+          "expected": "media_image_segment_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream segment operation media_image"
+        },
+        {
+          "i": 5,
+          "expected": "cloud_aws_s3_download_v1",
+          "exact": false,
+          "capability": true,
+          "query": "s3 download cloud_aws"
+        },
+        {
+          "i": 6,
+          "expected": "communication_discord_webhook_v2",
+          "exact": true,
+          "capability": true,
+          "query": "discord_webhook communication resource implementation"
+        },
+        {
+          "i": 7,
+          "expected": "git_stash_async",
+          "exact": false,
+          "capability": true,
+          "query": "git stash command usage"
+        },
+        {
+          "i": 8,
+          "expected": "cloud_aws_route53_record_batch",
+          "exact": false,
+          "capability": true,
+          "query": "route53_record /sample/cloud_aws/route53_record"
+        },
+        {
+          "i": 9,
+          "expected": "git_revert_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream revert operation"
+        },
+        {
+          "i": 10,
+          "expected": "media_image_thumbnail_v1",
+          "exact": false,
+          "capability": true,
+          "query": "media_image thumbnail generation"
+        },
+        {
+          "i": 11,
+          "expected": "media_audio_fade_out_v2",
+          "exact": true,
+          "capability": true,
+          "query": "fade_out media_audio resource"
+        },
+        {
+          "i": 12,
+          "expected": "filesystem_stat_async",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem stat trigger"
+        },
+        {
+          "i": 13,
+          "expected": "filesystem_stat_batch",
+          "exact": false,
+          "capability": true,
+          "query": "stat /sample/filesystem/stat"
+        },
+        {
+          "i": 14,
+          "expected": "database_transaction_begin_stream",
+          "exact": true,
+          "capability": true,
+          "query": "database stream transaction_begin operation"
+        },
+        {
+          "i": 15,
+          "expected": "communication_slack_send_v1",
+          "exact": false,
+          "capability": false,
+          "query": "communication"
+        },
+        {
+          "i": 16,
+          "expected": "database_execute_v2",
+          "exact": true,
+          "capability": true,
+          "query": "execute database resource command"
+        },
+        {
+          "i": 17,
+          "expected": "security_firewall_rule_async",
+          "exact": true,
+          "capability": true,
+          "query": "security firewall rule trigger"
+        },
+        {
+          "i": 18,
+          "expected": "cloud_aws_ec2_start_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/cloud_aws/ec2_start"
+        },
+        {
+          "i": 19,
+          "expected": "security_ip_reputation_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream ip_reputation operation"
+        },
+        {
+          "i": 20,
+          "expected": "cloud_aws_ecs_run_task_v1",
+          "exact": true,
+          "capability": true,
+          "query": "aws ecs run task"
+        },
+        {
+          "i": 21,
+          "expected": "media_audio_resample_v2",
+          "exact": true,
+          "capability": true,
+          "query": "resample media_audio resource"
+        },
+        {
+          "i": 22,
+          "expected": "media_image_enhance_async",
+          "exact": false,
+          "capability": false,
+          "query": "media image enhancement trigger"
+        },
+        {
+          "i": 23,
+          "expected": "database_vacuum_batch",
+          "exact": false,
+          "capability": true,
+          "query": "execute vacuum /sample/database/vacuum"
+        },
+        {
+          "i": 24,
+          "expected": "media_audio_tempo_change_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream tempo_change media_audio"
+        },
+        {
+          "i": 25,
+          "expected": "media_audio_fade_in_v1",
+          "exact": false,
+          "capability": false,
+          "query": "media_audio"
+        },
+        {
+          "i": 26,
+          "expected": "media_audio_split_silence_v2",
+          "exact": true,
+          "capability": true,
+          "query": "split_silence media_audio resource"
+        },
+        {
+          "i": 27,
+          "expected": "media_image_crop_async",
+          "exact": true,
+          "capability": true,
+          "query": "media image crop trigger"
+        },
+        {
+          "i": 28,
+          "expected": "security_encrypt_aes_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/security/encrypt_aes"
+        },
+        {
+          "i": 29,
+          "expected": "git_log_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream log operation"
+        },
+        {
+          "i": 30,
+          "expected": "cloud_aws_dynamo_query_v1",
+          "exact": false,
+          "capability": true,
+          "query": "dynamo_query cloud_aws"
+        },
+        {
+          "i": 31,
+          "expected": "database_replication_status_v2",
+          "exact": true,
+          "capability": true,
+          "query": "database replication status check"
+        },
+        {
+          "i": 32,
+          "expected": "database_truncate_table_async",
+          "exact": false,
+          "capability": true,
+          "query": "database truncate table trigger"
+        },
+        {
+          "i": 33,
+          "expected": "communication_teams_notify_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/communication/teams_notify"
+        },
+        {
+          "i": 34,
+          "expected": "git_diff_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream diff operation"
+        },
+        {
+          "i": 35,
+          "expected": "database_pool_stats_v1",
+          "exact": false,
+          "capability": true,
+          "query": "database pool statistics"
+        },
+        {
+          "i": 36,
+          "expected": "communication_zoom_meeting_create_v2",
+          "exact": true,
+          "capability": true,
+          "query": "zoom_meeting_create communication resource API"
+        },
+        {
+          "i": 37,
+          "expected": "git_reset_async",
+          "exact": false,
+          "capability": true,
+          "query": "git reset trigger mechanism"
+        },
+        {
+          "i": 38,
+          "expected": "communication_jira_comment_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/communication/jira_comment"
+        },
+        {
+          "i": 39,
+          "expected": "media_audio_compress_dynamics_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream compress_dynamics media_audio"
+        },
+        {
+          "i": 40,
+          "expected": "security_hash_sha256_v1",
+          "exact": false,
+          "capability": true,
+          "query": "sha256 hash algorithm security"
+        },
+        {
+          "i": 41,
+          "expected": "media_image_metadata_read_v2",
+          "exact": false,
+          "capability": true,
+          "query": "metadata_read media_image resource"
+        },
+        {
+          "i": 42,
+          "expected": "security_certificate_generate_async",
+          "exact": false,
+          "capability": true,
+          "query": "generate security certificate trigger"
+        },
+        {
+          "i": 43,
+          "expected": "container_volume_attach_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/container/volume_attach"
+        },
+        {
+          "i": 44,
+          "expected": "git_branch_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream branch operation"
+        },
+        {
+          "i": 45,
+          "expected": "filesystem_touch_v1",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem touch command"
+        },
+        {
+          "i": 46,
+          "expected": "communication_jira_comment_v2",
+          "exact": true,
+          "capability": true,
+          "query": "jira_comment communication resource documentation"
+        },
+        {
+          "i": 47,
+          "expected": "git_log_async",
+          "exact": false,
+          "capability": true,
+          "query": "git log trigger mechanism"
+        },
+        {
+          "i": 48,
+          "expected": "network_ssl_inspect_batch",
+          "exact": false,
+          "capability": true,
+          "query": "ssl_inspect /sample/network/ssl_inspect"
+        },
+        {
+          "i": 49,
+          "expected": "media_audio_beat_detect_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream beat_detect media_audio"
+        },
+        {
+          "i": 50,
+          "expected": "filesystem_copy_v1",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem copy command"
+        },
+        {
+          "i": 51,
+          "expected": "communication_pushover_send_v2",
+          "exact": false,
+          "capability": true,
+          "query": "pushover_send communication resource"
+        },
+        {
+          "i": 52,
+          "expected": "communication_matrix_notify_async",
+          "exact": false,
+          "capability": true,
+          "query": "communication matrix notify trigger"
+        },
+        {
+          "i": 53,
+          "expected": "database_transaction_commit_batch",
+          "exact": false,
+          "capability": true,
+          "query": "transaction_commit /sample/database/transaction_commit"
+        },
+        {
+          "i": 54,
+          "expected": "media_audio_metadata_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream metadata media_audio"
+        },
+        {
+          "i": 55,
+          "expected": "communication_webhook_trigger_v1",
+          "exact": false,
+          "capability": false,
+          "query": "communication"
+        },
+        {
+          "i": 56,
+          "expected": "communication_telegram_send_v2",
+          "exact": true,
+          "capability": true,
+          "query": "telegram_send communication resource documentation"
+        },
+        {
+          "i": 57,
+          "expected": "container_volume_attach_async",
+          "exact": false,
+          "capability": true,
+          "query": "container volume attach trigger"
+        },
+        {
+          "i": 58,
+          "expected": "network_arp_scan_batch",
+          "exact": false,
+          "capability": true,
+          "query": "arp_scan /sample/network/arp_scan"
+        },
+        {
+          "i": 59,
+          "expected": "cloud_aws_route53_record_stream",
+          "exact": true,
+          "capability": true,
+          "query": "route53 record operation cloud_aws"
+        },
+        {
+          "i": 60,
+          "expected": "database_cdc_stream_v1",
+          "exact": false,
+          "capability": true,
+          "query": "cdc stream database"
+        },
+        {
+          "i": 61,
+          "expected": "filesystem_mount_v2",
+          "exact": true,
+          "capability": true,
+          "query": "mount filesystem resource guide"
+        },
+        {
+          "i": 62,
+          "expected": "git_pull_async",
+          "exact": false,
+          "capability": false,
+          "query": "git pull trigger mechanism"
+        },
+        {
+          "i": 63,
+          "expected": "cloud_aws_s3_delete_batch",
+          "exact": false,
+          "capability": true,
+          "query": "s3_delete cloud_aws"
+        },
+        {
+          "i": 64,
+          "expected": "media_image_ocr_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream OCR media_image"
+        },
+        {
+          "i": 65,
+          "expected": "security_sbom_generate_v1",
+          "exact": false,
+          "capability": false,
+          "query": "security"
+        },
+        {
+          "i": 66,
+          "expected": "cloud_aws_secretsmanager_get_v2",
+          "exact": true,
+          "capability": true,
+          "query": "aws secretsmanager_get cloud_aws"
+        },
+        {
+          "i": 67,
+          "expected": "cloud_aws_ec2_terminate_async",
+          "exact": false,
+          "capability": false,
+          "query": "AWS EC2 terminate trigger"
+        },
+        {
+          "i": 68,
+          "expected": "media_image_segment_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/media_image/segment"
+        },
+        {
+          "i": 69,
+          "expected": "filesystem_copy_stream",
+          "exact": true,
+          "capability": true,
+          "query": "filesystem stream copy operation"
+        },
+        {
+          "i": 70,
+          "expected": "media_image_vectorize_v1",
+          "exact": false,
+          "capability": true,
+          "query": "vectorize media image"
+        },
+        {
+          "i": 71,
+          "expected": "database_explain_v2",
+          "exact": false,
+          "capability": true,
+          "query": "explain database resource management"
+        },
+        {
+          "i": 72,
+          "expected": "network_bandwidth_test_async",
+          "exact": false,
+          "capability": false,
+          "query": "network bandwidth test trigger"
+        },
+        {
+          "i": 73,
+          "expected": "filesystem_write_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/filesystem/write"
+        },
+        {
+          "i": 74,
+          "expected": "security_vulnerability_audit_stream",
+          "exact": true,
+          "capability": true,
+          "query": "vulnerability_audit security stream"
+        },
+        {
+          "i": 75,
+          "expected": "git_commit_v1",
+          "exact": false,
+          "capability": true,
+          "query": "git commit command"
+        },
+        {
+          "i": 76,
+          "expected": "container_helm_upgrade_v2",
+          "exact": true,
+          "capability": true,
+          "query": "helm upgrade container resource limits"
+        },
+        {
+          "i": 77,
+          "expected": "filesystem_grep_async",
+          "exact": false,
+          "capability": true,
+          "query": "filesystem grep trigger mechanism"
+        },
+        {
+          "i": 78,
+          "expected": "security_mfa_verify_batch",
+          "exact": false,
+          "capability": true,
+          "query": "mfa_verify /sample/security/mfa_verify"
+        },
+        {
+          "i": 79,
+          "expected": "network_proxy_forward_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream proxy_forward network operation"
+        },
+        {
+          "i": 80,
+          "expected": "database_failover_v1",
+          "exact": false,
+          "capability": true,
+          "query": "database failover procedure"
+        },
+        {
+          "i": 81,
+          "expected": "security_vulnerability_audit_v2",
+          "exact": true,
+          "capability": true,
+          "query": "vulnerability audit security resources guide"
+        },
+        {
+          "i": 82,
+          "expected": "filesystem_find_async",
+          "exact": false,
+          "capability": false,
+          "query": "filesystem file change trigger"
+        },
+        {
+          "i": 83,
+          "expected": "database_query_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/database/query"
+        },
+        {
+          "i": 84,
+          "expected": "container_crictl_ps_stream",
+          "exact": true,
+          "capability": true,
+          "query": "crictl ps stream operation"
+        },
+        {
+          "i": 85,
+          "expected": "git_checkout_v1",
+          "exact": false,
+          "capability": true,
+          "query": "git checkout command usage"
+        },
+        {
+          "i": 86,
+          "expected": "media_image_crop_v2",
+          "exact": true,
+          "capability": true,
+          "query": "crop media_image resource"
+        },
+        {
+          "i": 87,
+          "expected": "git_diff_async",
+          "exact": true,
+          "capability": true,
+          "query": "git diff trigger automation"
+        },
+        {
+          "i": 88,
+          "expected": "communication_zendesk_ticket_batch",
+          "exact": false,
+          "capability": true,
+          "query": "zendesk_ticket /sample/communication/zendesk_ticket"
+        },
+        {
+          "i": 89,
+          "expected": "git_cherry_pick_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git cherry-pick operation"
+        },
+        {
+          "i": 90,
+          "expected": "media_audio_compress_dynamics_v1",
+          "exact": false,
+          "capability": false,
+          "query": "media_audio"
+        },
+        {
+          "i": 91,
+          "expected": "network_speedtest_v2",
+          "exact": true,
+          "capability": true,
+          "query": "speedtest network resource command"
+        },
+        {
+          "i": 92,
+          "expected": "database_transaction_begin_async",
+          "exact": false,
+          "capability": true,
+          "query": "database transaction begin trigger"
+        },
+        {
+          "i": 93,
+          "expected": "network_bandwidth_test_batch",
+          "exact": false,
+          "capability": true,
+          "query": "/sample/network/bandwidth_test"
+        },
+        {
+          "i": 94,
+          "expected": "media_audio_reverb_stream",
+          "exact": true,
+          "capability": true,
+          "query": "stream reverb media_audio"
+        },
+        {
+          "i": 95,
+          "expected": "media_image_segment_v1",
+          "exact": false,
+          "capability": true,
+          "query": "media_image segment"
+        },
+        {
+          "i": 96,
+          "expected": "media_audio_compress_dynamics_v2",
+          "exact": true,
+          "capability": true,
+          "query": "compress_dynamics media_audio resource"
+        },
+        {
+          "i": 97,
+          "expected": "database_failover_async",
+          "exact": false,
+          "capability": true,
+          "query": "database failover trigger mechanism"
+        },
+        {
+          "i": 98,
+          "expected": "media_audio_denoise_batch",
+          "exact": false,
+          "capability": true,
+          "query": "denoise /sample/media_audio/denoise"
+        },
+        {
+          "i": 99,
+          "expected": "git_commit_stream",
+          "exact": true,
+          "capability": true,
+          "query": "git stream commit operation"
+        },
+        {
+          "i": 100,
+          "expected": "network_firewall_status_v1",
+          "exact": false,
+          "capability": false,
+          "query": "network"
+        },
+        {
+          "i": 101,
+          "expected": "media_image_format_convert_v2",
+          "exact": true,
+          "capability": true,
+          "query": "format_convert media_image resource"
+        }
+      ],
+      "empty_content_llm_replies": 0,
+      "capability_accuracy_pct": 88.2,
+      "capability_accuracy_ci95": [
+        80.55,
+        93.14
+      ],
+      "exact_tool_accuracy_ci95": [
+        32.12,
+        50.88
+      ],
+      "exact_tool_accuracy_pct": 41.2,
+      "domain_accuracy_pct": 93.1,
+      "latency_budget_breakdown_ms": {
+        "llm_inference_ms": 2876.17,
+        "search_traversal_ms": 0.622,
+        "policy_and_backend_exec_ms": 1.09
+      }
+    }
+  },
+  "g1_g2_run_config": {
+    "model": "google/gemma-4-26b-a4b-it",
+    "tasks": 102,
+    "conditions_in_this_run": [
+      "B0_all_in_context",
+      "B1_top5_pre_retrieved",
+      "B2_client_search",
+      "B3_category_menu",
+      "P_edge_mcp_proxy"
+    ],
+    "seed": 42,
+    "temperature": 0.0,
+    "think": false
+  }
+}

@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{PROJECT}} — Interactive Package &amp; License Compliance Workbench</title>
+  <style>
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('../public/fonts/SpaceGrotesk-500.ttf') format('truetype');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('../public/fonts/SpaceGrotesk-700.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --bg-page: #f5f7fa;
+      --bg-surface: #ffffff;
+      --bg-subtle: #eef2f7;
+      --bg-hover: #f1f5fb;
+      --ink-primary: #0f172a;
+      --ink-secondary: #334155;
+      --ink-muted: #64748b;
+      --line-border: #d8e0ec;
+      --line-strong: #b8c5d9;
+      --accent-blue: #1d4ed8;
+      --accent-blue-soft: #dbeafe;
+      --tier-permissive: #0f766e;
+      --tier-permissive-bg: #ccfbf1;
+      --tier-notice: #1d4ed8;
+      --tier-notice-bg: #dbeafe;
+      --tier-copyleft: #b45309;
+      --tier-copyleft-bg: #fef3c7;
+      --tier-proprietary: #6d28d9;
+      --tier-proprietary-bg: #ede9fe;
+      --tier-threshold: #c2410c;
+      --tier-threshold-bg: #ffedd5;
+      --tier-removed: #be123c;
+      --tier-removed-bg: #ffe4e6;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg-page);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .shell {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 24px 28px 56px;
+    }
+
+    /* Header Ledger */
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-border);
+      padding: 22px 26px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .masthead h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .masthead-sub {
+      margin: 4px 0 0;
+      color: var(--ink-muted);
+      font-size: 13px;
+      max-width: 72ch;
+    }
+
+    .masthead-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .verdict-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 13px;
+      cursor: pointer;
+      transition: background 120ms ease, border-color 120ms ease;
+    }
+
+    .btn:hover { background: var(--bg-hover); border-color: var(--accent-blue); }
+    .btn:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 1px; }
+    .btn-primary { background: var(--ink-primary); color: #fff; border-color: var(--ink-primary); }
+    .btn-primary:hover { background: #1e293b; border-color: #1e293b; }
+
+    /* Proportional Compliance Spectrum Centerpiece */
+    .spectrum-panel {
+      margin-top: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-border);
+      padding: 18px 26px 20px;
+    }
+
+    .spectrum-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .spectrum-title {
+      font-family: var(--font-display);
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .spectrum-summary {
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .spectrum-summary strong {
+      font-family: var(--font-display);
+      color: var(--ink-primary);
+      font-size: 15px;
+    }
+
+    .spectrum-bar {
+      display: flex;
+      width: 100%;
+      height: 16px;
+      border: 1px solid var(--line-border);
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+
+    .spectrum-seg {
+      height: 100%;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      transition: opacity 120ms ease;
+    }
+
+    .spectrum-seg:hover { opacity: 0.84; }
+
+    .tier-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .tier-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-border);
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 120ms ease, background 120ms ease;
+    }
+
+    .tier-btn:hover { background: var(--bg-hover); border-color: var(--line-strong); }
+    .tier-btn.active { border-color: var(--accent-blue); background: #eff6ff; box-shadow: inset 0 0 0 1px var(--accent-blue); }
+
+    .tier-btn-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 8px;
+    }
+
+    .tier-swatch-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .swatch { width: 10px; height: 10px; display: inline-block; flex-shrink: 0; }
+
+    .tier-count {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .tier-desc {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    /* 4-Chart Analytical Grid */
+    .charts-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+
+    .chart-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--line-border);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    @media (max-width: 1180px) {
+      .span-4, .span-6 { grid-column: span 6; }
+    }
+    @media (max-width: 780px) {
+      .span-4, .span-6 { grid-column: span 12; }
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chart-header h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+
+    .chart-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Bar Rows */
+    .bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: minmax(125px, 165px) 1fr 56px;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font-body);
+    }
+
+    .bar-row:hover { background: var(--bg-hover); border-color: var(--line-border); }
+    .bar-row.active { background: #eff6ff; border-color: var(--accent-blue); }
+
+    .bar-label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-label.mono { font-family: var(--font-mono); font-size: 11.5px; }
+
+    .bar-track {
+      height: 12px;
+      background: var(--bg-subtle);
+      display: flex;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      transition: width 180ms ease;
+    }
+
+    .bar-val {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      text-align: right;
+    }
+
+    /* Donut + Legend */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex: 1;
+    }
+
+    .donut-svg {
+      width: 152px;
+      height: 152px;
+      flex-shrink: 0;
+    }
+
+    .donut-slice {
+      cursor: pointer;
+      transition: opacity 120ms ease;
+    }
+    .donut-slice:hover { opacity: 0.82; }
+
+    .donut-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      width: 100%;
+    }
+
+    .legend-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 6px;
+      border: 1px solid transparent;
+      background: none;
+      cursor: pointer;
+      font-size: 12px;
+      text-align: left;
+      color: var(--ink-secondary);
+    }
+    .legend-btn:hover { background: var(--bg-hover); border-color: var(--line-border); }
+    .legend-btn.active { background: #eff6ff; border-color: var(--accent-blue); color: var(--ink-primary); font-weight: 600; }
+
+    .legend-left { display: flex; align-items: center; gap: 7px; }
+    .legend-val { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--ink-primary); }
+
+    .stage-legend {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Preset Tabs & Sticky Filter Bar */
+    .controls-panel {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      margin-top: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-border);
+      padding: 14px 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .preset-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--line-border);
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--line-border);
+      background: var(--bg-subtle);
+      color: var(--ink-secondary);
+      padding: 6px 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preset-btn:hover { background: var(--bg-hover); border-color: var(--line-strong); }
+    .preset-btn.active { background: var(--ink-primary); color: #ffffff; border-color: var(--ink-primary); }
+
+    .toggle-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: 2.5fr repeat(6, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 1240px) {
+      .filter-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .filter-grid { grid-template-columns: 1fr; }
+    }
+
+    .input, .select {
+      width: 100%;
+      height: 35px;
+      padding: 0 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg-surface);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      font-size: 12.5px;
+    }
+
+    .input:focus, .select:focus {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: -1px;
+      border-color: var(--accent-blue);
+    }
+
+    .active-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .active-filters:empty { display: none; }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      background: var(--accent-blue-soft);
+      color: #1e3a8a;
+      border: 1px solid #93c5fd;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Master Table */
+    .table-panel {
+      margin-top: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-border);
+    }
+
+    .table-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--line-border);
+      background: var(--bg-subtle);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      padding: 10px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line-strong);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th:hover { color: var(--ink-primary); background: #eef2f7; }
+
+    tbody tr.pkg-row {
+      border-bottom: 1px solid var(--line-border);
+      cursor: pointer;
+    }
+
+    tbody tr.pkg-row:hover { background: var(--bg-hover); }
+    tbody tr.pkg-row.highlighted-risk { background: #fffbeb; }
+    tbody tr.pkg-row.highlighted-risk:hover { background: #fef3c7; }
+    tbody tr.pkg-row.removed-row { background: #fff1f2; }
+
+    td {
+      padding: 10px 14px;
+      vertical-align: top;
+      font-size: 13px;
+    }
+
+    .pkg-name {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--ink-primary);
+    }
+
+    .pkg-ver {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    .sub-tag {
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-direct { background: #e0e7ff; color: #1e3a8a; border: 1px solid #c7d2fe; }
+    .badge-transitive { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    .badge-permissive { background: var(--tier-permissive-bg); color: var(--tier-permissive); }
+    .badge-notice { background: var(--tier-notice-bg); color: var(--tier-notice); }
+    .badge-copyleft { background: var(--tier-copyleft-bg); color: var(--tier-copyleft); }
+    .badge-proprietary { background: var(--tier-proprietary-bg); color: var(--tier-proprietary); }
+    .badge-threshold { background: var(--tier-threshold-bg); color: var(--tier-threshold); }
+    .badge-removed { background: var(--tier-removed-bg); color: var(--tier-removed); }
+
+    .lic-code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-primary);
+    }
+
+    .why-cell {
+      max-width: 440px;
+      color: var(--ink-secondary);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    /* Expandable Lineage & Legal Detail Row */
+    tr.detail-row {
+      background: #f8fafc;
+      border-bottom: 2px solid var(--line-strong);
+    }
+
+    .detail-box {
+      padding: 14px 20px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .detail-block h4 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .detail-block p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .chain-trail {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+    }
+
+    .chain-node {
+      padding: 2px 7px;
+      background: var(--bg-surface);
+      border: 1px solid var(--line-strong);
+      color: var(--ink-primary);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 20px;
+      border-top: 1px solid var(--line-border);
+      background: #f8fafc;
+    }
+
+    .empty-state {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--ink-muted);
+    }
+
+    @media print {
+      .controls-panel, .masthead-actions, .pagination { display: none !important; }
+      .shell { padding: 0; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="brand-row">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="10" fill="#0F172A"/>
+          <rect x="6" y="6" width="52" height="52" rx="6" stroke="#334155" stroke-width="1.5"/>
+          <path d="M14 19H35V25H27.5V45H21.5V25H14V19Z" fill="#FFFFFF"/>
+          <path d="M33 19H50V24.5L39.5 39.5H50V45H32V39.5L42.5 24.5H33V19Z" fill="#38BDF8"/>
+        </svg>
+        <div>
+          <h1>{{PROJECT}} — Package &amp; License Compliance Workbench</h1>
+          <p class="masthead-sub">
+            Exhaustive dependency, runtime, font, and toolchain inventory for <strong>Hawfinch Technologies Pvt. Ltd.</strong> (<code id="metaVersion">v0.1.124</code>, audited <span id="metaDate"></span>). Click any spectrum segment, chart bar, or row to cross-filter and inspect full dependency lineage.
+          </p>
+        </div>
+      </div>
+      <div class="masthead-actions">
+        <div class="verdict-pill">
+          <span class="verdict-dot"></span>
+          <span>0 GPL / AGPL / SSPL Blockers · MSVC DLLs Remediated</span>
+        </div>
+        <button class="btn" id="btnExportCsv" type="button">Export filtered CSV</button>
+        <button class="btn btn-primary" id="btnExportJson" type="button">Export filtered JSON</button>
+      </div>
+    </header>
+
+    <section class="spectrum-panel" aria-label="Compliance posture">
+      <div class="spectrum-top">
+        <h2 class="spectrum-title">Commercial compliance posture across active components</h2>
+        <div class="spectrum-summary" id="spectrumSummary"></div>
+      </div>
+      <div class="spectrum-bar" id="spectrumBar"></div>
+      <div class="tier-strip" id="tierStrip"></div>
+    </section>
+
+    <section class="charts-grid" aria-label="Interactive license charts">
+      <div class="chart-box span-4">
+        <div class="chart-header">
+          <h2>License family distribution</h2>
+          <span class="chart-hint">Click bar to filter</span>
+        </div>
+        <div class="bar-list" id="chartLicenses"></div>
+      </div>
+
+      <div class="chart-box span-4">
+        <div class="chart-header">
+          <h2>Pipeline stage &amp; direct vs. transitive</h2>
+          <span class="chart-hint">Click stage to filter</span>
+        </div>
+        <div class="stage-legend">
+          <span><i class="swatch" style="background:#1d4ed8"></i> Direct manifest choice</span>
+          <span><i class="swatch" style="background:#93c5fd"></i> Transitive dependency</span>
+        </div>
+        <div class="bar-list" id="chartStages"></div>
+      </div>
+
+      <div class="chart-box span-4">
+        <div class="chart-header">
+          <h2>Functional subsystem share</h2>
+          <span class="chart-hint">Click slice or label</span>
+        </div>
+        <div class="donut-wrap">
+          <svg class="donut-svg" viewBox="0 0 42 42" id="chartSubsystemSvg"></svg>
+          <div class="donut-legend" id="chartSubsystemLegend"></div>
+        </div>
+      </div>
+
+      <div class="chart-box span-6">
+        <div class="chart-header">
+          <h2>Top direct packages pulling transitive dependencies</h2>
+          <span class="chart-hint">Click root package to inspect subtree</span>
+        </div>
+        <div class="bar-list" id="chartRootParents"></div>
+      </div>
+
+      <div class="chart-box span-6">
+        <div class="chart-header">
+          <h2>Ecosystem &amp; platform footprint</h2>
+          <span class="chart-hint">Click ecosystem to filter</span>
+        </div>
+        <div class="bar-list" id="chartEcosystems"></div>
+      </div>
+    </section>
+
+    <section class="controls-panel" aria-label="Filters">
+      <div class="preset-tabs">
+        <div class="preset-group" id="presetGroup">
+          <button type="button" class="preset-btn active" data-preset="active">All active today</button>
+          <button type="button" class="preset-btn" data-preset="highlighted">Highlighted: Non-OSS &amp; conditional only</button>
+          <button type="button" class="preset-btn" data-preset="shipped">Shipped production runtime</button>
+          <button type="button" class="preset-btn" data-preset="direct">Direct manifest packages</button>
+          <button type="button" class="preset-btn" data-preset="removed">Remediated today (removed MSVC DLLs)</button>
+        </div>
+        <div class="toggle-group">
+          <label class="toggle-label">
+            <input type="checkbox" id="chkInactive" />
+            <span>Include lockfile inactive OS/arch entries (<span id="inactiveCountLabel">0</span>)</span>
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="chkRemoved" />
+            <span>Include removed Microsoft DLLs (3)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="filter-grid">
+        <input type="search" id="searchInput" class="input" placeholder="Search package, license, purpose, or chain (/)" />
+        <select id="selEcosystem" class="select"><option value="">All ecosystems</option></select>
+        <select id="selStage" class="select"><option value="">All pipeline stages</option></select>
+        <select id="selRelation" class="select">
+          <option value="">Direct &amp; Transitive</option>
+          <option value="Direct">Direct only</option>
+          <option value="Transitive">Transitive only</option>
+        </select>
+        <select id="selTier" class="select"><option value="">All compliance tiers</option></select>
+        <select id="selLicense" class="select"><option value="">All license families</option></select>
+        <select id="selOs" class="select">
+          <option value="">All OS targets</option>
+          <option value="Windows">Windows</option>
+          <option value="Linux">Linux</option>
+          <option value="macOS">macOS</option>
+          <option value="Build/Dev">Build / Dev host</option>
+        </select>
+        <button type="button" class="btn" id="btnReset">Reset filters</button>
+      </div>
+      <div class="active-filters" id="activeFilters"></div>
+    </section>
+
+    <section class="table-panel">
+      <div class="table-meta">
+        <div id="resultsSummary">Showing 0 packages</div>
+        <div>Click any row to inspect its exact dependency chain, manifest file, and commercial license obligation.</div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name">Package &amp; version <span class="sort-ind"></span></th>
+              <th data-sort="ecosystem">Ecosystem <span class="sort-ind"></span></th>
+              <th data-sort="relation">Direct / Transitive <span class="sort-ind"></span></th>
+              <th data-sort="stage">Stage &amp; OS <span class="sort-ind"></span></th>
+              <th data-sort="license">License <span class="sort-ind"></span></th>
+              <th data-sort="tierOrder">Compliance status <span class="sort-ind"></span></th>
+              <th data-sort="why">Why used in {{PROJECT}} today <span class="sort-ind"></span></th>
+            </tr>
+          </thead>
+          <tbody id="pkgTableBody"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <div id="pageInfo">Page 1</div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="font-size:12px; color:var(--ink-muted);">Rows per page:
+            <select id="selPageSize" class="select" style="width:auto; height:30px; margin-left:4px;">
+              <option value="50">50</option>
+              <option value="100" selected>100</option>
+              <option value="250">250</option>
+              <option value="1000">All</option>
+            </select>
+          </label>
+          <button type="button" class="btn" id="btnPrev">Previous</button>
+          <button type="button" class="btn" id="btnNext">Next</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script id="auditDataPayload" type="application/json">{{DATA_JSON}}</script>
+  <script>
+    (function () {
+      const payload = JSON.parse(document.getElementById('auditDataPayload').textContent);
+      const ITEMS = payload.items;
+      document.getElementById('metaVersion').textContent = 'v' + payload.version;
+      document.getElementById('metaDate').textContent = payload.generatedDate;
+      document.getElementById('inactiveCountLabel').textContent = ITEMS.filter(x => x.isInactive).length;
+
+      const TIERS = [
+        { key: 'Permissive Open Source', color: '#0f766e', badge: 'badge-permissive', order: 5, desc: 'MIT, Apache-2.0, ISC, Zlib, Unlicense — commercial-safe' },
+        { key: 'Permissive (Notice Required)', color: '#1d4ed8', badge: 'badge-notice', order: 4, desc: 'BSD-3-Clause, Unicode-3.0, CDLA-2.0, SIL OFL-1.1 — cited in notices' },
+        { key: 'Weak Copyleft / Carve-Out', color: '#b45309', badge: 'badge-copyleft', order: 2, desc: 'MPL-2.0 crates & Linux dynamic LGPL — covered by EULA Clause 6' },
+        { key: 'Not Open Source (Permitted)', color: '#6d28d9', badge: 'badge-proprietary', order: 3, desc: 'Hawfinch bastionauth, WebView2 Evergreen, VC++ pre-install check' },
+        { key: 'Not Open Source (Threshold / Gate)', color: '#c2410c', badge: 'badge-threshold', order: 1, desc: 'MSVC Build Tools (<$1M / <=5 devs rule) & BYO-key AI APIs' },
+        { key: 'Remediated Today (Removed)', color: '#be123c', badge: 'badge-removed', order: 0, desc: 'Previously scraped vcruntime140 / msvcp140 DLLs — deleted today' }
+      ];
+      const TIER_MAP = Object.fromEntries(TIERS.map(t => [t.key, t]));
+      const SUBSYSTEM_COLORS = ['#1d4ed8', '#0f766e', '#7c3aed', '#0284c7', '#d97706', '#475569', '#be185d', '#059669'];
+
+      const state = {
+        preset: 'active',
+        includeInactive: false,
+        includeRemoved: false,
+        q: '',
+        ecosystem: '',
+        stage: '',
+        relation: '',
+        tier: '',
+        licenseFamily: '',
+        subsystem: '',
+        rootParent: '',
+        os: '',
+        sortBy: 'tierOrder',
+        sortDir: 'asc',
+        page: 1,
+        pageSize: 100,
+        expandedIds: new Set()
+      };
+
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      }
+
+      function populateSelect(id, values, label) {
+        const el = document.getElementById(id);
+        el.innerHTML = '<option value="">' + esc(label) + '</option>' +
+          values.map(v => '<option value="' + esc(v) + '">' + esc(v) + '</option>').join('');
+      }
+
+      populateSelect('selEcosystem', [...new Set(ITEMS.map(x => x.ecosystem))].sort(), 'All ecosystems');
+      populateSelect('selStage', [...new Set(ITEMS.map(x => x.stage))].sort(), 'All pipeline stages');
+      populateSelect('selTier', TIERS.map(t => t.key), 'All compliance tiers');
+      populateSelect('selLicense', [...new Set(ITEMS.map(x => x.licenseFamily))].sort(), 'All license families');
+
+      function getBaseScopeItems() {
+        return ITEMS.filter(it => {
+          if (!state.includeInactive && it.isInactive) return false;
+          if (!state.includeRemoved && it.isRemoved) return false;
+          return true;
+        });
+      }
+
+      function getFilteredItems() {
+        const q = state.q.trim().toLowerCase();
+        return getBaseScopeItems().filter(it => {
+          if (state.preset === 'highlighted' && !it.isHighlighted) return false;
+          if (state.preset === 'shipped' && it.stage !== 'Production Runtime') return false;
+          if (state.preset === 'direct' && it.relation !== 'Direct') return false;
+          if (state.preset === 'removed' && !it.isRemoved) return false;
+          if (state.ecosystem && it.ecosystem !== state.ecosystem) return false;
+          if (state.stage && it.stage !== state.stage) return false;
+          if (state.relation && it.relation !== state.relation) return false;
+          if (state.tier && it.tier !== state.tier) return false;
+          if (state.licenseFamily && it.licenseFamily !== state.licenseFamily) return false;
+          if (state.subsystem && it.subsystem !== state.subsystem) return false;
+          if (state.rootParent && it.rootParent !== state.rootParent) return false;
+          if (state.os && !it.platforms.includes(state.os)) return false;
+          if (q) {
+            const hay = (it.name + ' ' + it.version + ' ' + it.license + ' ' + it.subsystem + ' ' + it.why + ' ' + it.chain + ' ' + it.obligation).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderSpectrum(baseItems, filtered) {
+        const counts = {};
+        TIERS.forEach(t => { counts[t.key] = 0; });
+        filtered.forEach(it => { counts[it.tier] = (counts[it.tier] || 0) + 1; });
+        const total = filtered.length || 1;
+        const directCnt = filtered.filter(x => x.relation === 'Direct').length;
+        const transCnt = filtered.length - directCnt;
+        const highlightedCnt = filtered.filter(x => x.isHighlighted).length;
+
+        document.getElementById('spectrumSummary').innerHTML =
+          '<strong>' + filtered.length + '</strong> components in current view (<strong>' +
+          directCnt + '</strong> direct, <strong>' + transCnt + '</strong> transitive · <strong>' +
+          highlightedCnt + '</strong> highlighted non-OSS / conditional)';
+
+        document.getElementById('spectrumBar').innerHTML = TIERS.filter(t => counts[t.key] > 0).map(t => {
+          const pct = (counts[t.key] / total) * 100;
+          return '<button type="button" class="spectrum-seg" style="width:' + pct.toFixed(2) + '%;background:' + t.color + '" data-tier="' + esc(t.key) + '" title="' + esc(t.key + ': ' + counts[t.key]) + '"></button>';
+        }).join('');
+
+        const visibleTiers = TIERS.filter(t => t.key !== 'Remediated Today (Removed)' || state.includeRemoved || state.preset === 'removed');
+        document.getElementById('tierStrip').innerHTML = visibleTiers.map(t => {
+          const active = state.tier === t.key ? ' active' : '';
+          return '<button type="button" class="tier-btn' + active + '" data-tier="' + esc(t.key) + '">' +
+            '<div class="tier-btn-head">' +
+              '<span class="tier-swatch-label"><i class="swatch" style="background:' + t.color + '"></i>' + esc(t.key) + '</span>' +
+              '<span class="tier-count">' + (counts[t.key] || 0) + '</span>' +
+            '</div>' +
+            '<span class="tier-desc">' + esc(t.desc) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function countBy(arr, fn) {
+        const m = new Map();
+        arr.forEach(x => { const k = fn(x); m.set(k, (m.get(k) || 0) + 1); });
+        return [...m.entries()].sort((a, b) => b[1] - a[1]);
+      }
+
+      function renderCharts(filtered) {
+        // 1. License families
+        const licEntries = countBy(filtered, x => x.licenseFamily).slice(0, 9);
+        const maxLic = licEntries[0]?.[1] || 1;
+        document.getElementById('chartLicenses').innerHTML = licEntries.map(([k, v]) => {
+          const active = state.licenseFamily === k ? ' active' : '';
+          const isWarn = k.includes('MPL') || k.includes('LGPL') || k.includes('Proprietary');
+          const color = isWarn ? '#d97706' : '#0f766e';
+          return '<button type="button" class="bar-row' + active + '" data-lic="' + esc(k) + '">' +
+            '<span class="bar-label mono" title="' + esc(k) + '">' + esc(k) + '</span>' +
+            '<span class="bar-track"><span class="bar-fill" style="width:' + ((v / maxLic) * 100).toFixed(1) + '%;background:' + color + '"></span></span>' +
+            '<span class="bar-val">' + v + '</span>' +
+          '</button>';
+        }).join('') || '<div class="empty-state" style="padding:12px">No matching items</div>';
+
+        // 2. Stage x Direct/Transitive
+        const stageMap = new Map();
+        filtered.forEach(x => {
+          if (!stageMap.has(x.stage)) stageMap.set(x.stage, { direct: 0, trans: 0, total: 0 });
+          const rec = stageMap.get(x.stage);
+          if (x.relation === 'Direct') rec.direct++; else rec.trans++;
+          rec.total++;
+        });
+        const stageEntries = [...stageMap.entries()].sort((a, b) => b[1].total - a[1].total);
+        const maxStage = stageEntries[0]?.[1].total || 1;
+        document.getElementById('chartStages').innerHTML = stageEntries.map(([st, c]) => {
+          const active = state.stage === st ? ' active' : '';
+          const wDir = ((c.direct / maxStage) * 100).toFixed(1);
+          const wTr = ((c.trans / maxStage) * 100).toFixed(1);
+          return '<button type="button" class="bar-row' + active + '" data-stage="' + esc(st) + '" title="' + esc(st + ': ' + c.direct + ' direct, ' + c.trans + ' transitive') + '">' +
+            '<span class="bar-label">' + esc(st) + '</span>' +
+            '<span class="bar-track">' +
+              '<span class="bar-fill" style="width:' + wDir + '%;background:#1d4ed8"></span>' +
+              '<span class="bar-fill" style="width:' + wTr + '%;background:#93c5fd"></span>' +
+            '</span>' +
+            '<span class="bar-val">' + c.total + '</span>' +
+          '</button>';
+        }).join('');
+
+        // 3. Subsystem Donut
+        const subEntries = countBy(filtered, x => x.subsystem);
+        const totalSub = filtered.length || 1;
+        let offset = 25;
+        const circles = subEntries.map(([sub, cnt], idx) => {
+          const pct = (cnt / totalSub) * 100;
+          const dash = pct + ' ' + (100 - pct);
+          const color = SUBSYSTEM_COLORS[idx % SUBSYSTEM_COLORS.length];
+          const seg = '<circle class="donut-slice" data-sub="' + esc(sub) + '" cx="21" cy="21" r="15.9155" fill="transparent" stroke="' + color + '" stroke-width="6.2" stroke-dasharray="' + dash + '" stroke-dashoffset="' + offset + '"><title>' + esc(sub + ': ' + cnt) + '</title></circle>';
+          offset -= pct;
+          return seg;
+        }).join('');
+        document.getElementById('chartSubsystemSvg').innerHTML =
+          '<circle cx="21" cy="21" r="15.9155" fill="transparent" stroke="#eef2f7" stroke-width="6.2"></circle>' +
+          circles +
+          '<text x="21" y="20.5" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="6.5" font-weight="700" fill="#0f172a">' + filtered.length + '</text>' +
+          '<text x="21" y="25.2" text-anchor="middle" font-size="3.1" fill="#64748b">items</text>';
+
+        document.getElementById('chartSubsystemLegend').innerHTML = subEntries.map(([sub, cnt], idx) => {
+          const color = SUBSYSTEM_COLORS[idx % SUBSYSTEM_COLORS.length];
+          const active = state.subsystem === sub ? ' active' : '';
+          return '<button type="button" class="legend-btn' + active + '" data-sub="' + esc(sub) + '">' +
+            '<span class="legend-left"><i class="swatch" style="background:' + color + '"></i>' + esc(sub) + '</span>' +
+            '<span class="legend-val">' + cnt + '</span>' +
+          '</button>';
+        }).join('');
+
+        // 4. Top Direct Root Parents pulling Transitive Dependencies
+        const transOnly = filtered.filter(x => x.relation === 'Transitive' && x.rootParent);
+        const rootEntries = countBy(transOnly, x => x.rootParent).slice(0, 7);
+        const maxRoot = rootEntries[0]?.[1] || 1;
+        document.getElementById('chartRootParents').innerHTML = rootEntries.map(([rp, cnt]) => {
+          const active = state.rootParent === rp ? ' active' : '';
+          return '<button type="button" class="bar-row' + active + '" data-root="' + esc(rp) + '">' +
+            '<span class="bar-label mono">' + esc(rp) + '</span>' +
+            '<span class="bar-track"><span class="bar-fill" style="width:' + ((cnt / maxRoot) * 100).toFixed(1) + '%;background:#4f46e5"></span></span>' +
+            '<span class="bar-val">' + cnt + '</span>' +
+          '</button>';
+        }).join('') || '<div class="empty-state" style="padding:12px">No transitive packages in current filter</div>';
+
+        // 5. Ecosystems
+        const ecoEntries = countBy(filtered, x => x.ecosystem);
+        const maxEco = ecoEntries[0]?.[1] || 1;
+        document.getElementById('chartEcosystems').innerHTML = ecoEntries.map(([eco, cnt]) => {
+          const active = state.ecosystem === eco ? ' active' : '';
+          return '<button type="button" class="bar-row' + active + '" data-eco="' + esc(eco) + '">' +
+            '<span class="bar-label">' + esc(eco) + '</span>' +
+            '<span class="bar-track"><span class="bar-fill" style="width:' + ((cnt / maxEco) * 100).toFixed(1) + '%;background:#0284c7"></span></span>' +
+            '<span class="bar-val">' + cnt + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function renderActiveChips() {
+        const chips = [];
+        if (state.tier) chips.push(['Compliance: ' + state.tier, () => { state.tier = ''; document.getElementById('selTier').value = ''; }]);
+        if (state.licenseFamily) chips.push(['License: ' + state.licenseFamily, () => { state.licenseFamily = ''; document.getElementById('selLicense').value = ''; }]);
+        if (state.stage) chips.push(['Stage: ' + state.stage, () => { state.stage = ''; document.getElementById('selStage').value = ''; }]);
+        if (state.ecosystem) chips.push(['Ecosystem: ' + state.ecosystem, () => { state.ecosystem = ''; document.getElementById('selEcosystem').value = ''; }]);
+        if (state.relation) chips.push(['Lineage: ' + state.relation, () => { state.relation = ''; document.getElementById('selRelation').value = ''; }]);
+        if (state.subsystem) chips.push(['Subsystem: ' + state.subsystem, () => { state.subsystem = ''; }]);
+        if (state.rootParent) chips.push(['Pulled via: ' + state.rootParent, () => { state.rootParent = ''; }]);
+        if (state.os) chips.push(['OS: ' + state.os, () => { state.os = ''; document.getElementById('selOs').value = ''; }]);
+        if (state.q) chips.push(['Search: "' + state.q + '"', () => { state.q = ''; document.getElementById('searchInput').value = ''; }]);
+
+        const wrap = document.getElementById('activeFilters');
+        wrap.innerHTML = chips.map((c, idx) => '<button type="button" class="filter-chip" data-chip="' + idx + '">' + esc(c[0]) + ' ×</button>').join('');
+        wrap.querySelectorAll('.filter-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            chips[Number(btn.dataset.chip)][1]();
+            state.page = 1;
+            renderAll();
+          });
+        });
+      }
+
+      function sortItems(items) {
+        const dir = state.sortDir === 'asc' ? 1 : -1;
+        return [...items].sort((a, b) => {
+          if (state.sortBy === 'tierOrder') {
+            const diff = (TIER_MAP[a.tier]?.order ?? 9) - (TIER_MAP[b.tier]?.order ?? 9);
+            if (diff !== 0) return diff * dir;
+            return a.name.localeCompare(b.name);
+          }
+          const va = String(a[state.sortBy] ?? '').toLowerCase();
+          const vb = String(b[state.sortBy] ?? '').toLowerCase();
+          if (va !== vb) return va.localeCompare(vb) * dir;
+          return a.name.localeCompare(b.name);
+        });
+      }
+
+      function renderTable(filtered) {
+        const sorted = sortItems(filtered);
+        const total = sorted.length;
+        const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * state.pageSize;
+        const pageSlice = sorted.slice(start, start + state.pageSize);
+
+        document.getElementById('resultsSummary').innerHTML =
+          'Showing <strong>' + (total ? start + 1 : 0) + '–' + Math.min(start + state.pageSize, total) + '</strong> of <strong>' + total + '</strong> matching components';
+        document.getElementById('pageInfo').textContent = 'Page ' + state.page + ' of ' + totalPages;
+        document.getElementById('btnPrev').disabled = state.page <= 1;
+        document.getElementById('btnNext').disabled = state.page >= totalPages;
+
+        document.querySelectorAll('thead th[data-sort]').forEach(th => {
+          const ind = th.querySelector('.sort-ind');
+          ind.textContent = th.dataset.sort === state.sortBy ? (state.sortDir === 'asc' ? '▲' : '▼') : '';
+        });
+
+        const tbody = document.getElementById('pkgTableBody');
+        if (!pageSlice.length) {
+          tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">No packages match these filters. Click <strong>Reset filters</strong> to broaden the view.</div></td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = pageSlice.map(it => {
+          const tierMeta = TIER_MAP[it.tier] || TIERS[0];
+          const rowCls = it.isRemoved ? 'pkg-row removed-row' : (it.isHighlighted ? 'pkg-row highlighted-risk' : 'pkg-row');
+          const relBadge = it.relation === 'Direct'
+            ? '<span class="badge badge-direct">Direct</span>'
+            : '<span class="badge badge-transitive">Transitive</span><div class="sub-tag">via <code>' + esc(it.rootParent) + '</code></div>';
+          const expanded = state.expandedIds.has(it.id);
+          const chainHtml = (it.chain ? it.chain.split(' -> ') : [it.name])
+            .map(n => '<span class="chain-node">' + esc(n) + '</span>').join('<span>→</span>');
+          const linkHtml = it.url ? '<p style="margin-top:6px"><a href="' + esc(it.url) + '" target="_blank" rel="noopener noreferrer">Open upstream package metadata ↗</a></p>' : '';
+
+          return '<tr class="' + rowCls + '" data-id="' + esc(it.id) + '">' +
+            '<td><span class="pkg-name">' + esc(it.name) + '</span><span class="pkg-ver">' + esc(it.version) + '</span><div class="sub-tag">' + esc(it.subsystem) + '</div></td>' +
+            '<td>' + esc(it.ecosystem) + '</td>' +
+            '<td>' + relBadge + '</td>' +
+            '<td><div>' + esc(it.stage) + '</div><div class="sub-tag">' + esc(it.platforms.join(', ')) + '</div></td>' +
+            '<td><span class="lic-code">' + esc(it.license) + '</span></td>' +
+            '<td><span class="badge ' + tierMeta.badge + '">' + esc(it.tier) + '</span></td>' +
+            '<td class="why-cell">' + esc(it.why) + '</td>' +
+          '</tr>' +
+          (expanded ? '<tr class="detail-row"><td colspan="7"><div class="detail-box">' +
+            '<div class="detail-block"><h4>Dependency lineage path</h4><div class="chain-trail">' + chainHtml + '</div><p style="margin-top:6px"><strong>Declared / Resolved in:</strong> <code>' + esc(it.manifest) + '</code></p></div>' +
+            '<div class="detail-block"><h4>Technical role in {{PROJECT}}</h4><p>' + esc(it.why) + '</p>' + linkHtml + '</div>' +
+            '<div class="detail-block"><h4>Commercial license obligation today</h4><p>' + esc(it.obligation) + '</p></div>' +
+          '</div></td></tr>' : '');
+        }).join('');
+      }
+
+      function renderAll() {
+        const base = getBaseScopeItems();
+        const filtered = getFilteredItems();
+        renderSpectrum(base, filtered);
+        renderCharts(filtered);
+        renderActiveChips();
+        renderTable(filtered);
+      }
+
+      // Delegated Click Handlers
+      document.addEventListener('click', e => {
+        const tierBtn = e.target.closest('[data-tier]');
+        if (tierBtn) {
+          const val = tierBtn.dataset.tier;
+          state.tier = state.tier === val ? '' : val;
+          document.getElementById('selTier').value = state.tier;
+          state.page = 1;
+          renderAll();
+          return;
+        }
+        const licBtn = e.target.closest('[data-lic]');
+        if (licBtn) {
+          const val = licBtn.dataset.lic;
+          state.licenseFamily = state.licenseFamily === val ? '' : val;
+          document.getElementById('selLicense').value = state.licenseFamily;
+          state.page = 1;
+          renderAll();
+          return;
+        }
+        const stBtn = e.target.closest('[data-stage]');
+        if (stBtn) {
+          const val = stBtn.dataset.stage;
+          state.stage = state.stage === val ? '' : val;
+          document.getElementById('selStage').value = state.stage;
+          state.page = 1;
+          renderAll();
+          return;
+        }
+        const subBtn = e.target.closest('[data-sub]');
+        if (subBtn) {
+          const val = subBtn.dataset.sub;
+          state.subsystem = state.subsystem === val ? '' : val;
+          state.page = 1;
+          renderAll();
+          return;
+        }
+        const rootBtn = e.target.closest('[data-root]');
+        if (rootBtn) {
+          const val = rootBtn.dataset.root;
+          state.rootParent = state.rootParent === val ? '' : val;
+          state.page = 1;
+          renderAll();
+          return;
+        }
+        const ecoBtn = e.target.closest('[data-eco]');
+        if (ecoBtn) {
+          const val = ecoBtn.dataset.eco;
+          state.ecosystem = state.ecosystem === val ? '' : val;
+          document.getElementById('selEcosystem').value = state.ecosystem;
+          state.page = 1;
+          renderAll();
+          return;
+        }
+        const presetBtn = e.target.closest('[data-preset]');
+        if (presetBtn) {
+          state.preset = presetBtn.dataset.preset;
+          if (state.preset === 'removed') {
+            state.includeRemoved = true;
+            document.getElementById('chkRemoved').checked = true;
+          }
+          document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b === presetBtn));
+          state.page = 1;
+          renderAll();
+          return;
+        }
+        const row = e.target.closest('tr.pkg-row');
+        if (row) {
+          const id = row.dataset.id;
+          if (state.expandedIds.has(id)) state.expandedIds.delete(id); else state.expandedIds.add(id);
+          renderTable(getFilteredItems());
+        }
+      });
+
+      document.querySelectorAll('thead th[data-sort]').forEach(th => {
+        th.addEventListener('click', () => {
+          const key = th.dataset.sort;
+          if (state.sortBy === key) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          else { state.sortBy = key; state.sortDir = 'asc'; }
+          renderTable(getFilteredItems());
+        });
+      });
+
+      document.getElementById('searchInput').addEventListener('input', e => { state.q = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('selEcosystem').addEventListener('change', e => { state.ecosystem = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('selStage').addEventListener('change', e => { state.stage = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('selRelation').addEventListener('change', e => { state.relation = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('selTier').addEventListener('change', e => { state.tier = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('selLicense').addEventListener('change', e => { state.licenseFamily = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('selOs').addEventListener('change', e => { state.os = e.target.value; state.page = 1; renderAll(); });
+      document.getElementById('chkInactive').addEventListener('change', e => { state.includeInactive = e.target.checked; state.page = 1; renderAll(); });
+      document.getElementById('chkRemoved').addEventListener('change', e => { state.includeRemoved = e.target.checked; state.page = 1; renderAll(); });
+      document.getElementById('selPageSize').addEventListener('change', e => { state.pageSize = Number(e.target.value); state.page = 1; renderTable(getFilteredItems()); });
+      document.getElementById('btnPrev').addEventListener('click', () => { if (state.page > 1) { state.page--; renderTable(getFilteredItems()); } });
+      document.getElementById('btnNext').addEventListener('click', () => { state.page++; renderTable(getFilteredItems()); });
+
+      document.getElementById('btnReset').addEventListener('click', () => {
+        Object.assign(state, {
+          preset: 'active', includeInactive: false, includeRemoved: false,
+          q: '', ecosystem: '', stage: '', relation: '', tier: '', licenseFamily: '', subsystem: '', rootParent: '', os: '', page: 1
+        });
+        ['searchInput', 'selEcosystem', 'selStage', 'selRelation', 'selTier', 'selLicense', 'selOs'].forEach(id => { document.getElementById(id).value = ''; });
+        document.getElementById('chkInactive').checked = false;
+        document.getElementById('chkRemoved').checked = false;
+        document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === 'active'));
+        renderAll();
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
+          e.preventDefault();
+          document.getElementById('searchInput').focus();
+        }
+      });
+
+      function downloadBlob(filename, mime, content) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const rows = sortItems(getFilteredItems());
+        const cols = ['name', 'version', 'ecosystem', 'relation', 'rootParent', 'stage', 'license', 'tier', 'subsystem', 'platforms', 'why', 'obligation', 'chain'];
+        const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => {
+          const val = Array.isArray(r[c]) ? r[c].join(' | ') : String(r[c] ?? '');
+          return '"' + val.replace(/"/g, '""') + '"';
+        }).join(','))).join('\n');
+        downloadBlob('{{SLUG}}-license-audit.csv', 'text/csv;charset=utf-8', csv);
+      });
+
+      document.getElementById('btnExportJson').addEventListener('click', () => {
+        const rows = sortItems(getFilteredItems());
+        downloadBlob('{{SLUG}}-license-audit.json', 'application/json', JSON.stringify(rows, null, 2));
+      });
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

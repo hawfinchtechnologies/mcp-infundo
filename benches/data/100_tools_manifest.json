@@ -1,0 +1,4102 @@
+[
+  {
+    "id": "filesystem_read",
+    "path": [
+      "filesystem",
+      "read"
+    ],
+    "name": "filesystem_read",
+    "summary": "Performs read operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "read",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:read",
+      "read"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for read"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_write",
+    "path": [
+      "filesystem",
+      "write"
+    ],
+    "name": "filesystem_write",
+    "summary": "Performs write operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "write",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:write",
+      "write"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "state_changing",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for write"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_delete",
+    "path": [
+      "filesystem",
+      "delete"
+    ],
+    "name": "filesystem_delete",
+    "summary": "Performs delete operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "delete",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:delete",
+      "delete"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "destructive",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for delete"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_list",
+    "path": [
+      "filesystem",
+      "list"
+    ],
+    "name": "filesystem_list",
+    "summary": "Performs list operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "list",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:list",
+      "list"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for list"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_chmod",
+    "path": [
+      "filesystem",
+      "chmod"
+    ],
+    "name": "filesystem_chmod",
+    "summary": "Performs chmod operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "chmod",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:chmod",
+      "chmod"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for chmod"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_symlink",
+    "path": [
+      "filesystem",
+      "symlink"
+    ],
+    "name": "filesystem_symlink",
+    "summary": "Performs symlink operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "symlink",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:symlink",
+      "symlink"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for symlink"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_stat",
+    "path": [
+      "filesystem",
+      "stat"
+    ],
+    "name": "filesystem_stat",
+    "summary": "Performs stat operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "stat",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:stat",
+      "stat"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for stat"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_find",
+    "path": [
+      "filesystem",
+      "find"
+    ],
+    "name": "filesystem_find",
+    "summary": "Performs find operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "find",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:find",
+      "find"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for find"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_grep",
+    "path": [
+      "filesystem",
+      "grep"
+    ],
+    "name": "filesystem_grep",
+    "summary": "Performs grep operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "grep",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:grep",
+      "grep"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for grep"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "filesystem_compress",
+    "path": [
+      "filesystem",
+      "compress"
+    ],
+    "name": "filesystem_compress",
+    "summary": "Performs compress operation for filesystem resources",
+    "tags": [
+      "filesystem",
+      "compress",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "filesystem:compress",
+      "compress"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for compress"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_commit",
+    "path": [
+      "git",
+      "commit"
+    ],
+    "name": "git_commit",
+    "summary": "Performs commit operation for git resources",
+    "tags": [
+      "git",
+      "commit",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:commit",
+      "commit"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "state_changing",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for commit"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_push",
+    "path": [
+      "git",
+      "push"
+    ],
+    "name": "git_push",
+    "summary": "Performs push operation for git resources",
+    "tags": [
+      "git",
+      "push",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:push",
+      "push"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for push"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_pull",
+    "path": [
+      "git",
+      "pull"
+    ],
+    "name": "git_pull",
+    "summary": "Performs pull operation for git resources",
+    "tags": [
+      "git",
+      "pull",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:pull",
+      "pull"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for pull"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_diff",
+    "path": [
+      "git",
+      "diff"
+    ],
+    "name": "git_diff",
+    "summary": "Performs diff operation for git resources",
+    "tags": [
+      "git",
+      "diff",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:diff",
+      "diff"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for diff"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_branch",
+    "path": [
+      "git",
+      "branch"
+    ],
+    "name": "git_branch",
+    "summary": "Performs branch operation for git resources",
+    "tags": [
+      "git",
+      "branch",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:branch",
+      "branch"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for branch"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_checkout",
+    "path": [
+      "git",
+      "checkout"
+    ],
+    "name": "git_checkout",
+    "summary": "Performs checkout operation for git resources",
+    "tags": [
+      "git",
+      "checkout",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:checkout",
+      "checkout"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for checkout"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_log",
+    "path": [
+      "git",
+      "log"
+    ],
+    "name": "git_log",
+    "summary": "Performs log operation for git resources",
+    "tags": [
+      "git",
+      "log",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:log",
+      "log"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for log"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_rebase",
+    "path": [
+      "git",
+      "rebase"
+    ],
+    "name": "git_rebase",
+    "summary": "Performs rebase operation for git resources",
+    "tags": [
+      "git",
+      "rebase",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:rebase",
+      "rebase"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for rebase"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_stash",
+    "path": [
+      "git",
+      "stash"
+    ],
+    "name": "git_stash",
+    "summary": "Performs stash operation for git resources",
+    "tags": [
+      "git",
+      "stash",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:stash",
+      "stash"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for stash"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "git_blame",
+    "path": [
+      "git",
+      "blame"
+    ],
+    "name": "git_blame",
+    "summary": "Performs blame operation for git resources",
+    "tags": [
+      "git",
+      "blame",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "git:blame",
+      "blame"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for blame"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_query",
+    "path": [
+      "database",
+      "query"
+    ],
+    "name": "database_query",
+    "summary": "Performs query operation for database resources",
+    "tags": [
+      "database",
+      "query",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:query",
+      "query"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for query"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_execute",
+    "path": [
+      "database",
+      "execute"
+    ],
+    "name": "database_execute",
+    "summary": "Performs execute operation for database resources",
+    "tags": [
+      "database",
+      "execute",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:execute",
+      "execute"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for execute"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_migrate",
+    "path": [
+      "database",
+      "migrate"
+    ],
+    "name": "database_migrate",
+    "summary": "Performs migrate operation for database resources",
+    "tags": [
+      "database",
+      "migrate",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:migrate",
+      "migrate"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for migrate"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_explain",
+    "path": [
+      "database",
+      "explain"
+    ],
+    "name": "database_explain",
+    "summary": "Performs explain operation for database resources",
+    "tags": [
+      "database",
+      "explain",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:explain",
+      "explain"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for explain"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_backup",
+    "path": [
+      "database",
+      "backup"
+    ],
+    "name": "database_backup",
+    "summary": "Performs backup operation for database resources",
+    "tags": [
+      "database",
+      "backup",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:backup",
+      "backup"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for backup"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_restore",
+    "path": [
+      "database",
+      "restore"
+    ],
+    "name": "database_restore",
+    "summary": "Performs restore operation for database resources",
+    "tags": [
+      "database",
+      "restore",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:restore",
+      "restore"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for restore"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_index_create",
+    "path": [
+      "database",
+      "index_create"
+    ],
+    "name": "database_index_create",
+    "summary": "Performs index_create operation for database resources",
+    "tags": [
+      "database",
+      "index_create",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:index_create",
+      "index_create"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for index_create"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_table_drop",
+    "path": [
+      "database",
+      "table_drop"
+    ],
+    "name": "database_table_drop",
+    "summary": "Performs table_drop operation for database resources",
+    "tags": [
+      "database",
+      "table_drop",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:table_drop",
+      "table_drop"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "destructive",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for table_drop"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_user_grant",
+    "path": [
+      "database",
+      "user_grant"
+    ],
+    "name": "database_user_grant",
+    "summary": "Performs user_grant operation for database resources",
+    "tags": [
+      "database",
+      "user_grant",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:user_grant",
+      "user_grant"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for user_grant"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "database_pool_stats",
+    "path": [
+      "database",
+      "pool_stats"
+    ],
+    "name": "database_pool_stats",
+    "summary": "Performs pool_stats operation for database resources",
+    "tags": [
+      "database",
+      "pool_stats",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "database:pool_stats",
+      "pool_stats"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for pool_stats"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_generate",
+    "path": [
+      "media_image",
+      "generate"
+    ],
+    "name": "media_image_generate",
+    "summary": "Performs generate operation for media_image resources",
+    "tags": [
+      "media_image",
+      "generate",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:generate",
+      "generate"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for generate"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_resize",
+    "path": [
+      "media_image",
+      "resize"
+    ],
+    "name": "media_image_resize",
+    "summary": "Performs resize operation for media_image resources",
+    "tags": [
+      "media_image",
+      "resize",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:resize",
+      "resize"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for resize"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_crop",
+    "path": [
+      "media_image",
+      "crop"
+    ],
+    "name": "media_image_crop",
+    "summary": "Performs crop operation for media_image resources",
+    "tags": [
+      "media_image",
+      "crop",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:crop",
+      "crop"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for crop"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_compress",
+    "path": [
+      "media_image",
+      "compress"
+    ],
+    "name": "media_image_compress",
+    "summary": "Performs compress operation for media_image resources",
+    "tags": [
+      "media_image",
+      "compress",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:compress",
+      "compress"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for compress"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_filter_blur",
+    "path": [
+      "media_image",
+      "filter_blur"
+    ],
+    "name": "media_image_filter_blur",
+    "summary": "Performs filter_blur operation for media_image resources",
+    "tags": [
+      "media_image",
+      "filter_blur",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:filter_blur",
+      "filter_blur"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for filter_blur"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_watermark",
+    "path": [
+      "media_image",
+      "watermark"
+    ],
+    "name": "media_image_watermark",
+    "summary": "Performs watermark operation for media_image resources",
+    "tags": [
+      "media_image",
+      "watermark",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:watermark",
+      "watermark"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for watermark"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_rotate",
+    "path": [
+      "media_image",
+      "rotate"
+    ],
+    "name": "media_image_rotate",
+    "summary": "Performs rotate operation for media_image resources",
+    "tags": [
+      "media_image",
+      "rotate",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:rotate",
+      "rotate"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for rotate"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_ocr",
+    "path": [
+      "media_image",
+      "ocr"
+    ],
+    "name": "media_image_ocr",
+    "summary": "Performs ocr operation for media_image resources",
+    "tags": [
+      "media_image",
+      "ocr",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:ocr",
+      "ocr"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for ocr"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_metadata_read",
+    "path": [
+      "media_image",
+      "metadata_read"
+    ],
+    "name": "media_image_metadata_read",
+    "summary": "Performs metadata_read operation for media_image resources",
+    "tags": [
+      "media_image",
+      "metadata_read",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:metadata_read",
+      "metadata_read"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for metadata_read"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_image_format_convert",
+    "path": [
+      "media_image",
+      "format_convert"
+    ],
+    "name": "media_image_format_convert",
+    "summary": "Performs format_convert operation for media_image resources",
+    "tags": [
+      "media_image",
+      "format_convert",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_image:format_convert",
+      "format_convert"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for format_convert"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_transcribe",
+    "path": [
+      "media_audio",
+      "transcribe"
+    ],
+    "name": "media_audio_transcribe",
+    "summary": "Performs transcribe operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "transcribe",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:transcribe",
+      "transcribe"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for transcribe"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_synthesize_speech",
+    "path": [
+      "media_audio",
+      "synthesize_speech"
+    ],
+    "name": "media_audio_synthesize_speech",
+    "summary": "Performs synthesize_speech operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "synthesize_speech",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:synthesize_speech",
+      "synthesize_speech"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for synthesize_speech"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_trim",
+    "path": [
+      "media_audio",
+      "trim"
+    ],
+    "name": "media_audio_trim",
+    "summary": "Performs trim operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "trim",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:trim",
+      "trim"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for trim"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_normalize",
+    "path": [
+      "media_audio",
+      "normalize"
+    ],
+    "name": "media_audio_normalize",
+    "summary": "Performs normalize operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "normalize",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:normalize",
+      "normalize"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for normalize"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_pitch_shift",
+    "path": [
+      "media_audio",
+      "pitch_shift"
+    ],
+    "name": "media_audio_pitch_shift",
+    "summary": "Performs pitch_shift operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "pitch_shift",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:pitch_shift",
+      "pitch_shift"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for pitch_shift"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_mix",
+    "path": [
+      "media_audio",
+      "mix"
+    ],
+    "name": "media_audio_mix",
+    "summary": "Performs mix operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "mix",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:mix",
+      "mix"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for mix"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_tempo_change",
+    "path": [
+      "media_audio",
+      "tempo_change"
+    ],
+    "name": "media_audio_tempo_change",
+    "summary": "Performs tempo_change operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "tempo_change",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:tempo_change",
+      "tempo_change"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for tempo_change"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_denoise",
+    "path": [
+      "media_audio",
+      "denoise"
+    ],
+    "name": "media_audio_denoise",
+    "summary": "Performs denoise operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "denoise",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:denoise",
+      "denoise"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for denoise"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_metadata",
+    "path": [
+      "media_audio",
+      "metadata"
+    ],
+    "name": "media_audio_metadata",
+    "summary": "Performs metadata operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "metadata",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:metadata",
+      "metadata"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for metadata"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "media_audio_encode",
+    "path": [
+      "media_audio",
+      "encode"
+    ],
+    "name": "media_audio_encode",
+    "summary": "Performs encode operation for media_audio resources",
+    "tags": [
+      "media_audio",
+      "encode",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "media_audio:encode",
+      "encode"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for encode"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_http_get",
+    "path": [
+      "network",
+      "http_get"
+    ],
+    "name": "network_http_get",
+    "summary": "Performs http_get operation for network resources",
+    "tags": [
+      "network",
+      "http_get",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:http_get",
+      "http_get"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for http_get"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_http_post",
+    "path": [
+      "network",
+      "http_post"
+    ],
+    "name": "network_http_post",
+    "summary": "Performs http_post operation for network resources",
+    "tags": [
+      "network",
+      "http_post",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:http_post",
+      "http_post"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "state_changing",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for http_post"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_dns_lookup",
+    "path": [
+      "network",
+      "dns_lookup"
+    ],
+    "name": "network_dns_lookup",
+    "summary": "Performs dns_lookup operation for network resources",
+    "tags": [
+      "network",
+      "dns_lookup",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:dns_lookup",
+      "dns_lookup"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for dns_lookup"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_ping",
+    "path": [
+      "network",
+      "ping"
+    ],
+    "name": "network_ping",
+    "summary": "Performs ping operation for network resources",
+    "tags": [
+      "network",
+      "ping",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:ping",
+      "ping"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for ping"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_traceroute",
+    "path": [
+      "network",
+      "traceroute"
+    ],
+    "name": "network_traceroute",
+    "summary": "Performs traceroute operation for network resources",
+    "tags": [
+      "network",
+      "traceroute",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:traceroute",
+      "traceroute"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for traceroute"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_port_scan",
+    "path": [
+      "network",
+      "port_scan"
+    ],
+    "name": "network_port_scan",
+    "summary": "Performs port_scan operation for network resources",
+    "tags": [
+      "network",
+      "port_scan",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:port_scan",
+      "port_scan"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for port_scan"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_whois",
+    "path": [
+      "network",
+      "whois"
+    ],
+    "name": "network_whois",
+    "summary": "Performs whois operation for network resources",
+    "tags": [
+      "network",
+      "whois",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:whois",
+      "whois"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for whois"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_ssl_inspect",
+    "path": [
+      "network",
+      "ssl_inspect"
+    ],
+    "name": "network_ssl_inspect",
+    "summary": "Performs ssl_inspect operation for network resources",
+    "tags": [
+      "network",
+      "ssl_inspect",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:ssl_inspect",
+      "ssl_inspect"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for ssl_inspect"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_bandwidth_test",
+    "path": [
+      "network",
+      "bandwidth_test"
+    ],
+    "name": "network_bandwidth_test",
+    "summary": "Performs bandwidth_test operation for network resources",
+    "tags": [
+      "network",
+      "bandwidth_test",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:bandwidth_test",
+      "bandwidth_test"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for bandwidth_test"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "network_download",
+    "path": [
+      "network",
+      "download"
+    ],
+    "name": "network_download",
+    "summary": "Performs download operation for network resources",
+    "tags": [
+      "network",
+      "download",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "network:download",
+      "download"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for download"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_docker_run",
+    "path": [
+      "container",
+      "docker_run"
+    ],
+    "name": "container_docker_run",
+    "summary": "Performs docker_run operation for container resources",
+    "tags": [
+      "container",
+      "docker_run",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:docker_run",
+      "docker_run"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for docker_run"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_docker_stop",
+    "path": [
+      "container",
+      "docker_stop"
+    ],
+    "name": "container_docker_stop",
+    "summary": "Performs docker_stop operation for container resources",
+    "tags": [
+      "container",
+      "docker_stop",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:docker_stop",
+      "docker_stop"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "destructive",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for docker_stop"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_docker_build",
+    "path": [
+      "container",
+      "docker_build"
+    ],
+    "name": "container_docker_build",
+    "summary": "Performs docker_build operation for container resources",
+    "tags": [
+      "container",
+      "docker_build",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:docker_build",
+      "docker_build"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for docker_build"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_docker_ps",
+    "path": [
+      "container",
+      "docker_ps"
+    ],
+    "name": "container_docker_ps",
+    "summary": "Performs docker_ps operation for container resources",
+    "tags": [
+      "container",
+      "docker_ps",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:docker_ps",
+      "docker_ps"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for docker_ps"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_docker_logs",
+    "path": [
+      "container",
+      "docker_logs"
+    ],
+    "name": "container_docker_logs",
+    "summary": "Performs docker_logs operation for container resources",
+    "tags": [
+      "container",
+      "docker_logs",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:docker_logs",
+      "docker_logs"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for docker_logs"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_docker_exec",
+    "path": [
+      "container",
+      "docker_exec"
+    ],
+    "name": "container_docker_exec",
+    "summary": "Performs docker_exec operation for container resources",
+    "tags": [
+      "container",
+      "docker_exec",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:docker_exec",
+      "docker_exec"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for docker_exec"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_k8s_apply",
+    "path": [
+      "container",
+      "k8s_apply"
+    ],
+    "name": "container_k8s_apply",
+    "summary": "Performs k8s_apply operation for container resources",
+    "tags": [
+      "container",
+      "k8s_apply",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:k8s_apply",
+      "k8s_apply"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for k8s_apply"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_k8s_get_pods",
+    "path": [
+      "container",
+      "k8s_get_pods"
+    ],
+    "name": "container_k8s_get_pods",
+    "summary": "Performs k8s_get_pods operation for container resources",
+    "tags": [
+      "container",
+      "k8s_get_pods",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:k8s_get_pods",
+      "k8s_get_pods"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for k8s_get_pods"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_k8s_delete",
+    "path": [
+      "container",
+      "k8s_delete"
+    ],
+    "name": "container_k8s_delete",
+    "summary": "Performs k8s_delete operation for container resources",
+    "tags": [
+      "container",
+      "k8s_delete",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:k8s_delete",
+      "k8s_delete"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "destructive",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for k8s_delete"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "container_k8s_logs",
+    "path": [
+      "container",
+      "k8s_logs"
+    ],
+    "name": "container_k8s_logs",
+    "summary": "Performs k8s_logs operation for container resources",
+    "tags": [
+      "container",
+      "k8s_logs",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "container:k8s_logs",
+      "k8s_logs"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for k8s_logs"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_s3_upload",
+    "path": [
+      "cloud_aws",
+      "s3_upload"
+    ],
+    "name": "cloud_aws_s3_upload",
+    "summary": "Performs s3_upload operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "s3_upload",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:s3_upload",
+      "s3_upload"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "state_changing",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for s3_upload"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_s3_download",
+    "path": [
+      "cloud_aws",
+      "s3_download"
+    ],
+    "name": "cloud_aws_s3_download",
+    "summary": "Performs s3_download operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "s3_download",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:s3_download",
+      "s3_download"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for s3_download"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_s3_list",
+    "path": [
+      "cloud_aws",
+      "s3_list"
+    ],
+    "name": "cloud_aws_s3_list",
+    "summary": "Performs s3_list operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "s3_list",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:s3_list",
+      "s3_list"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for s3_list"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_ec2_start",
+    "path": [
+      "cloud_aws",
+      "ec2_start"
+    ],
+    "name": "cloud_aws_ec2_start",
+    "summary": "Performs ec2_start operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "ec2_start",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:ec2_start",
+      "ec2_start"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for ec2_start"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_ec2_stop",
+    "path": [
+      "cloud_aws",
+      "ec2_stop"
+    ],
+    "name": "cloud_aws_ec2_stop",
+    "summary": "Performs ec2_stop operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "ec2_stop",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:ec2_stop",
+      "ec2_stop"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "destructive",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for ec2_stop"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_lambda_invoke",
+    "path": [
+      "cloud_aws",
+      "lambda_invoke"
+    ],
+    "name": "cloud_aws_lambda_invoke",
+    "summary": "Performs lambda_invoke operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "lambda_invoke",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:lambda_invoke",
+      "lambda_invoke"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for lambda_invoke"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_sqs_send",
+    "path": [
+      "cloud_aws",
+      "sqs_send"
+    ],
+    "name": "cloud_aws_sqs_send",
+    "summary": "Performs sqs_send operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "sqs_send",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:sqs_send",
+      "sqs_send"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for sqs_send"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_dynamo_query",
+    "path": [
+      "cloud_aws",
+      "dynamo_query"
+    ],
+    "name": "cloud_aws_dynamo_query",
+    "summary": "Performs dynamo_query operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "dynamo_query",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:dynamo_query",
+      "dynamo_query"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for dynamo_query"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_sns_publish",
+    "path": [
+      "cloud_aws",
+      "sns_publish"
+    ],
+    "name": "cloud_aws_sns_publish",
+    "summary": "Performs sns_publish operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "sns_publish",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:sns_publish",
+      "sns_publish"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for sns_publish"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "cloud_aws_cloudwatch_metrics",
+    "path": [
+      "cloud_aws",
+      "cloudwatch_metrics"
+    ],
+    "name": "cloud_aws_cloudwatch_metrics",
+    "summary": "Performs cloudwatch_metrics operation for cloud_aws resources",
+    "tags": [
+      "cloud_aws",
+      "cloudwatch_metrics",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "cloud_aws:cloudwatch_metrics",
+      "cloudwatch_metrics"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for cloudwatch_metrics"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_slack_send",
+    "path": [
+      "communication",
+      "slack_send"
+    ],
+    "name": "communication_slack_send",
+    "summary": "Performs slack_send operation for communication resources",
+    "tags": [
+      "communication",
+      "slack_send",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:slack_send",
+      "slack_send"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for slack_send"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_slack_read",
+    "path": [
+      "communication",
+      "slack_read"
+    ],
+    "name": "communication_slack_read",
+    "summary": "Performs slack_read operation for communication resources",
+    "tags": [
+      "communication",
+      "slack_read",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:slack_read",
+      "slack_read"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for slack_read"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_discord_webhook",
+    "path": [
+      "communication",
+      "discord_webhook"
+    ],
+    "name": "communication_discord_webhook",
+    "summary": "Performs discord_webhook operation for communication resources",
+    "tags": [
+      "communication",
+      "discord_webhook",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:discord_webhook",
+      "discord_webhook"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for discord_webhook"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_email_smtp",
+    "path": [
+      "communication",
+      "email_smtp"
+    ],
+    "name": "communication_email_smtp",
+    "summary": "Performs email_smtp operation for communication resources",
+    "tags": [
+      "communication",
+      "email_smtp",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:email_smtp",
+      "email_smtp"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for email_smtp"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_email_imap",
+    "path": [
+      "communication",
+      "email_imap"
+    ],
+    "name": "communication_email_imap",
+    "summary": "Performs email_imap operation for communication resources",
+    "tags": [
+      "communication",
+      "email_imap",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:email_imap",
+      "email_imap"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for email_imap"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_telegram_send",
+    "path": [
+      "communication",
+      "telegram_send"
+    ],
+    "name": "communication_telegram_send",
+    "summary": "Performs telegram_send operation for communication resources",
+    "tags": [
+      "communication",
+      "telegram_send",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:telegram_send",
+      "telegram_send"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for telegram_send"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_teams_notify",
+    "path": [
+      "communication",
+      "teams_notify"
+    ],
+    "name": "communication_teams_notify",
+    "summary": "Performs teams_notify operation for communication resources",
+    "tags": [
+      "communication",
+      "teams_notify",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:teams_notify",
+      "teams_notify"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for teams_notify"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_sms_twilio",
+    "path": [
+      "communication",
+      "sms_twilio"
+    ],
+    "name": "communication_sms_twilio",
+    "summary": "Performs sms_twilio operation for communication resources",
+    "tags": [
+      "communication",
+      "sms_twilio",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:sms_twilio",
+      "sms_twilio"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for sms_twilio"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_pagerduty_alert",
+    "path": [
+      "communication",
+      "pagerduty_alert"
+    ],
+    "name": "communication_pagerduty_alert",
+    "summary": "Performs pagerduty_alert operation for communication resources",
+    "tags": [
+      "communication",
+      "pagerduty_alert",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:pagerduty_alert",
+      "pagerduty_alert"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for pagerduty_alert"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "communication_webhook_trigger",
+    "path": [
+      "communication",
+      "webhook_trigger"
+    ],
+    "name": "communication_webhook_trigger",
+    "summary": "Performs webhook_trigger operation for communication resources",
+    "tags": [
+      "communication",
+      "webhook_trigger",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "communication:webhook_trigger",
+      "webhook_trigger"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for webhook_trigger"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_hash_sha256",
+    "path": [
+      "security",
+      "hash_sha256"
+    ],
+    "name": "security_hash_sha256",
+    "summary": "Performs hash_sha256 operation for security resources",
+    "tags": [
+      "security",
+      "hash_sha256",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:hash_sha256",
+      "hash_sha256"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for hash_sha256"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_jwt_decode",
+    "path": [
+      "security",
+      "jwt_decode"
+    ],
+    "name": "security_jwt_decode",
+    "summary": "Performs jwt_decode operation for security resources",
+    "tags": [
+      "security",
+      "jwt_decode",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:jwt_decode",
+      "jwt_decode"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for jwt_decode"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_jwt_sign",
+    "path": [
+      "security",
+      "jwt_sign"
+    ],
+    "name": "security_jwt_sign",
+    "summary": "Performs jwt_sign operation for security resources",
+    "tags": [
+      "security",
+      "jwt_sign",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:jwt_sign",
+      "jwt_sign"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for jwt_sign"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_encrypt_aes",
+    "path": [
+      "security",
+      "encrypt_aes"
+    ],
+    "name": "security_encrypt_aes",
+    "summary": "Performs encrypt_aes operation for security resources",
+    "tags": [
+      "security",
+      "encrypt_aes",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:encrypt_aes",
+      "encrypt_aes"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for encrypt_aes"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_decrypt_aes",
+    "path": [
+      "security",
+      "decrypt_aes"
+    ],
+    "name": "security_decrypt_aes",
+    "summary": "Performs decrypt_aes operation for security resources",
+    "tags": [
+      "security",
+      "decrypt_aes",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:decrypt_aes",
+      "decrypt_aes"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for decrypt_aes"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_secret_scan",
+    "path": [
+      "security",
+      "secret_scan"
+    ],
+    "name": "security_secret_scan",
+    "summary": "Performs secret_scan operation for security resources",
+    "tags": [
+      "security",
+      "secret_scan",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:secret_scan",
+      "secret_scan"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for secret_scan"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_vulnerability_audit",
+    "path": [
+      "security",
+      "vulnerability_audit"
+    ],
+    "name": "security_vulnerability_audit",
+    "summary": "Performs vulnerability_audit operation for security resources",
+    "tags": [
+      "security",
+      "vulnerability_audit",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:vulnerability_audit",
+      "vulnerability_audit"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for vulnerability_audit"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_ssh_keygen",
+    "path": [
+      "security",
+      "ssh_keygen"
+    ],
+    "name": "security_ssh_keygen",
+    "summary": "Performs ssh_keygen operation for security resources",
+    "tags": [
+      "security",
+      "ssh_keygen",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:ssh_keygen",
+      "ssh_keygen"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for ssh_keygen"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_certificate_generate",
+    "path": [
+      "security",
+      "certificate_generate"
+    ],
+    "name": "security_certificate_generate",
+    "summary": "Performs certificate_generate operation for security resources",
+    "tags": [
+      "security",
+      "certificate_generate",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:certificate_generate",
+      "certificate_generate"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for certificate_generate"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  },
+  {
+    "id": "security_firewall_rule",
+    "path": [
+      "security",
+      "firewall_rule"
+    ],
+    "name": "security_firewall_rule",
+    "summary": "Performs firewall_rule operation for security resources",
+    "tags": [
+      "security",
+      "firewall_rule",
+      "edge",
+      "tool"
+    ],
+    "aliases": [
+      "security:firewall_rule",
+      "firewall_rule"
+    ],
+    "backend_ref": {
+      "kind": "internal_stub"
+    },
+    "risk_level": "readonly",
+    "version": "1.0.0",
+    "schema_hash": "",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "string",
+          "description": "Target for firewall_rule"
+        },
+        "options": {
+          "type": "object",
+          "description": "Optional configuration parameters"
+        }
+      },
+      "required": [
+        "target"
+      ]
+    }
+  }
+]
