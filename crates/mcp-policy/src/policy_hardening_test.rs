@@ -161,7 +161,7 @@ mod tests {
             "token=[REDACTED_JWT]"
         );
 
-        let google = "AIzaSyDaGmWKa4JsXZ-HjGw7ISLn_3namBGewQe";
+        let google = format!("{}{}", "AIza", "0".repeat(35));
         assert_eq!(
             redact_string_value(&format!("key={google}")),
             "key=[REDACTED_GOOGLE_KEY]"

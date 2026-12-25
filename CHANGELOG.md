@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.22] - 2026-12-25
+
+### Fixed
+- Built the synthetic Google API key fixture in `test_extended_secret_redaction_patterns` (`crates/mcp-policy/src/policy_hardening_test.rs`) dynamically instead of embedding a key-shaped string literal, clearing GitHub secret scanning alert #1.
+
 ## [0.1.21] - 2026-12-25
 
 ### Security
