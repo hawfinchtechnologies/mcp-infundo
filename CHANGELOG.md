@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.21] - 2026-12-25
+
+### Security
+- Extended `redact_string_value` in `crates/mcp-policy/src/redact.rs` to detect JWTs (`eyJ...` 3-segment base64url), Google API keys (`AIza` + 35 chars), and Slack `xoxa-` / `xoxr-` / `xoxs-` tokens, with unit tests covering positive and negative cases (#11).
+- Added a startup warning on non-Unix platforms (including Windows) in `check_manifest_permissions` (`crates/mcp-registry/src/loader.rs`) and documented the manual ACL requirement in `SECURITY.md` and `docs/THREAT_MODEL.md` (#16).
+
 ## [0.1.20] - 2026-12-20
 
 ### Added

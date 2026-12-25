@@ -64,8 +64,10 @@ pub fn redact_string_value(input: &str) -> String {
             }
         }
 
-        // 2. sk-... or ghp_... or gho_... or xoxb-... keys
-        for prefix in &["sk-", "ghp_", "gho_", "xoxb-", "xoxp-"] {
+        // 2. sk-... or ghp_... or gho_... or xox{a,b,p,r,s}-... keys
+        for prefix in &[
+            "sk-", "ghp_", "gho_", "xoxa-", "xoxb-", "xoxp-", "xoxr-", "xoxs-",
+        ] {
             if rem.starts_with(prefix) {
                 let tok_len = rem
                     .find(|c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-')
@@ -84,7 +86,26 @@ pub fn redact_string_value(input: &str) -> String {
             continue;
         }
 
-        // 3. AWS Access Key ID: AKIA / ASIA followed by 16 uppercase alphanumeric chars
+        // 3. Google API key: AIza followed by 35 URL-safe base64 chars (39 chars total)
+        if rem.starts_with("AIza")
+            && rem.len() >= 39
+            && rem.as_bytes()[..39]
+                .iter()
+                .all(|&b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')
+        {
+            out.push_str("[REDACTED_GOOGLE_KEY]");
+            i += 39;
+            continue;
+        }
+
+        // 4. JWT: three dot-separated base64url segments starting with `eyJ`
+        if let Some(jwt_len) = match_jwt_prefix(rem) {
+            out.push_str("[REDACTED_JWT]");
+            i += jwt_len;
+            continue;
+        }
+
+        // 5. AWS Access Key ID: AKIA / ASIA followed by 16 uppercase alphanumeric chars
         if (rem.starts_with("AKIA") || rem.starts_with("ASIA"))
             && rem.chars().take(20).count() == 20
             && rem
@@ -103,6 +124,37 @@ pub fn redact_string_value(input: &str) -> String {
     }
 
     out
+}
+
+fn is_b64url(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || b == b'-' || b == b'_'
+}
+
+/// Returns the byte length of a 3-segment JWT starting at `s` (`eyJ... . ... . ...`), if present.
+fn match_jwt_prefix(s: &str) -> Option<usize> {
+    if !s.starts_with("eyJ") {
+        return None;
+    }
+    let bytes = s.as_bytes();
+    let seg1 = bytes.iter().take_while(|&&b| is_b64url(b)).count();
+    if seg1 < 8 || bytes.get(seg1) != Some(&b'.') {
+        return None;
+    }
+    let after1 = &bytes[seg1 + 1..];
+    let seg2 = after1.iter().take_while(|&&b| is_b64url(b)).count();
+    if seg2 < 8 || after1.get(seg2) != Some(&b'.') {
+        return None;
+    }
+    let after2 = &after1[seg2 + 1..];
+    let seg3 = after2.iter().take_while(|&&b| is_b64url(b)).count();
+    if seg3 < 8 {
+        return None;
+    }
+    // Reject if immediately followed by a 4th dot-separated segment or extra token chars
+    if after2.get(seg3) == Some(&b'.') {
+        return None;
+    }
+    Some(seg1 + 1 + seg2 + 1 + seg3)
 }
 
 /// Escapes occurrences of `tag` (ASCII case-insensitive) by replacing the leading `<` with `&lt;`.

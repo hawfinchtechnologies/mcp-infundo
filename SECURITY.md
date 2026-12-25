@@ -43,6 +43,7 @@ Any bypass of the following mechanisms is treated as a high-severity security de
    - Shells and command wrappers (`sh`, `bash`, `zsh`, `dash`, `fish`, `cmd`, `powershell`, `pwsh`, `env`, `sudo`, `su`, `nohup`, `xargs`, `strace`, `lldb`, `gdb`) and inline-code execution flags (`-c`, `-e`, `--eval`, `--exec`) are permanently blocked even if explicitly listed in `MCP_ALLOWED_COMMANDS`.
 2. **Manifest Integrity & Anti-Rug-Pull Pinning (`mcp-registry`)**
    - On Unix platforms, startup refuses any manifest file that is group- or world-writable (`mode & 0o022 != 0`).
+   - On non-Unix platforms (including Windows), OS-level permission checks are not enforced automatically; startup logs a warning and operators must restrict manifest/config ACLs manually.
    - Tool definitions with a `schema_hash` field are verified against their canonical SHA-256 digest (`name`, `summary`, `risk_level`, `input_schema`, `backend`) prior to registration. Setting `MCP_REQUIRE_SCHEMA_HASH=1` rejects any unpinned tool.
 3. **Least-Privilege Risk Ceiling & Rate Limiting (`mcp-policy`)**
    - Default maximum risk tier is `readonly` (`MCP_MAX_RISK_LEVEL`). Tools marked `state_changing`, `destructive`, or `critical` are blocked unless explicitly authorized by operator configuration.
@@ -51,5 +52,5 @@ Any bypass of the following mechanisms is treated as a high-severity security de
    - Child `stdio` workers spawn with `env_clear()`, inheriting only safe system variables (`PATH`, `HOME`, `USER`, `LANG`, `LC_ALL`, `TERM`, `TMPDIR`, `NODE_PATH`) plus explicit `env` keys declared in the verified manifest.
    - Both client `stdin` and child `stdout` enforce a hard **16 MB** line cap (`read_bounded_line`) prior to JSON deserialization.
 5. **Secret Redaction & Indirect Prompt-Injection Containment (`mcp-policy`)**
-   - Tool outputs are truncated to a **4 KB** context budget, recursively scrubbed for sensitive keys and secret patterns (`sk-`, `ghp_`, `AKIA`, `Bearer`, PEM private keys), and wrapped in `<untrusted_tool_output>` delimiters with closing-tag breakout neutralization.
+   - Tool outputs are truncated to a **4 KB** context budget, recursively scrubbed for sensitive keys and secret patterns (`sk-`, `ghp_`, `gho_`, `xox{a,b,p,r,s}-`, `AIza`, `AKIA`/`ASIA`, JWTs, `Bearer`, PEM private keys), and wrapped in `<untrusted_tool_output>` delimiters with closing-tag breakout neutralization.
    - Structured `mcp_audit` log events never log raw tool arguments or raw tool outputs at `INFO` level.

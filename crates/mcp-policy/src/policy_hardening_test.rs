@@ -149,4 +149,46 @@ mod tests {
             "file $ref must not be loaded, got: {msg}"
         );
     }
+
+    #[test]
+    fn test_extended_secret_redaction_patterns() {
+        use crate::redact_string_value;
+
+        // Positive cases: synthetic values only
+        let jwt = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+        assert_eq!(
+            redact_string_value(&format!("token={jwt}")),
+            "token=[REDACTED_JWT]"
+        );
+
+        let google = "AIzaSyDaGmWKa4JsXZ-HjGw7ISLn_3namBGewQe";
+        assert_eq!(
+            redact_string_value(&format!("key={google}")),
+            "key=[REDACTED_GOOGLE_KEY]"
+        );
+
+        for prefix in &["xoxa-", "xoxr-", "xoxs-"] {
+            let fake = format!("{prefix}1234567890-abcdef");
+            assert_eq!(
+                redact_string_value(&fake),
+                "[REDACTED_KEY]",
+                "expected redaction for {prefix}"
+            );
+        }
+
+        // Negative cases: must remain untouched
+        for safe in &[
+            "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0", // only 2 segments
+            "eyJshort",                                         // too short
+            "AIzaShort",                                        // too short for Google API key
+            "xoxa-short",                                       // too short
+            "plain text with https://example.com/a.b.c",        // regular prose / URL
+        ] {
+            assert_eq!(
+                redact_string_value(safe),
+                *safe,
+                "unexpected redaction for {safe}"
+            );
+        }
+    }
 }

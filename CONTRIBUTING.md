@@ -26,7 +26,7 @@ Thank you for your interest in contributing to **`mcp-infundo`**! We welcome bug
 # 1. Build the entire workspace
 cargo build --workspace
 
-# 2. Run all unit, policy, and stdio integration tests (50 tests)
+# 2. Run all unit, policy, and stdio integration tests (51 tests)
 cargo test --workspace --locked
 
 # 3. Check formatting and strict Clippy lints

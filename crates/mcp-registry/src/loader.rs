@@ -27,6 +27,13 @@ pub fn check_manifest_permissions(_path: &Path) -> Result<(), RegistryError> {
             ));
         }
     }
+    #[cfg(not(unix))]
+    {
+        tracing::warn!(
+            path = %_path.display(),
+            "Manifest/config file permission checks are not enforced on this platform; restrict file ACLs manually."
+        );
+    }
     Ok(())
 }
 
