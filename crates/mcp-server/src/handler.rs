@@ -114,6 +114,10 @@ impl Handler {
                         "server_id": {
                             "type": "string",
                             "description": "Optional server ID to refresh. If omitted, all servers are refreshed."
+                        },
+                        "restart_workers": {
+                            "type": "boolean",
+                            "description": "If true, evict and respawn pooled child workers before re-probing (default: false)."
                         }
                     }
                 }
@@ -229,8 +233,13 @@ impl Handler {
                             .to_string(),
                     );
                 }
+                let server_id = arguments.get("server_id").and_then(Value::as_str);
+                let restart_workers = arguments
+                    .get("restart_workers")
+                    .and_then(Value::as_bool)
+                    .unwrap_or(false);
                 match &self.discovery_manager {
-                    Some(mgr) => match mgr.refresh().await {
+                    Some(mgr) => match mgr.refresh_with_options(restart_workers, server_id).await {
                         Ok(summary) => {
                             let text = serde_json::to_string_pretty(&summary).unwrap_or_default();
                             JsonRpcResponse::success(

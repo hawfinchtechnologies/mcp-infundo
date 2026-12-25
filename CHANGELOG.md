@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.23] - 2026-12-26
+
+### Fixed
+- **Process-Group Cleanup (`mcp-dispatch`):** `PooledWorker::terminate` and `Drop` now send `SIGKILL` to the entire child process group (`-pgid`) on Unix before reaping the worker, ensuring grandchild processes (e.g., `node`/`python` servers launched via `npx`/`uvx`) are terminated cleanly on eviction, timeout, or shutdown. Regression test: `test_evict_kills_grandchild_process_group`.
+
+### Added
+- **Force-Restart Workers on `SIGHUP` and `refresh_tools` (`mcp-server`):** Added `DiscoveryManager::refresh_with_options(restart_workers, target_server)`. `SIGHUP` now force-restarts pooled workers even when `command`/`args`/`env` are unchanged, and `refresh_tools` now wires `server_id` and accepts `restart_workers: true`. Regression test: `test_refresh_with_restart_workers_respawns_unchanged_server`.
+
 ## [0.1.22] - 2026-12-25
 
 ### Fixed

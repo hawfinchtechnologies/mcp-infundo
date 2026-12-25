@@ -89,3 +89,59 @@ async fn test_dynamic_config_hot_reload_and_eviction() {
     let _ = std::fs::remove_file(&config_path);
     let _ = std::fs::remove_file(&script_path);
 }
+
+#[tokio::test]
+async fn test_refresh_with_restart_workers_respawns_unchanged_server() {
+    let script_path = create_mock_child_script("mcp_restart_worker_test.py");
+    let config_path = std::env::temp_dir().join("mcp_restart_worker_config.json");
+    let config = format!(
+        r#"{{
+            "mcpServers": {{
+                "srv": {{
+                    "command": "python3",
+                    "args": ["{}"]
+                }}
+            }}
+        }}"#,
+        script_path.display()
+    );
+    create_config_file(&config_path, &config);
+
+    let registry = Arc::new(RwLock::new(Registry::new()));
+    let policy = PolicyEngine::new().with_allowed_commands(["python3"]);
+    let dispatcher = Arc::new(Dispatcher::new(policy));
+    let manager = DiscoveryManager::new(
+        Arc::clone(&registry),
+        Arc::clone(&dispatcher),
+        Some(config_path.clone()),
+        vec![],
+    );
+
+    manager.refresh().await.unwrap();
+    let pids_initial = dispatcher.stdio_pool().active_pids().await;
+    assert_eq!(pids_initial.len(), 1);
+    let initial_pid = pids_initial[0];
+
+    // Regular refresh keeps warm worker when config is unchanged
+    manager.refresh_with_options(false, None).await.unwrap();
+    assert_eq!(
+        dispatcher.stdio_pool().active_pids().await,
+        vec![initial_pid]
+    );
+
+    // Force-restart refresh evicts and respawns the worker with a new PID
+    manager
+        .refresh_with_options(true, Some("srv"))
+        .await
+        .unwrap();
+    let pids_after = dispatcher.stdio_pool().active_pids().await;
+    assert_eq!(pids_after.len(), 1);
+    assert_ne!(
+        pids_after[0], initial_pid,
+        "restart_workers=true must respawn the pooled worker"
+    );
+
+    dispatcher.shutdown().await;
+    let _ = std::fs::remove_file(&config_path);
+    let _ = std::fs::remove_file(&script_path);
+}

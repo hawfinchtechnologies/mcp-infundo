@@ -52,6 +52,15 @@ impl DiscoveryManager {
     /// Triggers discovery across configured downstream MCP servers.
     /// Serialized by a single-flight mutex.
     pub async fn refresh(&self) -> Result<DiscoverySummary, String> {
+        self.refresh_with_options(false, None).await
+    }
+
+    /// Triggers discovery, optionally force-restarting pooled workers (all or one `target_server`).
+    pub async fn refresh_with_options(
+        &self,
+        restart_workers: bool,
+        target_server: Option<&str>,
+    ) -> Result<DiscoverySummary, String> {
         let _guard = self.single_flight.lock().await;
         let start = Instant::now();
 
@@ -84,15 +93,18 @@ impl DiscoveryManager {
             let mut previous_servers = self.last_servers.lock().unwrap_or_else(|p| p.into_inner());
             let mut evict_list = Vec::new();
             for (old_id, old_cfg) in previous_servers.iter() {
-                let should_evict = match config_file.servers.get(old_id) {
-                    Some(new_cfg) => {
-                        new_cfg.disabled
-                            || new_cfg.command != old_cfg.command
-                            || new_cfg.args != old_cfg.args
-                            || new_cfg.env != old_cfg.env
-                    }
-                    None => true,
-                };
+                let force_this =
+                    restart_workers && target_server.map(|t| t == old_id).unwrap_or(true);
+                let should_evict = force_this
+                    || match config_file.servers.get(old_id) {
+                        Some(new_cfg) => {
+                            new_cfg.disabled
+                                || new_cfg.command != old_cfg.command
+                                || new_cfg.args != old_cfg.args
+                                || new_cfg.env != old_cfg.env
+                        }
+                        None => true,
+                    };
 
                 if should_evict {
                     evict_list.push((old_id.clone(), old_cfg.clone()));
@@ -315,8 +327,8 @@ impl DiscoveryManager {
             tokio::spawn(async move {
                 if let Ok(mut stream) = signal(SignalKind::hangup()) {
                     while stream.recv().await.is_some() {
-                        info!("Received SIGHUP signal; triggering MCP dynamic tool refresh");
-                        if let Err(e) = self.refresh().await {
+                        info!("Received SIGHUP signal; restarting pooled workers and refreshing tools");
+                        if let Err(e) = self.refresh_with_options(true, None).await {
                             error!(error = %e, "SIGHUP-triggered refresh failed");
                         }
                     }

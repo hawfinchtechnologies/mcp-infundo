@@ -254,7 +254,39 @@ impl PooledWorker {
     pub(crate) async fn terminate(&self) {
         self.alive.store(false, Ordering::SeqCst);
         let mut child = self.child.lock().await;
+        #[cfg(unix)]
+        if let Some(pid) = child.id() {
+            kill_process_group(pid);
+        }
         let _ = child.kill().await;
         let _ = child.wait().await;
+    }
+}
+
+#[cfg(unix)]
+fn kill_process_group(pid: u32) {
+    if let Ok(pgid) = i32::try_from(pid) {
+        if pgid > 1 {
+            extern "C" {
+                fn kill(pid: i32, sig: i32) -> i32;
+            }
+            const SIGKILL: i32 = 9;
+            // Safe: each worker was spawned with `process_group(0)` so `pgid == pid`,
+            // and `child.id()` only returns `Some` before the child has been reaped.
+            unsafe {
+                let _ = kill(-pgid, SIGKILL);
+            }
+        }
+    }
+}
+
+impl Drop for PooledWorker {
+    fn drop(&mut self) {
+        #[cfg(unix)]
+        if let Ok(child) = self.child.try_lock() {
+            if let Some(pid) = child.id() {
+                kill_process_group(pid);
+            }
+        }
     }
 }

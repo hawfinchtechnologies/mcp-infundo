@@ -205,4 +205,79 @@ for line in sys.stdin:
             "Control characters should be stripped"
         );
     }
+
+    #[cfg(unix)]
+    #[tokio::test]
+    async fn test_evict_kills_grandchild_process_group() {
+        let script = r#"
+import sys, json, subprocess
+
+grandchild = None
+for line in sys.stdin:
+    line = line.strip()
+    if not line:
+        continue
+    req = json.loads(line)
+    m, rid = req.get("method", ""), req.get("id")
+    if m == "initialize":
+        print(json.dumps({"jsonrpc": "2.0", "id": rid, "result": {"protocolVersion": "2024-11-05"}}), flush=True)
+    elif m == "tools/call":
+        if grandchild is None:
+            grandchild = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"])
+        print(json.dumps({"jsonrpc": "2.0", "id": rid, "result": {"grandchild_pid": grandchild.pid}}), flush=True)
+"#;
+        let script_path = std::env::temp_dir().join("mcp_pgid_grandchild_test.py");
+        std::fs::write(&script_path, script).unwrap();
+
+        let adapter = StdioChildAdapter::default();
+        let cmd = "python3".to_string();
+        let args = vec![script_path.to_string_lossy().to_string()];
+        let tool = ToolNode {
+            id: "pgid_tool".into(),
+            path: vec![],
+            name: "pgid_tool".into(),
+            summary: String::new(),
+            tags: vec![],
+            aliases: vec![],
+            backend_ref: BackendRef::Stdio {
+                command: cmd.clone(),
+                args: args.clone(),
+                env: vec![],
+            },
+            risk_level: RiskLevel::Readonly,
+            version: "1".into(),
+            schema_hash: String::new(),
+            input_schema: json!({ "type": "object" }),
+            remote_name: None,
+        };
+
+        let res = adapter.execute(&tool, &json!({})).await.unwrap();
+        let gpid = res["grandchild_pid"].as_i64().unwrap() as i32;
+        assert!(gpid > 1);
+
+        extern "C" {
+            fn kill(pid: i32, sig: i32) -> i32;
+        }
+        assert_eq!(
+            unsafe { kill(gpid, 0) },
+            0,
+            "grandchild should be alive before eviction"
+        );
+
+        adapter.evict(&(cmd, args, vec![])).await;
+
+        let mut gone = false;
+        for _ in 0..40 {
+            if unsafe { kill(gpid, 0) } != 0 {
+                gone = true;
+                break;
+            }
+            tokio::time::sleep(std::time::Duration::from_millis(25)).await;
+        }
+        let _ = std::fs::remove_file(&script_path);
+        assert!(
+            gone,
+            "grandchild process {gpid} must be terminated when worker is evicted"
+        );
+    }
 }
