@@ -35,6 +35,7 @@ mod tests {
                     "required": ["a", "b"]
                 }),
                 remote_name: None,
+                max_output_bytes: None,
             })
             .unwrap();
 

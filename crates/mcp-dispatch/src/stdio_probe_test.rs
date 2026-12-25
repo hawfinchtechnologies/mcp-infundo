@@ -72,6 +72,7 @@ for line in sys.stdin:
             schema_hash: String::new(),
             input_schema: json!({ "type": "object" }),
             remote_name: Some("calc_sqrt".into()),
+            max_output_bytes: None,
         };
 
         let exec_res = adapter
@@ -249,6 +250,7 @@ for line in sys.stdin:
             schema_hash: String::new(),
             input_schema: json!({ "type": "object" }),
             remote_name: None,
+            max_output_bytes: None,
         };
 
         let res = adapter.execute(&tool, &json!({})).await.unwrap();

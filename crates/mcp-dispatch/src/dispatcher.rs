@@ -228,7 +228,7 @@ impl Dispatcher {
             }
         };
 
-        let (shaped_data, truncated) = self.policy.shape_output(&raw);
+        let (shaped_data, truncated) = self.policy.shape_output_for_tool(tool, &raw);
         info!(
             target: "mcp_audit",
             tool_id = %tool.id,

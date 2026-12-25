@@ -28,6 +28,8 @@ mod tests {
             risk_overrides: HashMap::new(),
             trust_annotations: false,
             category: None,
+            default_max_output_bytes: None,
+            max_output_bytes_overrides: HashMap::new(),
         };
         assert_eq!(
             policy.resolve_discovered_tool_risk(&untrusted_cfg, &tool),
@@ -190,5 +192,68 @@ mod tests {
                 "unexpected redaction for {safe}"
             );
         }
+    }
+
+    #[test]
+    fn test_configurable_and_per_tool_max_output_bytes() {
+        use crate::{parse_max_output_bytes, DEFAULT_MAX_OUTPUT_BYTES};
+        use mcp_core::{BackendRef, ServerConfigFile, ToolNode};
+
+        assert_eq!(parse_max_output_bytes(None), DEFAULT_MAX_OUTPUT_BYTES);
+        assert_eq!(parse_max_output_bytes(Some("")), DEFAULT_MAX_OUTPUT_BYTES);
+        assert_eq!(parse_max_output_bytes(Some("0")), DEFAULT_MAX_OUTPUT_BYTES);
+        assert_eq!(
+            parse_max_output_bytes(Some("not-a-number")),
+            DEFAULT_MAX_OUTPUT_BYTES
+        );
+        assert_eq!(parse_max_output_bytes(Some("16384")), 16384);
+
+        let policy = PolicyEngine::new();
+        assert_eq!(
+            policy.effective_max_output_bytes(None),
+            DEFAULT_MAX_OUTPUT_BYTES
+        );
+        assert_eq!(
+            policy.effective_max_output_bytes(Some(0)),
+            DEFAULT_MAX_OUTPUT_BYTES
+        );
+
+        // Config-level override applies when tool has no per-tool cap
+        policy.apply_server_config(&ServerConfigFile {
+            max_output_bytes: Some(8192),
+            ..Default::default()
+        });
+        assert_eq!(policy.effective_max_output_bytes(None), 8192);
+        // Per-tool override takes precedence over config and global defaults
+        assert_eq!(policy.effective_max_output_bytes(Some(32768)), 32768);
+
+        let big_payload = json!("x".repeat(6000));
+        let mut tool = ToolNode {
+            id: "read_file".into(),
+            path: vec!["fs".into()],
+            name: "read_file".into(),
+            summary: "read".into(),
+            tags: vec![],
+            aliases: vec![],
+            backend_ref: BackendRef::InternalStub,
+            risk_level: RiskLevel::Readonly,
+            version: "1".into(),
+            schema_hash: String::new(),
+            input_schema: json!({ "type": "object" }),
+            remote_name: None,
+            max_output_bytes: Some(2048),
+        };
+        let (_, truncated_small) = policy.shape_output_for_tool(&tool, &big_payload);
+        assert!(
+            truncated_small,
+            "per-tool cap of 2048 should truncate 6000B"
+        );
+
+        tool.max_output_bytes = Some(16384);
+        let (_, truncated_large) = policy.shape_output_for_tool(&tool, &big_payload);
+        assert!(
+            !truncated_large,
+            "per-tool cap of 16384 should allow 6000B untruncated"
+        );
     }
 }

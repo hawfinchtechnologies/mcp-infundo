@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.24] - 2026-12-26
+
+### Added
+- **Configurable & Per-Tool Output Caps (#10):**
+  - Added `MCP_MAX_OUTPUT_BYTES` environment variable (defaults to `4096`; invalid or `0` values fall back to `4096`) and optional top-level `max_output_bytes` in `ServerConfigFile`.
+  - Added optional per-tool `max_output_bytes` on `ToolNode` (static manifests) and `default_max_output_bytes` / `max_output_bytes_overrides` on `ChildServerConfig` (dynamic discovery), taking precedence over the global cap so read/list tools can return larger responses while keeping small tools bounded.
+  - Added `PolicyEngine::shape_output_for_tool` (wired into `Dispatcher`) and regression test `test_configurable_and_per_tool_max_output_bytes`.
+
 ## [0.1.23] - 2026-12-26
 
 ### Fixed

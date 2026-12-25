@@ -366,7 +366,7 @@ dependencies = [
 
 [[package]]
 name = "mcp-core"
-version = "0.1.23"
+version = "0.1.24"
 dependencies = [
  "serde",
  "serde_json",
@@ -377,7 +377,7 @@ dependencies = [
 
 [[package]]
 name = "mcp-dispatch"
-version = "0.1.23"
+version = "0.1.24"
 dependencies = [
  "async-trait",
  "mcp-core",
@@ -391,7 +391,7 @@ dependencies = [
 
 [[package]]
 name = "mcp-policy"
-version = "0.1.23"
+version = "0.1.24"
 dependencies = [
  "jsonschema",
  "mcp-core",
@@ -403,7 +403,7 @@ dependencies = [
 
 [[package]]
 name = "mcp-registry"
-version = "0.1.23"
+version = "0.1.24"
 dependencies = [
  "hex",
  "mcp-core",
@@ -416,7 +416,7 @@ dependencies = [
 
 [[package]]
 name = "mcp-server"
-version = "0.1.23"
+version = "0.1.24"
 dependencies = [
  "mcp-core",
  "mcp-dispatch",

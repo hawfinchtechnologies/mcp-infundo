@@ -19,6 +19,8 @@ pub struct ToolNode {
     pub input_schema: Value,
     #[serde(default)]
     pub remote_name: Option<String>,
+    #[serde(default)]
+    pub max_output_bytes: Option<usize>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

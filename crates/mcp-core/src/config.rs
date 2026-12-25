@@ -5,7 +5,7 @@ use std::collections::HashMap;
 use crate::error::CoreError;
 use crate::risk::RiskLevel;
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ChildServerConfig {
     pub command: String,
     #[serde(default)]
@@ -22,6 +22,10 @@ pub struct ChildServerConfig {
     pub trust_annotations: bool,
     #[serde(default)]
     pub category: Option<Vec<String>>,
+    #[serde(default)]
+    pub default_max_output_bytes: Option<usize>,
+    #[serde(default)]
+    pub max_output_bytes_overrides: HashMap<String, usize>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
@@ -32,6 +36,8 @@ pub struct ServerConfigFile {
     pub allowed_commands: Option<Vec<String>>,
     #[serde(default)]
     pub max_risk_level: Option<RiskLevel>,
+    #[serde(default)]
+    pub max_output_bytes: Option<usize>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]

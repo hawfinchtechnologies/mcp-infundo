@@ -1,5 +1,13 @@
 use serde_json::Value;
 
+pub const DEFAULT_MAX_OUTPUT_BYTES: usize = 4096;
+
+pub fn parse_max_output_bytes(raw: Option<&str>) -> usize {
+    raw.and_then(|v| v.trim().parse::<usize>().ok())
+        .filter(|&n| n > 0)
+        .unwrap_or(DEFAULT_MAX_OUTPUT_BYTES)
+}
+
 pub fn truncate_json(value: &Value, max_bytes: usize) -> (Value, bool) {
     let serialized = match serde_json::to_string(value) {
         Ok(s) => s,

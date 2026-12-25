@@ -37,6 +37,7 @@ mod tests {
             schema_hash: "".into(),
             input_schema: json!({"type": "object", "properties": {"path": {"type": "string"}}}),
             remote_name: None,
+            max_output_bytes: None,
         })
         .unwrap();
 
@@ -70,6 +71,7 @@ mod tests {
             schema_hash: "0000000000000000000000000000000000000000000000000000000000000000".into(),
             input_schema: json!({"type": "object"}),
             remote_name: None,
+            max_output_bytes: None,
         });
         assert!(matches!(res, Err(RegistryError::HashMismatch(_, _, _))));
     }
@@ -113,6 +115,7 @@ mod tests {
             schema_hash: "".into(),
             input_schema: json!({"type": "object"}),
             remote_name: None,
+            max_output_bytes: None,
         };
 
         let tool2 = ToolNode {
@@ -128,6 +131,7 @@ mod tests {
             schema_hash: "".into(),
             input_schema: json!({"type": "object"}),
             remote_name: None,
+            max_output_bytes: None,
         };
 
         // Duplicate tool1 should be deduplicated/skipped gracefully

@@ -1,11 +1,11 @@
 use std::collections::HashSet;
-use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 use tracing::warn;
 
 use mcp_core::{RiskLevel, ServerConfigFile, ToolNode};
 
-use crate::budget::truncate_json;
+use crate::budget::{parse_max_output_bytes, truncate_json};
+use crate::command::{resolve_allowlist, resolve_executable};
 use crate::error::PolicyError;
 use crate::rate_limit::RateLimiter;
 use crate::redact::redact_secrets;
@@ -15,6 +15,7 @@ use crate::validator::validate_params;
 pub struct ConfigPolicyOverrides {
     pub allowed_commands: Option<HashSet<String>>,
     pub max_risk_level: Option<RiskLevel>,
+    pub max_output_bytes: Option<usize>,
 }
 
 #[derive(Debug, Clone)]
@@ -43,8 +44,7 @@ impl Default for PolicyEngine {
             _ => RiskLevel::Readonly,
         };
 
-        let mut blocked_commands = HashSet::new();
-        for shell in &[
+        let blocked_commands: HashSet<String> = [
             "sh",
             "bash",
             "zsh",
@@ -61,9 +61,10 @@ impl Default for PolicyEngine {
             "sudo",
             "su",
             "doas",
-        ] {
-            blocked_commands.insert((*shell).to_string());
-        }
+        ]
+        .into_iter()
+        .map(String::from)
+        .collect();
 
         let allowed_commands = std::env::var("MCP_ALLOWED_COMMANDS")
             .ok()
@@ -73,7 +74,9 @@ impl Default for PolicyEngine {
             max_risk_level: max_risk,
             allowlist: None,
             denylist: HashSet::new(),
-            max_output_bytes: 4096,
+            max_output_bytes: parse_max_output_bytes(
+                std::env::var("MCP_MAX_OUTPUT_BYTES").ok().as_deref(),
+            ),
             allowed_commands,
             blocked_commands,
             rate_limiter: RateLimiter::default(),
@@ -98,6 +101,7 @@ impl PolicyEngine {
             .as_ref()
             .map(|cmds| resolve_allowlist(cmds.iter()));
         guard.max_risk_level = config.max_risk_level;
+        guard.max_output_bytes = config.max_output_bytes.filter(|&n| n > 0);
     }
 
     /// Returns true if an allowlist is configured via `allowed_commands` or `ServerConfigFile`.
@@ -294,36 +298,38 @@ impl PolicyEngine {
         RiskLevel::StateChanging
     }
 
+    pub fn effective_max_output_bytes(&self, tool_override: Option<usize>) -> usize {
+        if let Some(n) = tool_override.filter(|&n| n > 0) {
+            return n;
+        }
+        self.config_overrides
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .max_output_bytes
+            .unwrap_or(self.max_output_bytes)
+    }
+
     pub fn shape_output(&self, value: &serde_json::Value) -> (serde_json::Value, bool) {
+        self.shape_output_with_limit(value, self.effective_max_output_bytes(None))
+    }
+
+    pub fn shape_output_for_tool(
+        &self,
+        tool: &ToolNode,
+        value: &serde_json::Value,
+    ) -> (serde_json::Value, bool) {
+        self.shape_output_with_limit(
+            value,
+            self.effective_max_output_bytes(tool.max_output_bytes),
+        )
+    }
+
+    fn shape_output_with_limit(
+        &self,
+        value: &serde_json::Value,
+        max_bytes: usize,
+    ) -> (serde_json::Value, bool) {
         let redacted = redact_secrets(value);
-        truncate_json(&redacted, self.max_output_bytes)
+        truncate_json(&redacted, max_bytes)
     }
-}
-
-fn resolve_allowlist<I, S>(entries: I) -> HashSet<String>
-where
-    I: IntoIterator<Item = S>,
-    S: AsRef<str>,
-{
-    entries
-        .into_iter()
-        .map(|e| e.as_ref().trim().to_string())
-        .filter(|e| !e.is_empty())
-        .map(|e| {
-            resolve_executable(&e)
-                .map(|p| p.to_string_lossy().to_string())
-                .unwrap_or(e)
-        })
-        .collect()
-}
-
-fn resolve_executable(command: &str) -> Option<PathBuf> {
-    if command.contains('/') || command.contains('\\') {
-        return std::fs::canonicalize(command).ok();
-    }
-    let path_var = std::env::var_os("PATH")?;
-    std::env::split_paths(&path_var)
-        .map(|dir| dir.join(command))
-        .find(|candidate| candidate.is_file())
-        .and_then(|candidate| std::fs::canonicalize(candidate).ok())
 }

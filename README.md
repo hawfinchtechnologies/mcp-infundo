@@ -12,7 +12,7 @@
 [![Rust 2021](https://img.shields.io/badge/rust-2021_edition-orange.svg?logo=rust)](Cargo.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-blue.svg)](crates/mcp-server/src/handler.rs)
-[![Tests](https://img.shields.io/badge/tests-53_passing-brightgreen.svg)](crates/mcp-server/tests/discovery_test.rs)
+[![Tests](https://img.shields.io/badge/tests-54_passing-brightgreen.svg)](crates/mcp-server/tests/discovery_test.rs)
 [![Search p50](https://img.shields.io/badge/BM25_search_p50-0.36ms-success.svg)](docs/reports/BENCHMARK_REPORT.md)
 [![Warm Dispatch p50](https://img.shields.io/badge/pooled_stdio_p50-0.28ms_(224x)-blueviolet.svg)](docs/reports/BENCHMARK_REPORT.md)
 
@@ -345,6 +345,7 @@ Add `mcp-infundo` to your `claude_desktop_config.json` (or `.cursor/mcp.json`):
 | `MCP_EXPOSE_REFRESH_TOOL` | *Unset (0)* | When set to `1`, exposes the `refresh_tools` meta-tool (adds a 3rd tool to `tools/list`). Default is 0 (exactly 2 meta-tools). |
 | `MCP_ACCEPT_SCHEMA_CHANGES` | *Unset (0)* | When set to `1`, auto-accepts changed child tool schemas on refresh instead of quarantining previous definitions. |
 | `MCP_MAX_CONCURRENCY` | `8` | Maximum concurrent backend executions across the dispatcher semaphore. |
+| `MCP_MAX_OUTPUT_BYTES` | `4096` | Default maximum response size in bytes before truncation (invalid or `0` falls back to `4096`). Can also be overridden per tool via `max_output_bytes` in manifests or `default_max_output_bytes` / `max_output_bytes_overrides` in server config. |
 | `MCP_RATE_LIMIT_PER_MIN` | `600` | Per-tool token-bucket rate limit (requests per minute). |
 | `MCP_REQUIRE_SCHEMA_HASH` | *Unset* | When set to `1` or `true`, refuses to register any manifest tool that lacks a pinned SHA-256 `schema_hash`. |
 | `MCP_DEV_SEED_TOOLS` | *Unset* | Development only: allows fallback to `benches/data` or built-in stub tools when neither manifest nor config is set. |
@@ -368,6 +369,9 @@ Add `mcp-infundo` to your `claude_desktop_config.json` (or `.cursor/mcp.json`):
       "risk_overrides": {
         "read_file": "readonly",
         "write_file": "state_changing"
+      },
+      "max_output_bytes_overrides": {
+        "read_file": 32768
       }
     }
   }
@@ -402,7 +406,7 @@ Add `mcp-infundo` to your `claude_desktop_config.json` (or `.cursor/mcp.json`):
 Every claim in this repository is backed by automated tests and a CI verification script:
 
 ```bash
-# 1. Run all 53 unit, security, and stdio integration tests
+# 1. Run all 54 unit, security, and stdio integration tests
 cargo test --workspace --locked
 
 # 2. Run strict Clippy lints across all workspace crates

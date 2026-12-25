@@ -24,6 +24,7 @@ mod tests {
                 "required": ["count"]
             }),
             remote_name: None,
+            max_output_bytes: None,
         }
     }
 
@@ -196,6 +197,8 @@ mod tests {
             risk_overrides: HashMap::new(),
             trust_annotations: false,
             category: None,
+            default_max_output_bytes: None,
+            max_output_bytes_overrides: HashMap::new(),
         };
         assert!(policy
             .validate_server_config("py_server", &valid_config)
@@ -211,6 +214,8 @@ mod tests {
             risk_overrides: HashMap::new(),
             trust_annotations: false,
             category: None,
+            default_max_output_bytes: None,
+            max_output_bytes_overrides: HashMap::new(),
         };
         assert!(policy
             .validate_server_config("cat_server", &unallowed_config)
@@ -226,6 +231,8 @@ mod tests {
             risk_overrides: HashMap::new(),
             trust_annotations: false,
             category: None,
+            default_max_output_bytes: None,
+            max_output_bytes_overrides: HashMap::new(),
         };
         assert!(policy
             .validate_server_config("sh_server", &shell_config)
@@ -241,6 +248,8 @@ mod tests {
             risk_overrides: HashMap::new(),
             trust_annotations: false,
             category: None,
+            default_max_output_bytes: None,
+            max_output_bytes_overrides: HashMap::new(),
         };
         assert!(policy
             .validate_server_config("eval_server", &eval_config)

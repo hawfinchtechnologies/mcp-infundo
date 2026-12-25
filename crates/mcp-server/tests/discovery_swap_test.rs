@@ -28,6 +28,7 @@ async fn test_search_latency_budget_during_swap() {
             schema_hash: String::new(),
             input_schema: json!({"type": "object"}),
             remote_name: None,
+            max_output_bytes: None,
         };
         reg.register(node).unwrap();
     }
@@ -71,6 +72,7 @@ async fn test_search_latency_budget_during_swap() {
                 schema_hash: String::new(),
                 input_schema: json!({"type": "object"}),
                 remote_name: None,
+                max_output_bytes: None,
             });
         }
         let fresh_reg = Registry::from_tools(new_tools).unwrap();

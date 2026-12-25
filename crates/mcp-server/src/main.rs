@@ -40,6 +40,7 @@ fn seed_sample_tools(registry: &mut Registry) {
                 "required": ["prompt"]
             }),
             remote_name: None,
+            max_output_bytes: None,
         })
         .expect("Failed to seed image_generate");
 
@@ -63,6 +64,7 @@ fn seed_sample_tools(registry: &mut Registry) {
                 "required": ["path"]
             }),
             remote_name: None,
+            max_output_bytes: None,
         })
         .expect("Failed to seed fs_read_file");
 }

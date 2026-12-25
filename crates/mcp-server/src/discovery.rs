@@ -175,6 +175,12 @@ impl DiscoveryManager {
                             .resolve_discovered_tool_risk(&server_cfg, &tool);
                         let schema_hash = mcp_registry::compute_schema_hash(&tool.input_schema);
 
+                        let max_output_bytes = server_cfg
+                            .max_output_bytes_overrides
+                            .get(&tool.name)
+                            .copied()
+                            .or(server_cfg.default_max_output_bytes)
+                            .filter(|&n| n > 0);
                         let node = ToolNode {
                             id: tool_id.clone(),
                             path: server_cfg.category.clone().unwrap_or_else(|| {
@@ -197,6 +203,7 @@ impl DiscoveryManager {
                             schema_hash,
                             input_schema: tool.input_schema,
                             remote_name: Some(tool.name),
+                            max_output_bytes,
                         };
 
                         discovered_tool_nodes.push(node);

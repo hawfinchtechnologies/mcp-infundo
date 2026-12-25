@@ -9,21 +9,13 @@ mod tests {
 
     #[tokio::test]
     async fn test_read_bounded_line_normal() {
-        let data = b"line 1\nline 2\r\nline 3";
-        let mut cursor = Cursor::new(data);
-
-        assert_eq!(
-            read_bounded_line(&mut cursor, 1024).await.unwrap(),
-            Some("line 1".into())
-        );
-        assert_eq!(
-            read_bounded_line(&mut cursor, 1024).await.unwrap(),
-            Some("line 2".into())
-        );
-        assert_eq!(
-            read_bounded_line(&mut cursor, 1024).await.unwrap(),
-            Some("line 3".into())
-        );
+        let mut cursor = Cursor::new(b"line 1\nline 2\r\nline 3");
+        for expected in ["line 1", "line 2", "line 3"] {
+            assert_eq!(
+                read_bounded_line(&mut cursor, 1024).await.unwrap(),
+                Some(expected.into())
+            );
+        }
         assert_eq!(read_bounded_line(&mut cursor, 1024).await.unwrap(), None);
     }
 
@@ -74,6 +66,7 @@ for line in sys.stdin:
             schema_hash: "".to_string(),
             input_schema: json!({ "type": "object" }),
             remote_name: None,
+            max_output_bytes: None,
         };
 
         let adapter = StdioChildAdapter::default();
@@ -174,6 +167,7 @@ for line in sys.stdin:
             schema_hash: String::new(),
             input_schema: json!({ "type": "object" }),
             remote_name: None,
+            max_output_bytes: None,
         }
     }
 
@@ -335,6 +329,7 @@ for line in sys.stdin:
             schema_hash: String::new(),
             input_schema: json!({ "type": "object" }),
             remote_name: None,
+            max_output_bytes: None,
         };
         short_idle_adapter
             .execute(&fast_tool, &json!({}))
