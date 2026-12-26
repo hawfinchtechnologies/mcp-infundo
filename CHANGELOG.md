@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.25] - 2026-12-26
+
+### Docs
+- Added the `Listed on mcpservers.org` directory badge to `README.md` (`https://mcpservers.org/servers/hawfinchtechnologies/mcp-infundo`).
+
 ## [0.1.24] - 2026-12-26
 
 ### Added

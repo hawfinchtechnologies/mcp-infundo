@@ -9,6 +9,7 @@
 
 [![CI](https://github.com/hawfinchtechnologies/mcp-infundo/actions/workflows/ci.yml/badge.svg)](https://github.com/hawfinchtechnologies/mcp-infundo/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/hawfinchtechnologies/mcp-infundo?logo=github)](https://github.com/hawfinchtechnologies/mcp-infundo/releases/latest)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/hawfinchtechnologies/mcp-infundo)
 [![Rust 2021](https://img.shields.io/badge/rust-2021_edition-orange.svg?logo=rust)](Cargo.toml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![MCP 2024-11-05](https://img.shields.io/badge/MCP-2024--11--05-blue.svg)](crates/mcp-server/src/handler.rs)
